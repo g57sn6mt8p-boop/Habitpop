@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#F8FAFC" />
+  <title>HabitPop — Personal Habit Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Custom iOS-like tactile feel, smooth transitions, and scrollbar hiding */
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #E2E8F0;
+      margin: 0;
+      padding: 0;
+      overscroll-behavior-y: none;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Tactile spring press effect */
+    .tap-scale {
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+    .tap-scale:active {
+      transform: scale(0.96);
+    }
+
+    /* Trophy & completion pop animation */
+    @keyframes popBounce {
+      0% { transform: scale(0.85); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+    .animate-pop {
+      animation: popBounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Slide-up toast & modal animations */
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes toastDrop {
+      0% { transform: translate(-50%, -120%); opacity: 0; }
+      15% { transform: translate(-50%, 0); opacity: 1; }
+      85% { transform: translate(-50%, 0); opacity: 1; }
+      100% { transform: translate(-50%, -120%); opacity: 0; }
+    }
+    .animate-toast {
+      animation: toastDrop 3.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Confetti canvas overlay */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center items-start sm:py-6">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Trophy / Notification Toast -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[400px] pointer-events-none"></div>
+
+  <!-- Mobile App Shell (Centered phone frame on desktop, full-bleed on mobile) -->
+  <div id="app-shell" class="w-full max-w-[440px] min-h-screen sm:min-h-[844px] sm:h-[844px] bg-slate-50 sm:rounded-[40px] sm:shadow-2xl sm:border-[6px] sm:border-slate-900/10 flex flex-col relative overflow-hidden">
+
+    <!-- Top Header -->
+    <header class="px-5 pt-6 pb-3 bg-white/85 backdrop-blur-md border-b border-slate-100 sticky top-0 z-20">
+      <div class="flex items-center justify-between">
+        <div>
+          <p id="header-subtitle" class="text-xs font-semibold uppercase tracking-wider text-indigo-500">Today</p>
+          <h1 id="header-title" class="text-2xl font-extrabold text-slate-900 tracking-tight">HabitPop</h1>
+        </div>
+        <button onclick="openHabitModal()" class="tap-scale w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-500 text-white shadow-lg shadow-indigo-500/30 flex items-center justify-center text-2xl font-bold" aria-label="Add Habit">
+          +
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content Area -->
+    <main id="main-content" class="flex-1 overflow-y-auto no-scrollbar px-4 pt-4 pb-28 space-y-5">
+      <!-- Dynamic tab content injected here -->
+    </main>
+
+    <!-- Bottom iOS Tab Navigation -->
+    <nav class="absolute bottom-0 inset-x-0 bg-white/90 backdrop-blur-lg border-t border-slate-200/80 px-6 py-2.5 pb-5 sm:pb-3 flex justify-around items-center z-20">
+      <button onclick="switchTab('today')" id="nav-today" class="tap-scale flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl text-indigo-600 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span class="text-[11px] font-bold">Today</span>
+      </button>
+
+      <button onclick="switchTab('calendar')" id="nav-calendar" class="tap-scale flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl text-slate-400 hover:text-slate-600 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+        </svg>
+        <span class="text-[11px] font-bold">Calendar</span>
+      </button>
+
+      <button onclick="switchTab('trophies')" id="nav-trophies" class="tap-scale flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl text-slate-400 hover:text-slate-600 transition-colors relative">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0" />
+        </svg>
+        <span class="text-[11px] font-bold">Trophies</span>
+      </button>
+    </nav>
+
+    <!-- Modal Overlay (Add/Edit Habit, Custom Category, Day Inspector, Confirmation) -->
+    <div id="modal-backdrop" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div id="modal-panel" class="w-full max-w-[440px] bg-white rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl animate-slide-up max-h-[90vh] overflow-y-auto no-scrollbar">
+        <!-- Modal dynamic content -->
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. STATE & STORAGE MANAGEMENT (Local-First for iPhone / Capacitor / PWA)
+     * ============================================================================
+     */
+    const STORAGE_KEY = 'habitpop_v1_data';
+
+    const DEFAULT_CATEGORIES = [
+      { id: 'cat_health', name: 'Health & Fitness', emoji: '💪', color: '#10B981' },
+      { id: 'cat_study', name: 'Study & Language', emoji: '📚', color: '#6366F1' },
+      { id: 'cat_hygiene', name: 'Daily Hygiene', emoji: '🪥', color: '#0EA5E9' },
+      { id: 'cat_home', name: 'Home & Chores', emoji: '🏡', color: '#F59E0B' },
+      { id: 'cat_creative', name: 'Creativity & Hobby', emoji: '🎨', color: '#F43F5E' },
+      { id: 'cat_mindful', name: 'Mindfulness', emoji: '🧘', color: '#14B8A6' }
+    ];
+
+    const PALETTE_COLORS = [
+      '#10B981', '#0EA5E9', '#6366F1', '#8B5CF6',
+      '#EC4899', '#F43F5E', '#F59E0B', '#14B8A6',
+      '#84CC16', '#EF4444', '#3B82F6', '#D946EF'
+    ];
+
+    const TROPHY_DEFINITIONS = [
+      {
+        id: 'first_step',
+        title: 'First Step',
+        desc: 'Complete any habit target for 1 day',
+        emoji: '🌱',
+        color: '#10B981',
+        target: 1,
+        unit: 'day',
+        evaluate: (stats) => Math.min(1, stats.maxStreakEver)
+      },
+      {
+        id: 'on_a_roll',
+        title: 'On a Roll',
+        desc: 'Reach a 3-day streak on any habit',
+        emoji: '🔥',
+        color: '#F59E0B',
+        target: 3,
+        unit: 'days',
+        evaluate: (stats) => Math.min(3, stats.maxStreakEver)
+      },
+      {
+        id: 'one_week',
+        title: 'One Week Strong',
+        desc: 'Reach a 7-day streak on any habit',
+        emoji: '⚡',
+        color: '#6366F1',
+        target: 7,
+        unit: 'days',
+        evaluate: (stats) => Math.min(7, stats.maxStreakEver)
+      },
+      {
+        id: 'two_weeks',
+        title: 'Two-Week Warrior',
+        desc: 'Reach a 14-day streak on any habit',
+        emoji: '🛡️',
+        color: '#0EA5E9',
+        target: 14,
+        unit: 'days',
+        evaluate: (stats) => Math.min(14, stats.maxStreakEver)
+      },
+      {
+        id: 'habit_master',
+        title: 'Habit Master',
+        desc: 'Reach an unstoppable 30-day streak',
+        emoji: '👑',
+        color: '#EC4899',
+        target: 30,
+        unit: 'days',
+        evaluate: (stats) => Math.min(30, stats.maxStreakEver)
+      },
+      {
+        id: 'century_club',
+        title: 'Century Club',
+        desc: 'Log 100 total habit check-ins',
+        emoji: '💯',
+        color: '#8B5CF6',
+        target: 100,
+        unit: 'check-ins',
+        evaluate: (stats) => Math.min(100, stats.totalCheckins)
+      },
+      {
+        id: 'well_rounded',
+        title: 'Well-Rounded',
+        desc: 'Complete habits from 3+ categories in one day',
+        emoji: '🌈',
+        color: '#14B8A6',
+        target: 3,
+        unit: 'categories',
+        evaluate: (stats) => Math.min(3, stats.maxCategoriesInOneDay)
+      },
+      {
+        id: 'daily_sweep',
+        title: 'Daily Sweep',
+        desc: 'Complete 100% of all your habits in a single day',
+        emoji: '🏆',
+        color: '#F43F5E',
+        target: 1,
+        unit: 'perfect day',
+        evaluate: (stats) => Math.min(1, stats.perfectDaysCount)
+      }
+    ];
+
+    // Helper: Format local Date object to YYYY-MM-DD
+    function toDateKey(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseDateKey(key) {
+      const [y, m, d] = key.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function shiftDateKey(key, deltaDays) {
+      const dt = parseDateKey(key);
+      dt.setDate(dt.getDate() + deltaDays);
+      return toDateKey(dt);
+    }
+
+    // Generate realistic starter data on very first load
+    function createInitialState() {
+      const today = toDateKey();
+      const sampleHabits = [
+        {
+          id: 'hab_brush',
+          name: 'Brush & Floss Teeth',
+          categoryId: 'cat_hygiene',
+          frequencyType: 'daily',
+          targetCount: 2,
+          createdAt: shiftDateKey(today, -10)
+        },
+        {
+          id: 'hab_workout',
+          name: '30m Workout / Walk',
+          categoryId: 'cat_health',
+          frequencyType: 'daily',
+          targetCount: 1,
+          createdAt: shiftDateKey(today, -10)
+        },
+        {
+          id: 'hab_read',
+          name: 'Study / Reading Session',
+          categoryId: 'cat_study',
+          frequencyType: 'daily',
+          targetCount: 1,
+          createdAt: shiftDateKey(today, -10)
+        },
+        {
+          id: 'hab_water',
+          name: 'Hydrate (Glasses of Water)',
+          categoryId: 'cat_mindful',
+          frequencyType: 'daily',
+          targetCount: 4,
+          createdAt: shiftDateKey(today, -10)
+        }
+      ];
+
+      // Pre-populate a 5-day streak leading up to yesterday so the user immediately sees streaks & calendar visuals
+      const logs = {};
+      for (let i = 5; i >= 1; i--) {
+        const dKey = shiftDateKey(today, -i);
+        logs[dKey] = {
+          hab_brush: 2,
+          hab_workout: 1,
+          hab_read: i % 2 === 0 ? 1 : 0,
+          hab_water: 4
+        };
+      }
+      // Partial progress for today
+      logs[today] = {
+        hab_brush: 1,
+        hab_workout: 0,
+        hab_read: 0,
+        hab_water: 2
+      };
+
+      return {
+        isSampleData: true,
+        categories: [...DEFAULT_CATEGORIES],
+        habits: sampleHabits,
+        logs,
+        unlockedTrophies: {}
+      };
+    }
+
+    let appState = loadState();
+    let currentTab = 'today';
+    let selectedCategoryFilter = 'all';
+    let calendarSelectedHabitId = 'all';
+    let calendarViewDate = new Date(); // Tracks displayed month/year
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const initial = createInitialState();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
+          return initial;
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        console.error('Failed to load state:', e);
+        return createInitialState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('Failed to save state:', e);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 2. STREAK, COMPLETION & ACHIEVEMENT ENGINE
+     * ============================================================================
+     */
+    function getCategory(catId) {
+      return appState.categories.find(c => c.id === catId) || {
+        id: 'unknown',
+        name: 'General',
+        emoji: '✨',
+        color: '#6366F1'
+      };
+    }
+
+    function getHabitCountOnDate(habitId, dateKey) {
+      return (appState.logs[dateKey] && appState.logs[dateKey][habitId]) || 0;
+    }
+
+    // For weekly habits, compute total check-ins in the 7-day window (Mon-Sun) containing dateKey
+    function getWeeklyCountForHabit(habitId, dateKey) {
+      const dt = parseDateKey(dateKey);
+      const dayOfWeek = (dt.getDay() + 6) % 7; // Mon=0 ... Sun=6
+      const monday = new Date(dt);
+      monday.setDate(dt.getDate() - dayOfWeek);
+
+      let sum = 0;
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(monday);
+        d.setDate(monday.getDate() + i);
+        sum += getHabitCountOnDate(habitId, toDateKey(d));
+      }
+      return sum;
+    }
+
+    function isHabitCompletedOnDate(habit, dateKey) {
+      if (habit.frequencyType === 'weekly') {
+        return getWeeklyCountForHabit(habit.id, dateKey) >= habit.targetCount;
+      }
+      return getHabitCountOnDate(habit.id, dateKey) >= habit.targetCount;
+    }
+
+    // Calculate Current Streak & Best Streak for a single habit
+    function calculateHabitStreaks(habit) {
+      const todayKey = toDateKey();
+      const yesterdayKey = shiftDateKey(todayKey, -1);
+
+      if (habit.frequencyType === 'weekly') {
+        // Calculate consecutive weeks meeting target
+        let currentWeeks = 0;
+        let checkDate = todayKey;
+        // If current week not yet completed, check starting from last week
+        if (!isHabitCompletedOnDate(habit, checkDate)) {
+          checkDate = shiftDateKey(checkDate, -7);
+        }
+        for (let i = 0; i < 104; i++) {
+          if (isHabitCompletedOnDate(habit, checkDate)) {
+            currentWeeks++;
+            checkDate = shiftDateKey(checkDate, -7);
+          } else {
+            break;
+          }
+        }
+        return {
+          current: currentWeeks,
+          best: Math.max(currentWeeks, currentWeeks > 0 ? currentWeeks : 0),
+          unitLabel: currentWeeks === 1 ? 'Week' : 'Weeks'
+        };
+      }
+
+      // Daily habit streak calculation
+      const allDates = Object.keys(appState.logs).sort();
+      let bestStreak = 0;
+      let runningStreak = 0;
+      let prevDate = null;
+
+      allDates.forEach(dKey => {
+        if (isHabitCompletedOnDate(habit, dKey)) {
+          if (prevDate && shiftDateKey(prevDate, 1) === dKey) {
+            runningStreak++;
+          } else {
+            runningStreak = 1;
+          }
+          if (runningStreak > bestStreak) bestStreak = runningStreak;
+          prevDate = dKey;
+        }
+      });
+
+      // Current streak: must include today or yesterday
+      let currentStreak = 0;
+      let cursor = isHabitCompletedOnDate(habit, todayKey)
+        ? todayKey
+        : (isHabitCompletedOnDate(habit, yesterdayKey) ? yesterdayKey : null);
+
+      while (cursor && isHabitCompletedOnDate(habit, cursor)) {
+        currentStreak++;
+        cursor = shiftDateKey(cursor, -1);
+      }
+
+      return {
+        current: currentStreak,
+        best: Math.max(bestStreak, currentStreak),
+        unitLabel: currentStreak === 1 ? 'Day' : 'Days'
+      };
+    }
+
+    // Gather aggregate stats across all habits and history for Trophy evaluation
+    function computeAchievementStats() {
+      let maxStreakEver = 0;
+      appState.habits.forEach(h => {
+        const s = calculateHabitStreaks(h);
+        if (s.best > maxStreakEver) maxStreakEver = s.best;
+      });
+
+      let totalCheckins = 0;
+      let maxCategoriesInOneDay = 0;
+      let perfectDaysCount = 0;
+
+      const dateKeys = Object.keys(appState.logs);
+      dateKeys.forEach(dKey => {
+        const dayLog = appState.logs[dKey] || {};
+        const completedCategories = new Set();
+        let completedHabitsCount = 0;
+
+        appState.habits.forEach(h => {
+          const count = dayLog[h.id] || 0;
+          totalCheckins += count;
+          if (isHabitCompletedOnDate(h, dKey)) {
+            completedCategories.add(h.categoryId);
+            completedHabitsCount++;
+          }
+        });
+
+        if (completedCategories.size > maxCategoriesInOneDay) {
+          maxCategoriesInOneDay = completedCategories.size;
+        }
+
+        if (appState.habits.length > 0 && completedHabitsCount === appState.habits.length) {
+          perfectDaysCount++;
+        }
+      });
+
+      return {
+        maxStreakEver,
+        totalCheckins,
+        maxCategoriesInOneDay,
+        perfectDaysCount
+      };
+    }
+
+    function evaluateAndUnlockTrophies(silent = false) {
+      const stats = computeAchievementStats();
+      const todayKey = toDateKey();
+      let newlyUnlocked = [];
+
+      TROPHY_DEFINITIONS.forEach(trophy => {
+        const progress = trophy.evaluate(stats);
+        if (progress >= trophy.target && !appState.unlockedTrophies[trophy.id]) {
+          appState.unlockedTrophies[trophy.id] = todayKey;
+          newlyUnlocked.push(trophy);
+        }
+      });
+
+      if (newlyUnlocked.length > 0) {
+        saveState();
+        if (!silent) {
+          newlyUnlocked.forEach((t, idx) => {
+            setTimeout(() => {
+              showToast(`🏆 Trophy Unlocked: ${t.title}!`, t.desc, t.color);
+              fireConfetti();
+            }, idx * 800);
+          });
+        }
+      }
+      return stats;
+    }
+
+    // Run silent check on initial boot so starter data unlocks initial trophies cleanly
+    evaluateAndUnlockTrophies(true);
+
+    /**
+     * ============================================================================
+     * 3. CONFETTI & TOAST NOTIFICATIONS
+     * ============================================================================
+     */
+    function showToast(title, subtitle, accentColor = '#6366F1') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'animate-toast bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-white/10 flex items-center gap-3 mb-2';
+      toast.innerHTML = `
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center text-lg shrink-0" style="background:${accentColor}33; color:${accentColor}">
+          ✨
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-bold truncate">${title}</p>
+          <p class="text-xs text-slate-300 truncate">${subtitle}</p>
+        </div>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3700);
+    }
+
+    function fireConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      const colors = ['#10B981', '#6366F1', '#F59E0B', '#EC4899', '#0EA5E9', '#F43F5E'];
+
+      for (let i = 0; i < 65; i++) {
+        particles.push({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 140,
+          y: canvas.height * 0.45,
+          vx: (Math.random() - 0.5) * 12,
+          vy: (Math.random() - 1.2) * 12 - 2,
+          size: Math.random() * 7 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          alpha: 1
+        });
+      }
+
+      let frame = 0;
+      function animate() {
+        frame++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = false;
+
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.42; // gravity
+          p.rotation += p.vRot;
+          p.alpha -= 0.016;
+
+          if (p.alpha > 0) {
+            active = true;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rotation * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+            ctx.restore();
+          }
+        });
+
+        if (active && frame < 90) {
+          requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+
+    /**
+     * ============================================================================
+     * 4. NAVIGATION & RENDER DISPATCHER
+     * ============================================================================
+     */
+    function switchTab(tab) {
+      currentTab = tab;
+      ['today', 'calendar', 'trophies'].forEach(t => {
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          btn.classList.remove('text-slate-400', 'hover:text-slate-600');
+          btn.classList.add('text-indigo-600');
+        } else {
+          btn.classList.add('text-slate-400', 'hover:text-slate-600');
+          btn.classList.remove('text-indigo-600');
+        }
+      });
+      renderApp();
+    }
+
+    function renderApp() {
+      const main = document.getElementById('main-content');
+      const headerSubtitle = document.getElementById('header-subtitle');
+      const headerTitle = document.getElementById('header-title');
+
+      if (currentTab === 'today') {
+        const now = new Date();
+        headerSubtitle.textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+        headerTitle.textContent = 'HabitPop';
+        renderTodayView(main);
+      } else if (currentTab === 'calendar') {
+        headerSubtitle.textContent = 'Streaks & Consistency';
+        headerTitle.textContent = 'Calendar';
+        renderCalendarView(main);
+      } else if (currentTab === 'trophies') {
+        headerSubtitle.textContent = 'Milestones & Backup';
+        headerTitle.textContent = 'Trophy Case';
+        renderTrophiesView(main);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 5. TODAY VIEW (Daily Progress, Category Pills, Interactive Habit Cards)
+     * ============================================================================
+     */
+    function renderTodayView(container) {
+      const todayKey = toDateKey();
+      const totalHabits = appState.habits.length;
+      const completedToday = appState.habits.filter(h => isHabitCompletedOnDate(h, todayKey)).length;
+      const pct = totalHabits === 0 ? 0 : Math.round((completedToday / totalHabits) * 100);
+
+      // Compute highest active streak across all habits
+      let topStreak = 0;
+      appState.habits.forEach(h => {
+        const s = calculateHabitStreaks(h);
+        if (h.frequencyType === 'daily' && s.current > topStreak) topStreak = s.current;
+      });
+
+      const filteredHabits = selectedCategoryFilter === 'all'
+        ? appState.habits
+        : appState.habits.filter(h => h.categoryId === selectedCategoryFilter);
+
+      let html = `
+        <!-- Daily Progress Hero Card -->
+        <div class="rounded-3xl p-5 text-white shadow-lg shadow-indigo-500/20 bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 relative overflow-hidden">
+          <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-white/10 blur-md"></div>
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-indigo-100">Daily Completion</p>
+              <h2 class="text-3xl font-extrabold mt-0.5">${pct}% <span class="text-sm font-medium text-indigo-100">(${completedToday}/${totalHabits})</span></h2>
+            </div>
+            <div class="bg-white/20 backdrop-blur-xs px-3.5 py-2 rounded-2xl text-right">
+              <p class="text-[11px] font-semibold text-indigo-100">Top Streak</p>
+              <p class="text-base font-extrabold">🔥 ${topStreak}d</p>
+            </div>
+          </div>
+          <div class="w-full h-3 bg-black/20 rounded-full overflow-hidden">
+            <div class="h-full bg-white rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+          </div>
+        </div>
+      `;
+
+      // Sample Data Notice Banner (if active)
+      if (appState.isSampleData) {
+        html += `
+          <div class="bg-amber-50 border border-amber-200/80 rounded-2xl p-3 flex items-center justify-between gap-2">
+            <div class="text-xs text-amber-900">
+              <span class="font-bold">Sample habits loaded</span> so you can test streaks & trophies.
+            </div>
+            <button onclick="clearSampleHabits()" class="tap-scale shrink-0 text-xs font-bold bg-amber-200/80 hover:bg-amber-300 text-amber-950 px-2.5 py-1.5 rounded-xl">
+              Clear Demo
+            </button>
+          </div>
+        `;
+      }
+
+      // Category Filter Pills
+      html += `
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+          <button onclick="setCategoryFilter('all')" class="tap-scale shrink-0 px-3.5 py-2 rounded-2xl text-xs font-bold transition-all ${selectedCategoryFilter === 'all' ? 'bg-slate-900 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200/70'}">
+            All (${appState.habits.length})
+          </button>
+          ${appState.categories.map(cat => {
+            const count = appState.habits.filter(h => h.categoryId === cat.id).length;
+            const isSelected = selectedCategoryFilter === cat.id;
+            return `
+              <button onclick="setCategoryFilter('${cat.id}')" class="tap-scale shrink-0 px-3.5 py-2 rounded-2xl text-xs font-bold flex items-center gap-1.5 transition-all ${isSelected ? 'text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200/70'}" style="${isSelected ? `background-color: ${cat.color}` : ''}">
+                <span>${cat.emoji}</span>
+                <span>${cat.name}</span>
+                <span class="opacity-75">(${count})</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      // Habits List
+      if (filteredHabits.length === 0) {
+        html += `
+          <div class="bg-white rounded-3xl p-8 text-center border border-slate-100 shadow-xs space-y-3">
+            <div class="text-4xl">🌈</div>
+            <h3 class="text-base font-bold text-slate-800">No habits here yet</h3>
+            <p class="text-xs text-slate-500 max-w-[240px] mx-auto">Tap the <span class="font-bold text-indigo-600">+</span> button at the top right to create your first colorful habit.</p>
+          </div>
+        `;
+      } else {
+        html += `<div class="space-y-3">`;
+        filteredHabits.forEach(habit => {
+          const cat = getCategory(habit.categoryId);
+          const todayCount = getHabitCountOnDate(habit.id, todayKey);
+          const effectiveCount = habit.frequencyType === 'weekly'
+            ? getWeeklyCountForHabit(habit.id, todayKey)
+            : todayCount;
+          const isDone = effectiveCount >= habit.targetCount;
+          const streakInfo = calculateHabitStreaks(habit);
+          const freqLabel = habit.frequencyType === 'weekly'
+            ? `${habit.targetCount}x / week`
+            : `${habit.targetCount}x / day`;
+
+          // Segmented progress bars (up to 10 segments)
+          let segmentsHtml = '';
+          for (let i = 1; i <= habit.targetCount; i++) {
+            const filled = i <= effectiveCount;
+            segmentsHtml += `
+              <div class="h-2 flex-1 rounded-full transition-all duration-300" style="background-color: ${filled ? cat.color : '#E2E8F0'}"></div>
+            `;
+          }
+
+          html += `
+            <div class="bg-white rounded-3xl p-4 shadow-xs border transition-all ${isDone ? 'border-transparent ring-2' : 'border-slate-100'}" style="${isDone ? `ring-color: ${cat.color}; background: linear-gradient(to right, #ffffff, ${cat.color}12)` : ''}">
+              <div class="flex items-center gap-3.5">
+                <!-- Category Emoji Badge -->
+                <div onclick="incrementHabit('${habit.id}')" class="tap-scale cursor-pointer w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 shadow-xs" style="background-color: ${cat.color}20; color: ${cat.color}">
+                  ${cat.emoji}
+                </div>
+
+                <!-- Habit Title & Metadata -->
+                <div onclick="incrementHabit('${habit.id}')" class="flex-1 min-w-0 cursor-pointer">
+                  <div class="flex items-center gap-1.5">
+                    <h3 class="text-base font-bold text-slate-900 truncate ${isDone ? 'line-through decoration-slate-400/70' : ''}">${escapeHtml(habit.name)}</h3>
+                  </div>
+                  <div class="flex items-center gap-2 mt-1 flex-wrap">
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg" style="background-color: ${cat.color}18; color: ${cat.color}">
+                      ${cat.name}
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-400">${freqLabel}</span>
+                    ${streakInfo.current > 0 ? `<span class="text-[11px] font-bold text-amber-600">🔥 ${streakInfo.current} ${streakInfo.unitLabel}</span>` : ''}
+                  </div>
+                </div>
+
+                <!-- Counter Button & Edit Trigger -->
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button onclick="openHabitModal('${habit.id}')" class="w-8 h-8 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 flex items-center justify-center" aria-label="Edit Habit">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 12.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 18.75a.75.75 0 110-1.5.75.75 0 010 1.5z" />
+                    </svg>
+                  </button>
+
+                  <button onclick="incrementHabit('${habit.id}')" class="tap-scale min-w-[64px] h-11 px-3 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-1 shadow-xs transition-all" style="background-color: ${isDone ? cat.color : '#F1F5F9'}; color: ${isDone ? '#FFFFFF' : '#334155'}">
+                    ${isDone ? '✓ ' : ''}${effectiveCount}/${habit.targetCount}
+                  </button>
+                </div>
+              </div>
+
+              <!-- Segmented Progress Bar -->
+              <div onclick="incrementHabit('${habit.id}')" class="cursor-pointer flex items-center gap-1.5 mt-3.5">
+                ${segmentsHtml}
+              </div>
+            </div>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function setCategoryFilter(catId) {
+      selectedCategoryFilter = catId;
+      renderApp();
+    }
+
+    function incrementHabit(habitId, targetDateKey = toDateKey()) {
+      const habit = appState.habits.find(h => h.id === habitId);
+      if (!habit) return;
+
+      if (!appState.logs[targetDateKey]) {
+        appState.logs[targetDateKey] = {};
+      }
+
+      const currentTodayVal = appState.logs[targetDateKey][habitId] || 0;
+      const wasCompletedBefore = isHabitCompletedOnDate(habit, targetDateKey);
+
+      // Increment count; if already at/above target, wrap back to 0 so user can easily undo accidental taps
+      let nextVal;
+      if (habit.frequencyType === 'daily') {
+        nextVal = currentTodayVal >= habit.targetCount ? 0 : currentTodayVal + 1;
+      } else {
+        // For weekly habits, allow incrementing up to targetCount or resetting today's count if weekly target already met
+        const weeklyTotal = getWeeklyCountForHabit(habitId, targetDateKey);
+        if (weeklyTotal >= habit.targetCount && currentTodayVal > 0) {
+          nextVal = 0;
+        } else {
+          nextVal = currentTodayVal + 1;
+        }
+      }
+
+      appState.logs[targetDateKey][habitId] = nextVal;
+      saveState();
+
+      const isCompletedNow = isHabitCompletedOnDate(habit, targetDateKey);
+      if (!wasCompletedBefore && isCompletedNow) {
+        fireConfetti();
+        evaluateAndUnlockTrophies(false);
+      } else {
+        evaluateAndUnlockTrophies(false);
+      }
+
+      renderApp();
+    }
+
+    function clearSampleHabits() {
+      appState.habits = [];
+      appState.logs = {};
+      appState.unlockedTrophies = {};
+      appState.isSampleData = false;
+      saveState();
+      renderApp();
+      showToast('Demo data cleared', 'Start fresh by adding your own habits!', '#10B981');
+    }
+
+    /**
+     * ============================================================================
+     * 6. CALENDAR VIEW (Habit Selector, Streak Banner, Heatmap & Connected Grid)
+     * ============================================================================
+     */
+    function renderCalendarView(container) {
+      const selectedHabit = calendarSelectedHabitId === 'all'
+        ? null
+        : appState.habits.find(h => h.id === calendarSelectedHabitId);
+
+      // Fallback if selected habit was deleted
+      if (calendarSelectedHabitId !== 'all' && !selectedHabit) {
+        calendarSelectedHabitId = 'all';
+      }
+
+      const accentColor = selectedHabit ? getCategory(selectedHabit.categoryId).color : '#6366F1';
+
+      // Horizontal Habit Filter Bar
+      let html = `
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+          <button onclick="setCalendarHabit('all')" class="tap-scale shrink-0 px-3.5 py-2 rounded-2xl text-xs font-bold transition-all ${calendarSelectedHabitId === 'all' ? 'bg-slate-900 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200/70'}">
+            🌈 All Habits
+          </button>
+          ${appState.habits.map(h => {
+            const cat = getCategory(h.categoryId);
+            const active = calendarSelectedHabitId === h.id;
+            return `
+              <button onclick="setCalendarHabit('${h.id}')" class="tap-scale shrink-0 px-3.5 py-2 rounded-2xl text-xs font-bold flex items-center gap-1.5 transition-all ${active ? 'text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200/70'}" style="${active ? `background-color: ${cat.color}` : ''}">
+                <span>${cat.emoji}</span>
+                <span>${escapeHtml(h.name)}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      // Streak Banner (Specific Habit vs All Habits Summary)
+      if (selectedHabit) {
+        const streaks = calculateHabitStreaks(selectedHabit);
+        const cat = getCategory(selectedHabit.categoryId);
+        html += `
+          <div class="rounded-3xl p-5 text-white shadow-md flex items-center justify-between" style="background: linear-gradient(135deg, ${cat.color}, ${cat.color}DD)">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider opacity-90">Current Streak</p>
+              <p class="text-3xl font-extrabold mt-0.5">🔥 ${streaks.current} ${streaks.unitLabel}</p>
+            </div>
+            <div class="h-10 w-[1px] bg-white/25"></div>
+            <div class="text-right">
+              <p class="text-xs font-semibold uppercase tracking-wider opacity-90">Best Streak</p>
+              <p class="text-2xl font-extrabold mt-0.5">🏅 ${streaks.best} ${streaks.unitLabel}</p>
+            </div>
+          </div>
+        `;
+      } else {
+        const stats = computeAchievementStats();
+        html += `
+          <div class="rounded-3xl p-5 text-white shadow-md bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-300">Best Habit Streak</p>
+              <p class="text-3xl font-extrabold mt-0.5">🔥 ${stats.maxStreakEver} Days</p>
+            </div>
+            <div class="h-10 w-[1px] bg-white/15"></div>
+            <div class="text-right">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-300">Perfect Days</p>
+              <p class="text-2xl font-extrabold mt-0.5">✨ ${stats.perfectDaysCount}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      // Monthly Calendar Grid
+      const year = calendarViewDate.getFullYear();
+      const month = calendarViewDate.getMonth();
+      const monthLabel = calendarViewDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      const firstDayWeekday = new Date(year, month, 1).getDay(); // 0=Sun
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const todayKey = toDateKey();
+
+      html += `
+        <div class="bg-white rounded-3xl p-4 shadow-xs border border-slate-100">
+          <!-- Month Switcher -->
+          <div class="flex items-center justify-between mb-4 px-1">
+            <button onclick="changeCalendarMonth(-1)" class="tap-scale w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center">
+              ‹
+            </button>
+            <h3 class="text-base font-extrabold text-slate-900">${monthLabel}</h3>
+            <button onclick="changeCalendarMonth(1)" class="tap-scale w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center">
+              ›
+            </button>
+          </div>
+
+          <!-- Weekday Headers -->
+          <div class="grid grid-cols-7 text-center text-[11px] font-bold text-slate-400 mb-2">
+            <div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div>
+          </div>
+
+          <!-- Days Grid -->
+          <div class="grid grid-cols-7 gap-y-2 text-center">
+      `;
+
+      // Empty cells before 1st of month
+      for (let empty = 0; empty < firstDayWeekday; empty++) {
+        html += `<div></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dKey = toDateKey(new Date(year, month, day));
+        const isToday = dKey === todayKey;
+        const prevCompleted = selectedHabit ? isHabitCompletedOnDate(selectedHabit, shiftDateKey(dKey, -1)) : false;
+        const nextCompleted = selectedHabit ? isHabitCompletedOnDate(selectedHabit, shiftDateKey(dKey, 1)) : false;
+
+        let cellStyle = '';
+        let textClass = 'text-slate-700';
+        let connectorHtml = '';
+
+        if (selectedHabit) {
+          const count = getHabitCountOnDate(selectedHabit.id, dKey);
+          const completed = isHabitCompletedOnDate(selectedHabit, dKey);
+
+          if (completed) {
+            cellStyle = `background-color: ${accentColor}; color: #FFFFFF;`;
+            textClass = 'font-extrabold text-white';
+            // Visual chain connector bars to adjacent completed streak days
+            if (prevCompleted) {
+              connectorHtml += `<div class="absolute left-0 top-1/2 -translate-y-1/2 w-1/2 h-7 -z-0 opacity-30" style="background-color: ${accentColor}"></div>`;
+            }
+            if (nextCompleted) {
+              connectorHtml += `<div class="absolute right-0 top-1/2 -translate-y-1/2 w-1/2 h-7 -z-0 opacity-30" style="background-color: ${accentColor}"></div>`;
+            }
+          } else if (count > 0) {
+            // Partial completion ring
+            cellStyle = `border: 2px solid ${accentColor}; background-color: ${accentColor}15; color: ${accentColor};`;
+            textClass = 'font-bold';
+          }
+        } else {
+          // Heatmap mode for "All Habits"
+          const total = appState.habits.length;
+          if (total > 0) {
+            const doneCount = appState.habits.filter(h => isHabitCompletedOnDate(h, dKey)).length;
+            const ratio = doneCount / total;
+            if (ratio === 1) {
+              cellStyle = `background-color: #10B981; color: #FFFFFF;`;
+              textClass = 'font-extrabold text-white';
+            } else if (ratio >= 0.5) {
+              cellStyle = `background-color: #6366F1CC; color: #FFFFFF;`;
+              textClass = 'font-bold text-white';
+            } else if (ratio > 0) {
+              cellStyle = `background-color: #6366F128; color: #4338CA;`;
+              textClass = 'font-bold';
+            }
+          }
+        }
+
+        html += `
+          <div class="relative flex items-center justify-center h-10">
+            ${connectorHtml}
+            <button onclick="openDayInspectorModal('${dKey}')" class="tap-scale relative z-10 w-9 h-9 rounded-full text-xs flex items-center justify-center transition-all ${textClass} ${isToday ? 'ring-2 ring-offset-2 ring-slate-900' : ''}" style="${cellStyle}">
+              ${day}
+            </button>
+          </div>
+        `;
+      }
+
+      html += `
+          </div>
+          <p class="text-[11px] text-center text-slate-400 mt-4">Tap any date to inspect or toggle completions</p>
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function setCalendarHabit(habitId) {
+      calendarSelectedHabitId = habitId;
+      renderApp();
+    }
+
+    function changeCalendarMonth(delta) {
+      calendarViewDate = new Date(calendarViewDate.getFullYear(), calendarViewDate.getMonth() + delta, 1);
+      renderApp();
+    }
+
+    /**
+     * ============================================================================
+     * 7. TROPHIES VIEW & JSON BACKUP / RESTORE
+     * ============================================================================
+     */
+    function renderTrophiesView(container) {
+      const stats = evaluateAndUnlockTrophies(true);
+      const unlockedCount = Object.keys(appState.unlockedTrophies).length;
+
+      let html = `
+        <!-- Trophy Summary Banner -->
+        <div class="rounded-3xl p-5 bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 text-white shadow-lg shadow-orange-500/20 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-amber-100">Achievements Earned</p>
+            <h2 class="text-3xl font-extrabold mt-0.5">${unlockedCount} / ${TROPHY_DEFINITIONS.length}</h2>
+            <p class="text-xs text-amber-100 mt-1">Total check-ins logged: <span class="font-bold text-white">${stats.totalCheckins}</span></p>
+          </div>
+          <div class="text-5xl">🏆</div>
+        </div>
+
+        <!-- Trophy Grid -->
+        <div class="grid grid-cols-2 gap-3">
+      `;
+
+      TROPHY_DEFINITIONS.forEach(trophy => {
+        const unlockedDate = appState.unlockedTrophies[trophy.id];
+        const currentProgress = trophy.evaluate(stats);
+        const pct = Math.min(100, Math.round((currentProgress / trophy.target) * 100));
+
+        if (unlockedDate) {
+          html += `
+            <div class="bg-white rounded-3xl p-4 shadow-xs border-2 flex flex-col justify-between relative overflow-hidden" style="border-color: ${trophy.color}40">
+              <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl mb-3 shadow-xs" style="background-color: ${trophy.color}20">
+                ${trophy.emoji}
+              </div>
+              <div>
+                <h3 class="text-sm font-extrabold text-slate-900">${trophy.title}</h3>
+                <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">${trophy.desc}</p>
+              </div>
+              <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider" style="color: ${trophy.color}">Unlocked</span>
+                <span class="text-[10px] font-semibold text-slate-400">${unlockedDate}</span>
+              </div>
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="bg-slate-100/80 rounded-3xl p-4 border border-slate-200/70 flex flex-col justify-between opacity-85">
+              <div class="w-12 h-12 rounded-2xl bg-slate-200/80 flex items-center justify-center text-2xl mb-3 grayscale opacity-60">
+                ${trophy.emoji}
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-slate-700">${trophy.title}</h3>
+                <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">${trophy.desc}</p>
+              </div>
+              <div class="mt-3">
+                <div class="flex justify-between text-[10px] font-bold text-slate-500 mb-1">
+                  <span>Progress</span>
+                  <span>${currentProgress} / ${trophy.target}</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-slate-400 rounded-full" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      });
+
+      html += `</div>`;
+
+      // Data & Backup Section (Ideal for iPhone PWA / iCloud Drive saving)
+      html += `
+        <div class="bg-white rounded-3xl p-5 shadow-xs border border-slate-100 space-y-3">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Data & Backup</h3>
+            <p class="text-xs text-slate-500 mt-0.5">All data is stored privately on your device. Export a JSON backup anytime to save to iCloud Drive.</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button onclick="exportJsonBackup()" class="tap-scale py-2.5 px-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center gap-1.5">
+              <span>📤</span> Export JSON
+            </button>
+            <label class="tap-scale cursor-pointer py-2.5 px-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center gap-1.5">
+              <span>📥</span> Import JSON
+              <input type="file" accept=".json,application/json" onchange="importJsonBackup(event)" class="hidden" />
+            </label>
+          </div>
+          <button onclick="confirmResetAllData()" class="tap-scale w-full py-2.5 px-3 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs">
+            Reset All App Data
+          </button>
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function exportJsonBackup() {
+      const dataStr = JSON.stringify(appState, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `habitpop-backup-${toDateKey()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Backup Exported', 'Saved JSON file to your downloads.', '#6366F1');
+    }
+
+    function importJsonBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed.habits || !parsed.categories || !parsed.logs) {
+            throw new Error('Invalid backup format');
+          }
+          appState = {
+            isSampleData: false,
+            categories: parsed.categories,
+            habits: parsed.habits,
+            logs: parsed.logs,
+            unlockedTrophies: parsed.unlockedTrophies || {}
+          };
+          saveState();
+          renderApp();
+          showToast('Backup Restored!', 'Your habits, streaks & trophies are loaded.', '#10B981');
+        } catch (err) {
+          showToast('Import Failed', 'Please choose a valid HabitPop JSON file.', '#F43F5E');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function confirmResetAllData() {
+      openModal(`
+        <div class="space-y-4 text-center py-2">
+          <div class="text-4xl">⚠️</div>
+          <h3 class="text-lg font-extrabold text-slate-900">Reset All Data?</h3>
+          <p class="text-xs text-slate-500">This will permanently delete all your habits, streaks, custom categories, and unlocked trophies on this device.</p>
+          <div class="flex gap-2.5 pt-2">
+            <button onclick="closeModal()" class="tap-scale flex-1 py-3 rounded-2xl bg-slate-100 text-slate-700 font-bold text-sm">Cancel</button>
+            <button onclick="executeResetAllData()" class="tap-scale flex-1 py-3 rounded-2xl bg-rose-600 text-white font-bold text-sm">Yes, Reset</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function executeResetAllData() {
+      appState = {
+        isSampleData: false,
+        categories: [...DEFAULT_CATEGORIES],
+        habits: [],
+        logs: {},
+        unlockedTrophies: {}
+      };
+      saveState();
+      closeModal();
+      renderApp();
+      showToast('App Reset', 'All data has been cleared.', '#F43F5E');
+    }
+
+    /**
+     * ============================================================================
+     * 8. MODALS (Add/Edit Habit, Custom Category Creator, Calendar Day Inspector)
+     * ============================================================================
+     */
+    function openModal(innerHtml) {
+      const backdrop = document.getElementById('modal-backdrop');
+      const panel = document.getElementById('modal-panel');
+      panel.innerHTML = innerHtml;
+      backdrop.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.add('hidden');
+    }
+
+    // Close modal when tapping outside panel
+    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-backdrop') closeModal();
+    });
+
+    // Add or Edit Habit Modal
+    let draftHabit = null;
+
+    function openHabitModal(editHabitId = null) {
+      const existing = editHabitId ? appState.habits.find(h => h.id === editHabitId) : null;
+      draftHabit = existing
+        ? { ...existing }
+        : {
+            id: null,
+            name: '',
+            categoryId: appState.categories[0]?.id || 'cat_health',
+            frequencyType: 'daily',
+            targetCount: 1
+          };
+      renderHabitModalContent();
+    }
+
+    function renderHabitModalContent() {
+      const isEdit = Boolean(draftHabit.id);
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-slate-900">${isEdit ? 'Edit Habit' : 'New Habit'}</h3>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold">✕</button>
+          </div>
+
+          <!-- Habit Name -->
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Habit Name</label>
+            <input id="habit-name-input" type="text" value="${escapeHtml(draftHabit.name)}" oninput="draftHabit.name = this.value" placeholder="e.g., Brush Teeth, Read 20 Pages..." class="w-full px-4 py-3 rounded-2xl bg-slate-100 text-slate-900 font-semibold text-sm focus:outline-hidden focus:ring-2 focus:ring-indigo-500" />
+          </div>
+
+          <!-- Category Selector + Custom Category Button -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-xs font-bold text-slate-500 uppercase">Category</label>
+              <button type="button" onclick="openCustomCategoryModal()" class="text-xs font-bold text-indigo-600 hover:underline">+ Custom Category</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2 max-h-40 overflow-y-auto no-scrollbar">
+              ${appState.categories.map(cat => {
+                const selected = draftHabit.categoryId === cat.id;
+                return `
+                  <button type="button" onclick="draftHabit.categoryId='${cat.id}'; renderHabitModalContent()" class="tap-scale p-2.5 rounded-2xl border text-left flex items-center gap-2 transition-all ${selected ? 'border-transparent text-white shadow-xs' : 'border-slate-200 bg-white text-slate-700'}" style="${selected ? `background-color: ${cat.color}` : ''}">
+                    <span class="text-lg">${cat.emoji}</span>
+                    <span class="text-xs font-bold truncate">${escapeHtml(cat.name)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Frequency Type & Target Count -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Frequency</label>
+              <select onchange="draftHabit.frequencyType = this.value; renderHabitModalContent()" class="w-full px-3 py-3 rounded-2xl bg-slate-100 text-slate-900 font-bold text-xs focus:outline-hidden">
+                <option value="daily" ${draftHabit.frequencyType === 'daily' ? 'selected' : ''}>Times per Day</option>
+                <option value="weekly" ${draftHabit.frequencyType === 'weekly' ? 'selected' : ''}>Times per Week</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Goal Target</label>
+              <div class="flex items-center justify-between bg-slate-100 rounded-2xl px-2 py-1.5">
+                <button type="button" onclick="draftHabit.targetCount = Math.max(1, draftHabit.targetCount - 1); renderHabitModalContent()" class="tap-scale w-8 h-8 rounded-xl bg-white shadow-xs font-extrabold text-slate-700">-</button>
+                <span class="text-sm font-extrabold text-slate-900">${draftHabit.targetCount}x</span>
+                <button type="button" onclick="draftHabit.targetCount = Math.min(10, draftHabit.targetCount + 1); renderHabitModalContent()" class="tap-scale w-8 h-8 rounded-xl bg-white shadow-xs font-extrabold text-slate-700">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Save / Delete Actions -->
+          <div class="pt-2 flex gap-2.5">
+            ${isEdit ? `<button type="button" onclick="deleteHabit('${draftHabit.id}')" class="tap-scale px-4 py-3.5 rounded-2xl bg-rose-50 text-rose-600 font-bold text-sm">Delete</button>` : ''}
+            <button type="button" onclick="saveHabitFromModal()" class="tap-scale flex-1 py-3.5 rounded-2xl bg-indigo-600 text-white font-extrabold text-sm shadow-lg shadow-indigo-500/25">
+              ${isEdit ? 'Save Changes' : 'Create Habit'}
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveHabitFromModal() {
+      const cleanName = (draftHabit.name || '').trim();
+      if (!cleanName) {
+        showToast('Name Required', 'Please enter a name for your habit.', '#F59E0B');
+        return;
+      }
+
+      if (draftHabit.id) {
+        const idx = appState.habits.findIndex(h => h.id === draftHabit.id);
+        if (idx !== -1) {
+          appState.habits[idx] = { ...appState.habits[idx], ...draftHabit, name: cleanName };
+        }
+      } else {
+        appState.habits.push({
+          id: 'hab_' + Date.now(),
+          name: cleanName,
+          categoryId: draftHabit.categoryId,
+          frequencyType: draftHabit.frequencyType,
+          targetCount: draftHabit.targetCount,
+          createdAt: toDateKey()
+        });
+      }
+
+      saveState();
+      closeModal();
+      renderApp();
+    }
+
+    function deleteHabit(habitId) {
+      appState.habits = appState.habits.filter(h => h.id !== habitId);
+      if (calendarSelectedHabitId === habitId) calendarSelectedHabitId = 'all';
+      saveState();
+      closeModal();
+      renderApp();
+      showToast('Habit Deleted', 'Removed from your tracker.', '#64748B');
+    }
+
+    // Custom Category Modal
+    let draftCategory = { name: '', emoji: '⭐', color: PALETTE_COLORS[0] };
+
+    function openCustomCategoryModal() {
+      draftCategory = { name: '', emoji: '⭐', color: PALETTE_COLORS[0] };
+      renderCustomCategoryModal();
+    }
+
+    function renderCustomCategoryModal() {
+      const quickEmojis = ['⭐', '🏃', '💧', '🧠', '🎸', '🌱', '💤', '🥗', '💻', '🧹', '✍️', '🎯'];
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-slate-900">New Custom Category</h3>
+            <button onclick="renderHabitModalContent()" class="text-xs font-bold text-slate-500">← Back</button>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Category Name</label>
+            <input type="text" value="${escapeHtml(draftCategory.name)}" oninput="draftCategory.name = this.value" placeholder="e.g., Language Study, Side Project" class="w-full px-4 py-3 rounded-2xl bg-slate-100 text-slate-900 font-semibold text-sm focus:outline-hidden focus:ring-2 focus:ring-indigo-500" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Choose Icon</label>
+            <div class="flex items-center gap-2">
+              <input type="text" maxlength="2" value="${draftCategory.emoji}" oninput="draftCategory.emoji = this.value || '⭐'" class="w-14 h-11 text-center text-xl rounded-2xl bg-slate-100 font-bold" />
+              <div class="flex gap-1.5 overflow-x-auto no-scrollbar py-1">
+                ${quickEmojis.map(em => `
+                  <button type="button" onclick="draftCategory.emoji='${em}'; renderCustomCategoryModal()" class="tap-scale w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-lg shrink-0">${em}</button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Accent Color</label>
+            <div class="grid grid-cols-6 gap-2.5">
+              ${PALETTE_COLORS.map(hex => `
+                <button type="button" onclick="draftCategory.color='${hex}'; renderCustomCategoryModal()" class="tap-scale h-9 rounded-xl transition-transform ${draftCategory.color === hex ? 'ring-2 ring-offset-2 ring-slate-900 scale-105' : ''}" style="background-color: ${hex}"></button>
+              `).join('')}
+            </div>
+          </div>
+
+          <button type="button" onclick="saveCustomCategory()" class="tap-scale w-full py-3.5 rounded-2xl text-white font-extrabold text-sm shadow-md" style="background-color: ${draftCategory.color}">
+            Save Category
+          </button>
+        </div>
+      `);
+    }
+
+    function saveCustomCategory() {
+      const cleanName = (draftCategory.name || '').trim();
+      if (!cleanName) {
+        showToast('Category Name Required', 'Give your custom category a name.', '#F59E0B');
+        return;
+      }
+      const newCat = {
+        id: 'cat_' + Date.now(),
+        name: cleanName,
+        emoji: draftCategory.emoji || '⭐',
+        color: draftCategory.color
+      };
+      appState.categories.push(newCat);
+      saveState();
+
+      if (draftHabit) {
+        draftHabit.categoryId = newCat.id;
+        renderHabitModalContent();
+      } else {
+        closeModal();
+        renderApp();
+      }
+    }
+
+    // Calendar Day Inspector Modal (Lets user toggle past/present check-ins easily)
+    function openDayInspectorModal(dateKey) {
+      const niceDate = parseDateKey(dateKey).toLocaleDateString('en-US', {
+        weekday: 'long',
+        month: 'short',
+        day: 'numeric'
+      });
+
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-[11px] font-bold uppercase text-indigo-500">Day Log</p>
+              <h3 class="text-lg font-extrabold text-slate-900">${niceDate}</h3>
+            </div>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold">✕</button>
+          </div>
+
+          <div class="space-y-2.5 max-h-[55vh] overflow-y-auto no-scrollbar">
+            ${appState.habits.length === 0 ? `<p class="text-xs text-slate-500 text-center py-4">No habits created yet.</p>` : appState.habits.map(h => {
+              const cat = getCategory(h.categoryId);
+              const count = getHabitCountOnDate(h.id, dateKey);
+              const done = isHabitCompletedOnDate(h, dateKey);
+              return `
+                <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="text-xl">${cat.emoji}</span>
+                    <div class="min-w-0">
+                      <p class="text-sm font-bold text-slate-800 truncate">${escapeHtml(h.name)}</p>
+                      <p class="text-[11px] text-slate-400">Logged on this date: ${count}</p>
+                    </div>
+                  </div>
+                  <button onclick="incrementHabit('${h.id}', '${dateKey}'); openDayInspectorModal('${dateKey}')" class="tap-scale px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all" style="background-color: ${done ? cat.color : '#E2E8F0'}; color: ${done ? '#FFFFFF' : '#334155'}">
+                    ${done ? '✓ Done' : '+ Log'}
+                  </button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Boot App
+    renderApp();
+  </script>
+</body>
+</html>

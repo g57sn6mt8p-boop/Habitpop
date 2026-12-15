@@ -134,7 +134,7 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.92rem;
+      font-size: 1rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -338,18 +338,22 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 13px 14px;
+      padding: 13px 12px;
       margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
       box-shadow: var(--shadow);
       transition: transform 0.15s ease, border-color 0.2s ease;
     }
 
     .habit-card.completed {
       border-color: var(--accent-green);
+    }
+
+    .habit-card.overachieved {
+      border-color: var(--accent-amber);
     }
 
     .habit-card.rest-day {
@@ -359,20 +363,20 @@
     .habit-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-width: 0;
       flex: 1;
       cursor: pointer;
     }
 
     .habit-icon {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       flex-shrink: 0;
     }
 
@@ -382,7 +386,7 @@
     }
 
     .habit-name {
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
@@ -393,61 +397,91 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       margin-top: 3px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
       font-weight: 600;
     }
 
     .cat-tag {
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 6px;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
+    }
+
+    .bonus-pill {
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      background: rgba(245, 158, 11, 0.18);
+      color: var(--accent-amber);
     }
 
     .habit-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
-    .tap-counter {
-      min-width: 54px;
-      height: 40px;
-      padding: 0 12px;
-      border-radius: 13px;
-      border: 2px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 0.85rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
+    .stepper-group {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      transition: all 0.15s ease;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
+      height: 38px;
     }
 
-    .tap-counter.done {
+    .stepper-group.done {
       background: var(--accent-green);
       border-color: var(--accent-green);
       color: #fff;
     }
 
-    .tap-counter:active {
-      transform: scale(0.92);
+    .stepper-group.overachieved {
+      background: var(--accent-amber);
+      border-color: var(--accent-amber);
+      color: #fff;
+    }
+
+    .step-btn {
+      width: 28px;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-btn:active {
+      background: rgba(0, 0, 0, 0.12);
+    }
+
+    .step-val {
+      padding: 0 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .edit-mini-btn {
-      padding: 6px 8px;
+      padding: 6px 7px;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text-muted);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -719,7 +753,8 @@
       padding: 18px;
       color: #fff;
       margin-bottom: 14px;
-      box-shadow: 0 10px 24px rgba(236, 72, 153, 0.25);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+      transition: background 0.25s ease;
     }
 
     .social-top {
@@ -880,6 +915,16 @@
       cursor: pointer;
     }
 
+    .credit-footer {
+      text-align: center;
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      opacity: 0.75;
+      margin-top: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
     /* Pinned Bottom Dock */
     #bottom-nav {
       position: fixed;
@@ -930,7 +975,7 @@
       background: var(--primary);
     }
 
-    /* Centered iPhone-Safe Toasts */
+    /* Centered iPhone-Safe Single Toast */
     #toast-container {
       position: fixed;
       top: calc(16px + env(safe-area-inset-top));
@@ -941,24 +986,25 @@
       z-index: 2000;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      align-items: center;
       pointer-events: none;
     }
 
     .toast {
+      width: 100%;
       background: var(--text);
       color: var(--bg);
-      padding: 12px 16px;
+      padding: 11px 16px;
       border-radius: 16px;
       font-size: 0.84rem;
       font-weight: 700;
       text-align: center;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
-      animation: toastIn 0.22s ease;
+      animation: toastIn 0.18s ease;
     }
 
     @keyframes toastIn {
-      from { opacity: 0; transform: translateY(-10px); }
+      from { opacity: 0; transform: translateY(-8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -1107,6 +1153,7 @@
     #auth-screen {
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 24px 18px;
@@ -1122,6 +1169,17 @@
       padding: 24px 20px;
       box-shadow: var(--shadow);
     }
+
+    .auth-intro-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 11px 13px;
+      margin-bottom: 16px;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
   </style>
 </head>
 <body>
@@ -1130,11 +1188,16 @@
   <!-- AUTH SCREEN -->
   <div id="auth-screen" style="display:none;">
     <div class="auth-card">
-      <div style="text-align:center; margin-bottom:18px;">
-        <div class="brand-title" style="font-size:2rem;">HabitPop</div>
-        <p style="font-size:0.84rem; color:var(--text-muted); margin-top:4px; font-weight:600;">
-          Private, colorful habit & streak tracking on your device
+      <div style="text-align:center; margin-bottom:14px;">
+        <div class="brand-title" style="font-size:2.1rem;">HabitPop</div>
+        <p style="font-size:0.84rem; color:var(--text-muted); margin-top:4px; font-weight:700;">
+          Build streaks, track daily goals, and level up your routine
         </p>
+      </div>
+
+      <div class="auth-intro-box">
+        <strong>What is HabitPop?</strong><br />
+        HabitPop is a colorful, distraction-free personal habit tracker. Create custom habits with daily targets, track your consistency on an interactive streak calendar, write quick daily journal reflections, and unlock 50 achievements—all stored privately on your device.
       </div>
 
       <div class="segmented" style="width:100%; display:grid; grid-template-columns:1fr 1fr; margin-bottom:14px;">
@@ -1153,12 +1216,13 @@
 
       <button class="btn-primary" id="auth-submit-btn" onclick="handleAuthSubmit()">Sign In</button>
 
-      <div style="margin-top:12px;">
+      <div style="margin-top:10px;">
         <button class="btn-secondary" onclick="quickGuestLogin()">Instant Local Guest Profile</button>
       </div>
-      <p style="font-size:0.72rem; color:var(--text-muted); text-align:center; margin-top:12px; line-height:1.4;">
+      <p style="font-size:0.71rem; color:var(--text-muted); text-align:center; margin-top:12px; line-height:1.4;">
         Local Mode keeps 100% of your habits, journal entries, and profile inside this device's browser storage. Nothing is uploaded externally.
       </p>
+      <div class="credit-footer">Made by: AbsolutelyJohnD</div>
     </div>
   </div>
 
@@ -1170,9 +1234,9 @@
         <div class="brand-sub" id="header-date-label">Wednesday, Dec 16</div>
       </div>
       <div class="header-actions">
-        <span class="mode-badge" id="storage-badge">Local</span>
-        <button class="icon-btn" id="sound-toggle-btn" onclick="toggleSound()" title="Toggle Sounds" style="width:auto; padding:0 9px; font-size:0.72rem;">SFX On</button>
-        <button class="icon-btn" id="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark Mode" style="width:auto; padding:0 9px; font-size:0.72rem;">Dark</button>
+        <span class="mode-badge" id="storage-badge">Local 🔒</span>
+        <button class="icon-btn" id="sound-toggle-btn" onclick="toggleSound()" title="Toggle Sounds">🔊</button>
+        <button class="icon-btn" id="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark Mode">🌙</button>
         <button class="add-top-btn" onclick="openHabitModal()" title="Add New Habit">+</button>
       </div>
     </header>
@@ -1186,7 +1250,7 @@
             <button id="btn-day-yesterday" onclick="setActiveDayOffset(-1)">Yesterday</button>
           </div>
           <div class="freeze-pill" title="Earned 1 per 7-day streak (max 2)">
-            <span id="freeze-count">1</span> Streak Freeze
+            🛡️ <span id="freeze-count">1</span> Streak Freeze
           </div>
         </div>
 
@@ -1284,7 +1348,7 @@
 
       <!-- ME / SOCIAL PROFILE TAB -->
       <section id="tab-me" class="tab-view">
-        <div class="social-banner">
+        <div class="social-banner" id="profile-banner-card">
           <div class="social-top">
             <div class="avatar-circle" id="profile-avatar-display">😎</div>
             <div style="min-width:0; flex:1;">
@@ -1298,6 +1362,11 @@
 
         <div class="card">
           <h3 style="font-size:0.98rem; font-weight:900; margin-bottom:12px;">Edit Profile</h3>
+
+          <div class="form-group">
+            <label class="form-label">Profile Banner Color</label>
+            <div class="color-row" id="banner-color-row"></div>
+          </div>
 
           <div class="dual-input-row form-group">
             <div>
@@ -1390,6 +1459,8 @@
             <button class="btn-danger" onclick="logoutUser()">Sign Out (<span id="current-user-label">user</span>)</button>
           </div>
         </div>
+
+        <div class="credit-footer" style="margin-bottom:8px;">Made by: AbsolutelyJohnD</div>
       </section>
     </main>
 
@@ -1541,6 +1612,15 @@
 
     const HABIT_COLORS = ["#6c5ce7", "#ec4899", "#10b981", "#3b82f6", "#f59e0b", "#ef4444", "#14b8a6", "#8b5cf6"];
 
+    const BANNER_THEMES = [
+      { id: "pink", label: "Pink Pop", swatch: "#ec4899", grad: "linear-gradient(135deg, #db2777 0%, #f43f5e 52%, #fb7185 100%)" },
+      { id: "purple", label: "Royal Purple", swatch: "#6c5ce7", grad: "linear-gradient(135deg, #5b21b6 0%, #6c5ce7 55%, #8b5cf6 100%)" },
+      { id: "blue", label: "Ocean Blue", swatch: "#3b82f6", grad: "linear-gradient(135deg, #1d4ed8 0%, #3b82f6 55%, #38bdf8 100%)" },
+      { id: "green", label: "Emerald", swatch: "#10b981", grad: "linear-gradient(135deg, #047857 0%, #10b981 55%, #34d399 100%)" },
+      { id: "amber", label: "Sunset Gold", swatch: "#f59e0b", grad: "linear-gradient(135deg, #d97706 0%, #f59e0b 55%, #fbbf24 100%)" },
+      { id: "slate", label: "Midnight", swatch: "#334155", grad: "linear-gradient(135deg, #0f172a 0%, #334155 55%, #475569 100%)" }
+    ];
+
     const DEFAULT_CATEGORIES = [
       { id: "cat_health", name: "Health & Fitness", color: "#10b981" },
       { id: "cat_hygiene", name: "Daily Hygiene", color: "#3b82f6" },
@@ -1561,7 +1641,6 @@
 
     // ========= 50 TROPHIES (38 VISIBLE + 12 SECRET ???) =========
     const TROPHIES = [
-      // Streaks (17)
       { id: "st_1", name: "First Step", desc: "Reach a 1-day habit streak.", icon: "🌱", secret: false, check: s => s.bestStreak >= 1 },
       { id: "st_3", name: "Spark", desc: "Reach a 3-day habit streak.", icon: "🔥", secret: false, check: s => s.bestStreak >= 3 },
       { id: "st_5", name: "High Five", desc: "Reach a 5-day habit streak.", icon: "🖐️", secret: false, check: s => s.bestStreak >= 5 },
@@ -1580,7 +1659,6 @@
       { id: "st_250", name: "Mythic Pace", desc: "Reach a 250-day habit streak.", icon: "🐉", secret: false, check: s => s.bestStreak >= 250 },
       { id: "st_365", name: "Year of Mastery", desc: "Reach a 365-day habit streak.", icon: "🪐", secret: false, check: s => s.bestStreak >= 365 },
 
-      // Volume (10)
       { id: "vol_1", name: "First Tap", desc: "Complete your very first check-in.", icon: "👆", secret: false, check: s => s.totalCheckins >= 1 },
       { id: "vol_10", name: "Warming Up", desc: "Log 10 total habit check-ins.", icon: "🌤️", secret: false, check: s => s.totalCheckins >= 10 },
       { id: "vol_25", name: "Quarter Century", desc: "Log 25 total habit check-ins.", icon: "🎯", secret: false, check: s => s.totalCheckins >= 25 },
@@ -1592,7 +1670,6 @@
       { id: "vol_2500", name: "Titan of Routine", desc: "Log 2,500 total habit check-ins.", icon: "🗿", secret: false, check: s => s.totalCheckins >= 2500 },
       { id: "vol_5000", name: "Immortal Builder", desc: "Log 5,000 total habit check-ins.", icon: "☀️", secret: false, check: s => s.totalCheckins >= 5000 },
 
-      // Perfect Days, Journal, Categories, Profile (11)
       { id: "perf_1", name: "Clean Sweep", desc: "Complete 100% of scheduled habits in a day.", icon: "✨", secret: false, check: s => s.perfectDays >= 1 },
       { id: "perf_3", name: "Hat Trick", desc: "Achieve 3 perfect days.", icon: "🎩", secret: false, check: s => s.perfectDays >= 3 },
       { id: "perf_7", name: "Flawless Week", desc: "Achieve 7 perfect days.", icon: "🌈", secret: false, check: s => s.perfectDays >= 7 },
@@ -1610,7 +1687,7 @@
       { id: "sec_night", name: "Night Owl", desc: "Log a habit after 11:00 PM.", hint: "Late-night dedication pays off...", icon: "🦉", secret: true, check: (s, u) => !!u.flags.nightOwl },
       { id: "sec_wknd", name: "Weekend Warrior", desc: "Complete a perfect day on Saturday or Sunday.", hint: "Don't take the weekend off...", icon: "🏕️", secret: true, check: (s, u) => !!u.flags.weekendWarrior },
       { id: "sec_mon", name: "Monday Momentum", desc: "Complete a perfect day on a Monday.", hint: "Conquer the start of the week...", icon: "🚀", secret: true, check: (s, u) => !!u.flags.mondayMomentum },
-      { id: "sec_over", name: "Overachiever", desc: "Tap a habit past its 100% daily target.", hint: "Give 110% effort on a habit...", icon: "💥", secret: true, check: (s, u) => !!u.flags.overachiever },
+      { id: "sec_over", name: "Overachiever", desc: "Push a habit past its 100% daily target.", hint: "Give 110% effort on a habit...", icon: "💥", secret: true, check: (s, u) => !!u.flags.overachiever },
       { id: "sec_dark", name: "Night Shift", desc: "Complete a habit while in Dark Mode.", hint: "Switch to the dark side and log a win...", icon: "🌑", secret: true, check: (s, u) => !!u.flags.nightShift },
       { id: "sec_think", name: "Deep Thinker", desc: "Write a journal entry longer than 120 characters.", hint: "Pour your thoughts into the journal...", icon: "💭", secret: true, check: s => s.longestJournal >= 120 },
       { id: "sec_coll", name: "Habit Collector", desc: "Have 8 or more active habits at once.", hint: "Build a big roster of routines...", icon: "🧺", secret: true, check: (s, u) => u.habits.length >= 8 },
@@ -1633,6 +1710,7 @@
     let selectedEmojiCat = "Fitness";
     let selectedColor = HABIT_COLORS[0];
     let confirmCallback = null;
+    let toastTimer = null;
 
     function getDateStr(offsetDays = 0) {
       const d = new Date();
@@ -1669,6 +1747,7 @@
         soundEnabled: true,
         darkMode: false,
         profile: {
+          bannerTheme: "pink",
           avatar: "😎",
           name: displayName,
           handle: "@" + displayName.toLowerCase().replace(/[^a-z0-9]/g, "") || "@habitpop",
@@ -1794,7 +1873,7 @@
       saveUserData();
       updateHeaderButtons();
       if (userData.soundEnabled) playTone("complete");
-      showToast(userData.soundEnabled ? "Sound effects ON" : "Sound effects muted");
+      showToast(userData.soundEnabled ? "Sound effects ON 🔊" : "Sound effects muted 🔇");
     }
 
     function toggleTheme() {
@@ -1809,8 +1888,8 @@
     }
 
     function updateHeaderButtons() {
-      document.getElementById("theme-toggle-btn").textContent = userData.darkMode ? "Light" : "Dark";
-      document.getElementById("sound-toggle-btn").textContent = userData.soundEnabled ? "SFX On" : "Muted";
+      document.getElementById("theme-toggle-btn").textContent = userData.darkMode ? "☀️" : "🌙";
+      document.getElementById("sound-toggle-btn").textContent = userData.soundEnabled ? "🔊" : "🔇";
     }
 
     // ========= BOOT & NAVIGATION =========
@@ -1895,28 +1974,33 @@
           items.forEach(h => {
             const count = dayLog[h.id] || 0;
             const isDone = count >= h.target;
+            const bonusCount = Math.max(0, count - h.target);
+            const isOver = bonusCount > 0;
             const isScheduled = (h.days || [0,1,2,3,4,5,6]).includes(dow);
             const cat = userData.categories.find(c => c.id === h.categoryId) || { name: "General", color: "#6c5ce7" };
             const streak = calculateHabitStreak(h.id);
 
             const card = document.createElement("div");
-            card.className = `habit-card ${isDone ? "completed" : ""} ${!isScheduled ? "rest-day" : ""}`;
+            card.className = `habit-card ${isOver ? "overachieved" : (isDone ? "completed" : "")} ${!isScheduled ? "rest-day" : ""}`;
             card.innerHTML = `
-              <div class="habit-left" onclick="incrementHabit('${h.id}')">
+              <div class="habit-left" onclick="adjustHabitCount('${h.id}', 1)">
                 <div class="habit-icon" style="background:${h.color}22; color:${h.color};">${h.emoji}</div>
                 <div class="habit-info">
                   <div class="habit-name">${escapeHtml(h.name)}</div>
                   <div class="habit-meta">
                     <span class="cat-tag" style="background:${cat.color}20; color:${cat.color};">${escapeHtml(cat.name)}</span>
                     <span>${streak}d streak</span>
+                    ${isOver ? `<span class="bonus-pill">+${bonusCount} Bonus</span>` : ""}
                     ${!isScheduled ? `<span>• Rest Day</span>` : ""}
                   </div>
                 </div>
               </div>
               <div class="habit-right">
-                <button class="tap-counter ${isDone ? "done" : ""}" onclick="incrementHabit('${h.id}')">
-                  ${isDone && h.target === 1 ? "Done" : `${count}/${h.target}`}
-                </button>
+                <div class="stepper-group ${isOver ? "overachieved" : (isDone ? "done" : "")}">
+                  <button class="step-btn" onclick="adjustHabitCount('${h.id}', -1)" title="Decrease">−</button>
+                  <span class="step-val" onclick="adjustHabitCount('${h.id}', 1)">${count}/${h.target}</span>
+                  <button class="step-btn" onclick="adjustHabitCount('${h.id}', 1)" title="Increase">+</button>
+                </div>
                 <button class="edit-mini-btn" onclick="openHabitModal('${h.id}')" title="Edit">Edit</button>
               </div>
             `;
@@ -1928,33 +2012,36 @@
       document.getElementById("today-journal-input").value = userData.journals[dateStr] || "";
     }
 
-    function incrementHabit(habitId) {
+    function adjustHabitCount(habitId, delta) {
       const dateStr = getDateStr(activeDayOffset);
       const habit = userData.habits.find(h => h.id === habitId);
       if (!habit) return;
 
       if (!userData.logs[dateStr]) userData.logs[dateStr] = {};
       const current = userData.logs[dateStr][habitId] || 0;
+      const next = Math.max(0, current + delta);
+      if (next === current) return;
 
-      let next = current + 1;
-      if (current > habit.target) {
-        next = 0;
-      }
       userData.logs[dateStr][habitId] = next;
 
-      const hour = new Date().getHours();
-      if (next > 0 && hour < 7) userData.flags.earlyBird = true;
-      if (next > 0 && hour >= 23) userData.flags.nightOwl = true;
-      if (next > habit.target) userData.flags.overachiever = true;
-      if (next >= habit.target && userData.darkMode) userData.flags.nightShift = true;
-      if (next > 0 && activeDayOffset === -1) userData.flags.timeTraveler = true;
+      if (delta > 0) {
+        const hour = new Date().getHours();
+        if (next > 0 && hour < 7) userData.flags.earlyBird = true;
+        if (next > 0 && hour >= 23) userData.flags.nightOwl = true;
+        if (next > habit.target) userData.flags.overachiever = true;
+        if (next >= habit.target && userData.darkMode) userData.flags.nightShift = true;
+        if (next > 0 && activeDayOffset === -1) userData.flags.timeTraveler = true;
 
-      if (next === habit.target) {
-        playTone("complete");
-        showToast(`${habit.name} completed!`);
-      } else if (next > habit.target) {
-        playTone("complete");
-        showToast(`Overachiever bonus on ${habit.name}!`);
+        if (next === habit.target) {
+          playTone("complete");
+          showToast(`${habit.name} completed!`);
+        } else if (next > habit.target) {
+          playTone("complete");
+          const bonus = next - habit.target;
+          showToast(`Overachiever +${bonus} on ${habit.name}!`);
+        } else {
+          playTone("tap");
+        }
       } else {
         playTone("tap");
       }
@@ -2115,7 +2202,11 @@
       if (completed.length === 0) {
         listEl.textContent = "No habits completed on this date.";
       } else {
-        listEl.innerHTML = completed.map(h => `<span style="display:inline-block; margin-right:8px;">${h.emoji} ${escapeHtml(h.name)}</span>`).join("");
+        listEl.innerHTML = completed.map(h => {
+          const val = log[h.id] || 0;
+          const bonus = val > h.target ? ` (+${val - h.target})` : "";
+          return `<span style="display:inline-block; margin-right:8px;">${h.emoji} ${escapeHtml(h.name)}${bonus}</span>`;
+        }).join("");
       }
 
       document.getElementById("cal-journal-input").value = userData.journals[calSelectedDateStr] || "";
@@ -2233,7 +2324,7 @@
         saveUserData();
         if (notify) {
           playTone("trophy");
-          newlyUnlocked.forEach(t => showToast(`Trophy Unlocked: ${t.name}!`));
+          showToast(`Trophy Unlocked: ${newlyUnlocked[0].name}!`);
         }
       }
     }
@@ -2295,6 +2386,25 @@
       return "";
     }
 
+    function selectBannerTheme(themeId) {
+      userData.profile.bannerTheme = themeId;
+      applyBannerTheme(themeId);
+      renderBannerSwatches();
+    }
+
+    function applyBannerTheme(themeId) {
+      const found = BANNER_THEMES.find(t => t.id === themeId) || BANNER_THEMES[0];
+      document.getElementById("profile-banner-card").style.background = found.grad;
+    }
+
+    function renderBannerSwatches() {
+      const current = userData.profile.bannerTheme || "pink";
+      const row = document.getElementById("banner-color-row");
+      row.innerHTML = BANNER_THEMES.map(t =>
+        `<div class="color-dot ${t.id === current ? "selected" : ""}" style="background:${t.swatch};" title="${t.label}" onclick="selectBannerTheme('${t.id}')"></div>`
+      ).join("");
+    }
+
     function setHeightUnit(unit) {
       userData.profile.heightUnit = unit;
       document.getElementById("h-unit-cm").classList.toggle("active", unit === "cm");
@@ -2313,6 +2423,9 @@
 
     function renderProfileForm() {
       const p = userData.profile;
+      renderBannerSwatches();
+      applyBannerTheme(p.bannerTheme || "pink");
+
       document.getElementById("prof-avatar").value = p.avatar || "😎";
       document.getElementById("prof-handle").value = p.handle || "";
       document.getElementById("prof-name").value = p.name || "";
@@ -2484,7 +2597,7 @@
 
     function pickHabitColor(c) {
       selectedColor = c;
-      document.querySelectorAll(".color-dot").forEach(el => {
+      document.querySelectorAll("#habit-color-row .color-dot").forEach(el => {
         el.classList.toggle("selected", el.dataset.color === c);
       });
     }
@@ -2648,17 +2761,25 @@
       document.getElementById(id).classList.remove("open");
     }
 
+    // Single-slot toast so rapid taps never flood the screen
     function showToast(msg) {
       const box = document.getElementById("toast-container");
+      if (toastTimer) {
+        clearTimeout(toastTimer);
+        toastTimer = null;
+      }
+      box.innerHTML = "";
       const el = document.createElement("div");
       el.className = "toast";
       el.textContent = msg;
       box.appendChild(el);
-      setTimeout(() => {
+      toastTimer = setTimeout(() => {
         el.style.opacity = "0";
-        el.style.transition = "opacity 0.25s ease";
-        setTimeout(() => el.remove(), 260);
-      }, 2400);
+        el.style.transition = "opacity 0.2s ease";
+        setTimeout(() => {
+          if (box.contains(el)) el.remove();
+        }, 210);
+      }, 1800);
     }
 
     function escapeHtml(str) {

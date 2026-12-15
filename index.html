@@ -5,8 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="HabitPop" />
   <meta name="theme-color" content="#F8FAFC" id="meta-theme-color" />
-  <title>HabitPop — Habit Tracker, Journal & 50 Trophies</title>
+  <title>HabitPop — iPhone Habit Tracker, Journal & 50 Trophies</title>
+
+  <!-- Dynamic Apple Touch Icon & PWA Manifest placeholders -->
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" href="" />
+  <link id="pwa-manifest-link" rel="manifest" href="" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -23,7 +28,7 @@
     }
   </script>
 
-  <!-- Official Supabase JS v2 CDN -->
+  <!-- Official Supabase JS v2 CDN (used only if user configures Supabase Cloud Sync) -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <!-- Inter Font -->
@@ -66,13 +71,10 @@
 
     /* Safe-area padding for notched iPhones */
     .safe-top {
-      padding-top: max(1.2rem, env(safe-area-inset-top));
-    }
-    .safe-bottom {
-      padding-bottom: max(0.85rem, env(safe-area-inset-bottom));
+      padding-top: max(1.15rem, env(safe-area-inset-top));
     }
 
-    /* Fixed Bottom Navigation Dock — always pinned to the bottom of the screen */
+    /* Pinned Bottom Navigation Dock — permanently anchored to bottom of screen */
     #bottom-nav {
       position: fixed;
       bottom: 0;
@@ -88,10 +90,10 @@
 
     /* Main Scrollable Content Clearance above Fixed Dock */
     #main-content {
-      padding-bottom: calc(115px + env(safe-area-inset-bottom));
+      padding-bottom: calc(120px + env(safe-area-inset-bottom));
     }
 
-    /* Centered Toast Container — strictly bounded inside iPhone viewport */
+    /* Centered Mobile-Safe Toast Container — strictly bounded inside iPhone viewport */
     #toast-container {
       position: fixed;
       top: max(14px, env(safe-area-inset-top));
@@ -143,7 +145,7 @@
     #modal-panel {
       width: 100%;
       max-width: 400px;
-      max-height: calc(100dvh - 40px);
+      max-height: calc(100dvh - 36px);
       overflow-y: auto;
       animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
@@ -176,18 +178,28 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <p id="header-subtitle" class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 truncate">Today</p>
-            <span id="sync-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400">Local</span>
+            <span id="sync-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400">🔒 Local</span>
           </div>
           <h1 id="header-title" class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight truncate">HabitPop</h1>
         </div>
 
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Sound Effects Toggle -->
+          <button onclick="toggleSound()" id="sound-toggle-btn" class="tap-scale w-9 h-9 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center border border-slate-200/70 dark:border-slate-700" aria-label="Toggle Sound Effects" title="Toggle Sound Effects">
+            <svg id="icon-sound-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+            </svg>
+            <svg id="icon-sound-off" class="w-4 h-4 hidden text-slate-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.531V19.94a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.506-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.395C2.806 8.757 3.63 8.25 4.51 8.25H6.75z" />
+            </svg>
+          </button>
+
           <!-- Dark / Light Mode Toggle -->
-          <button onclick="toggleTheme()" id="theme-toggle-btn" class="tap-scale w-10 h-10 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-300 flex items-center justify-center border border-slate-200/70 dark:border-slate-700" aria-label="Toggle Dark Mode" title="Toggle Dark/Light Theme">
-            <svg id="icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <button onclick="toggleTheme()" id="theme-toggle-btn" class="tap-scale w-9 h-9 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-300 flex items-center justify-center border border-slate-200/70 dark:border-slate-700" aria-label="Toggle Dark Mode" title="Toggle Dark/Light Theme">
+            <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
             </svg>
-            <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
             </svg>
           </button>
@@ -205,7 +217,7 @@
       <!-- Dynamic View Content -->
     </main>
 
-    <!-- Always-Visible Fixed Bottom Navigation Dock (Today, Calendar, Trophies, Me) -->
+    <!-- Pinned Bottom Navigation Dock (Today, Calendar, Trophies, Me) -->
     <nav id="bottom-nav" class="bg-white/90 dark:bg-slate-900/90 border-t border-slate-200/80 dark:border-slate-800 px-3 pt-2.5 flex justify-around items-center shadow-[0_-6px_24px_rgba(15,23,42,0.06)] dark:shadow-[0_-6px_24px_rgba(0,0,0,0.35)] transition-colors">
       <button onclick="switchTab('today')" id="nav-today" class="tap-scale flex flex-col items-center gap-1 px-3 py-1.5 rounded-2xl text-indigo-600 dark:text-indigo-400">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -248,26 +260,73 @@
   <script>
     /**
      * ============================================================================
-     * 1. SUPABASE CLOUD CONFIGURATION (OPTIONAL)
+     * 1. DYNAMIC IPHONE HOME SCREEN ICON & PWA MANIFEST GENERATOR
      * ============================================================================
-     * Want real multi-user cloud accounts across devices?
-     * 1. Create a free project at https://supabase.com
-     * 2. Run this SQL in Supabase SQL Editor:
-     *    create table user_habit_state (
-     *      user_id uuid references auth.users on delete cascade primary key,
-     *      state jsonb not null,
-     *      updated_at timestamptz default now()
-     *    );
-     *    alter table user_habit_state enable row level security;
-     *    create policy "Users manage own state" on user_habit_state
-     *      for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
-     * 3. Paste your Project URL & Anon Key below (or enter them inside the app UI!).
+     */
+    function generatePwaAssets() {
+      try {
+        const iconCanvas = document.createElement('canvas');
+        iconCanvas.width = 512;
+        iconCanvas.height = 512;
+        const ctx = iconCanvas.getContext('2d');
+
+        // Vibrant Gradient Rounded App Icon
+        const grad = ctx.createLinearGradient(0, 0, 512, 512);
+        grad.addColorStop(0, '#4F46E5');
+        grad.addColorStop(0.5, '#7C3AED');
+        grad.addColorStop(1, '#EC4899');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 512, 512);
+
+        // Crisp White Checkmark Emblem
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 46;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(155, 265);
+        ctx.lineTo(225, 335);
+        ctx.lineTo(365, 185);
+        ctx.stroke();
+
+        // Sparkle accent
+        ctx.fillStyle = '#FDE047';
+        ctx.beginPath();
+        ctx.arc(365, 130, 22, 0, Math.PI * 2);
+        ctx.fill();
+
+        const pngDataUrl = iconCanvas.toDataURL('image/png');
+        const appleLink = document.getElementById('apple-touch-icon-link');
+        if (appleLink) appleLink.href = pngDataUrl;
+
+        const manifestObj = {
+          name: 'HabitPop — Personal Habit Tracker',
+          short_name: 'HabitPop',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#0F172A',
+          theme_color: '#4F46E5',
+          icons: [{ src: pngDataUrl, sizes: '512x512', type: 'image/png' }]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestLink = document.getElementById('pwa-manifest-link');
+        if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
+      } catch (e) {
+        console.warn('PWA icon generation skipped:', e);
+      }
+    }
+    generatePwaAssets();
+
+    /**
+     * ============================================================================
+     * 2. SYSTEM CONFIG, THEME & WEB AUDIO SYNTHESIZED SOUND EFFECTS
+     * ============================================================================
      */
     const DEFAULT_SUPABASE_URL = '';
     const DEFAULT_SUPABASE_ANON_KEY = '';
 
-    const CONFIG_STORAGE_KEY = 'habitpop_sys_config_v3';
-    const LOCAL_USERS_KEY = 'habitpop_local_users_v3';
+    const CONFIG_STORAGE_KEY = 'habitpop_sys_config_v4';
+    const LOCAL_USERS_KEY = 'habitpop_local_users_v4';
 
     let sysConfig = loadSysConfig();
     let supabaseClient = null;
@@ -278,12 +337,19 @@
         const raw = localStorage.getItem(CONFIG_STORAGE_KEY);
         return raw ? JSON.parse(raw) : {
           theme: 'light',
+          soundEnabled: true,
           supabaseUrl: DEFAULT_SUPABASE_URL,
           supabaseKey: DEFAULT_SUPABASE_ANON_KEY,
           activeSession: null
         };
       } catch (e) {
-        return { theme: 'light', supabaseUrl: DEFAULT_SUPABASE_URL, supabaseKey: DEFAULT_SUPABASE_ANON_KEY, activeSession: null };
+        return {
+          theme: 'light',
+          soundEnabled: true,
+          supabaseUrl: DEFAULT_SUPABASE_URL,
+          supabaseKey: DEFAULT_SUPABASE_ANON_KEY,
+          activeSession: null
+        };
       }
     }
 
@@ -312,11 +378,6 @@
       return false;
     }
 
-    /**
-     * ============================================================================
-     * 2. THEME (DARK / LIGHT MODE)
-     * ============================================================================
-     */
     function applyTheme(theme) {
       const isDark = theme === 'dark';
       document.documentElement.classList.toggle('dark', isDark);
@@ -339,11 +400,91 @@
       applyTheme(sysConfig.theme);
     }
 
+    function applySoundIcon() {
+      const enabled = sysConfig.soundEnabled !== false;
+      const onIcon = document.getElementById('icon-sound-on');
+      const offIcon = document.getElementById('icon-sound-off');
+      if (onIcon && offIcon) {
+        onIcon.classList.toggle('hidden', !enabled);
+        offIcon.classList.toggle('hidden', enabled);
+      }
+    }
+
+    function toggleSound() {
+      sysConfig.soundEnabled = !(sysConfig.soundEnabled !== false);
+      saveSysConfig();
+      applySoundIcon();
+      if (sysConfig.soundEnabled) {
+        playSoundEffect('tap');
+        showToast('Sound Effects On', 'Tactile Web Audio chimes enabled.', '#10B981');
+      } else {
+        showToast('Sound Effects Muted', 'Silent mode active.', '#64748B');
+      }
+    }
+
+    // Web Audio API Synthesizer (Zero external audio files needed)
+    let audioCtx = null;
+    function playSoundEffect(type = 'tap') {
+      if (sysConfig.soundEnabled === false) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        if (type === 'tap') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.09);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.11);
+        } else if (type === 'complete') {
+          [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            const t = now + idx * 0.065;
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.15, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + 0.26);
+          });
+        } else if (type === 'trophy') {
+          [587.33, 739.99, 880.00, 1174.66].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            const t = now + idx * 0.09;
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.18, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + 0.37);
+          });
+        }
+      } catch (e) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
     applyTheme(sysConfig.theme || 'light');
+    applySoundIcon();
 
     /**
      * ============================================================================
-     * 3. CATEGORIES, PROFILE REASONS, JOURNAL PROMPTS & 50 ACHIEVEMENTS
+     * 3. CATEGORIES, SCHEDULING, TIME-OF-DAY & 50 ACHIEVEMENTS
      * ============================================================================
      */
     const DEFAULT_CATEGORIES = [
@@ -361,6 +502,16 @@
       '#84CC16', '#EF4444', '#3B82F6', '#D946EF'
     ];
 
+    const TIME_OF_DAY_GROUPS = [
+      { id: 'morning', label: 'Morning', emoji: '🌅' },
+      { id: 'afternoon', label: 'Afternoon', emoji: '☀️' },
+      { id: 'evening', label: 'Evening', emoji: '🌙' },
+      { id: 'anytime', label: 'Anytime', emoji: '✨' }
+    ];
+
+    const DAY_LETTERS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+    const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
     const PROFILE_REASON_OPTIONS = [
       'Build daily discipline',
       'Health & fitness',
@@ -372,7 +523,7 @@
 
     const JOURNAL_STARTER_PROMPTS = [
       "I couldn’t do my habits today, but I’m ready for tomorrow!",
-      "Tomorrow I plan to focus on ",
+      "Tomorrow's top priority is ",
       "Great momentum today because "
     ];
 
@@ -410,11 +561,11 @@
       { id: 'vol_5000', title: 'Hall of Fame', desc: 'Log 5,000 total habit check-ins', emoji: '🏟️', color: '#D946EF', target: 5000, evaluate: s => Math.min(5000, s.totalCheckins) },
 
       // --- 5 PERFECT DAYS TIERS ---
-      { id: 'perf_1', title: 'Clean Sweep', desc: 'Complete 100% of your habits in 1 day', emoji: '✨', color: '#10B981', target: 1, evaluate: s => Math.min(1, s.perfectDaysCount) },
-      { id: 'perf_3', title: 'Hat Trick', desc: 'Complete 100% of your habits on 3 days', emoji: '🎩', color: '#6366F1', target: 3, evaluate: s => Math.min(3, s.perfectDaysCount) },
-      { id: 'perf_7', title: 'Perfect Week', desc: 'Complete 100% of your habits on 7 days', emoji: '🌈', color: '#F59E0B', target: 7, evaluate: s => Math.min(7, s.perfectDaysCount) },
-      { id: 'perf_14', title: 'Flawless Fortnight', desc: 'Complete 100% of your habits on 14 days', emoji: '💫', color: '#EC4899', target: 14, evaluate: s => Math.min(14, s.perfectDaysCount) },
-      { id: 'perf_30', title: 'Golden Month', desc: 'Complete 100% of your habits on 30 days', emoji: '🌞', color: '#F43F5E', target: 30, evaluate: s => Math.min(30, s.perfectDaysCount) },
+      { id: 'perf_1', title: 'Clean Sweep', desc: 'Complete 100% of scheduled habits in 1 day', emoji: '✨', color: '#10B981', target: 1, evaluate: s => Math.min(1, s.perfectDaysCount) },
+      { id: 'perf_3', title: 'Hat Trick', desc: 'Complete 100% of scheduled habits on 3 days', emoji: '🎩', color: '#6366F1', target: 3, evaluate: s => Math.min(3, s.perfectDaysCount) },
+      { id: 'perf_7', title: 'Perfect Week', desc: 'Complete 100% of scheduled habits on 7 days', emoji: '🌈', color: '#F59E0B', target: 7, evaluate: s => Math.min(7, s.perfectDaysCount) },
+      { id: 'perf_14', title: 'Flawless Fortnight', desc: 'Complete 100% of scheduled habits on 14 days', emoji: '💫', color: '#EC4899', target: 14, evaluate: s => Math.min(14, s.perfectDaysCount) },
+      { id: 'perf_30', title: 'Golden Month', desc: 'Complete 100% of scheduled habits on 30 days', emoji: '🌞', color: '#F43F5E', target: 30, evaluate: s => Math.min(30, s.perfectDaysCount) },
 
       // --- 3 JOURNALING MILESTONES ---
       { id: 'jour_1', title: 'Reflective Mind', desc: 'Write your first daily journal entry', emoji: '📝', color: '#0EA5E9', target: 1, evaluate: s => Math.min(1, s.journalCount) },
@@ -489,16 +640,32 @@
           emoji: '🪥',
           color: '#0EA5E9',
           categoryId: 'cat_hygiene',
+          timeOfDay: 'morning',
+          scheduledDays: [0, 1, 2, 3, 4, 5, 6],
           frequencyType: 'daily',
           targetCount: 2,
           createdAt: shiftDateKey(today, -7)
         },
         {
+          id: 'hab_water',
+          name: 'Drink Water (Glasses)',
+          emoji: '💧',
+          color: '#14B8A6',
+          categoryId: 'cat_mindful',
+          timeOfDay: 'anytime',
+          scheduledDays: [0, 1, 2, 3, 4, 5, 6],
+          frequencyType: 'daily',
+          targetCount: 4,
+          createdAt: shiftDateKey(today, -7)
+        },
+        {
           id: 'hab_workout',
-          name: '30m Workout / Walk',
+          name: '45m Strength & Cardio',
           emoji: '🏃',
           color: '#10B981',
           categoryId: 'cat_health',
+          timeOfDay: 'afternoon',
+          scheduledDays: [1, 3, 5, 6], // Mon, Wed, Fri, Sat (Rest days on Sun, Tue, Thu!)
           frequencyType: 'daily',
           targetCount: 1,
           createdAt: shiftDateKey(today, -7)
@@ -509,29 +676,21 @@
           emoji: '📖',
           color: '#6366F1',
           categoryId: 'cat_study',
+          timeOfDay: 'evening',
+          scheduledDays: [1, 2, 3, 4, 5], // Weekdays
           frequencyType: 'daily',
           targetCount: 1,
-          createdAt: shiftDateKey(today, -7)
-        },
-        {
-          id: 'hab_water',
-          name: 'Drink Water (Glasses)',
-          emoji: '💧',
-          color: '#14B8A6',
-          categoryId: 'cat_mindful',
-          frequencyType: 'daily',
-          targetCount: 4,
           createdAt: shiftDateKey(today, -7)
         }
       ];
 
       const logs = {};
-      for (let i = 4; i >= 1; i--) {
+      for (let i = 5; i >= 1; i--) {
         const dKey = shiftDateKey(today, -i);
         logs[dKey] = {
           hab_brush: 2,
           hab_workout: 1,
-          hab_read: i % 2 === 0 ? 1 : 0,
+          hab_read: 1,
           hab_water: 4
         };
       }
@@ -573,10 +732,18 @@
     }
 
     function normalizeLoadedState(rawState) {
+      const habits = Array.isArray(rawState.habits)
+        ? rawState.habits.map(h => ({
+            ...h,
+            timeOfDay: h.timeOfDay || 'anytime',
+            scheduledDays: Array.isArray(h.scheduledDays) && h.scheduledDays.length ? h.scheduledDays : [0, 1, 2, 3, 4, 5, 6]
+          }))
+        : [];
+
       return {
         isSampleData: Boolean(rawState.isSampleData),
         categories: Array.isArray(rawState.categories) && rawState.categories.length ? rawState.categories : [...DEFAULT_CATEGORIES],
-        habits: Array.isArray(rawState.habits) ? rawState.habits : [],
+        habits,
         logs: rawState.logs || {},
         journals: rawState.journals || {},
         profile: {
@@ -744,6 +911,11 @@
             <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
               Connect your free <strong>Supabase</strong> project to enable real email/password sign-ups and cross-device syncing. Leave blank to use built-in Local Accounts.
             </p>
+            <div class="bg-slate-100 dark:bg-slate-900 p-3 rounded-2xl text-[10px] font-mono text-slate-600 dark:text-slate-300 overflow-x-auto">
+              create table user_habit_state (user_id uuid references auth.users on delete cascade primary key, state jsonb not null, updated_at timestamptz default now());<br/>
+              alter table user_habit_state enable row level security;<br/>
+              create policy "Own state" on user_habit_state for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+            </div>
             <div>
               <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Supabase Project URL</label>
               <input id="sb-url-input" type="url" value="${escapeHtml(sysConfig.supabaseUrl || '')}" placeholder="https://xyzcompany.supabase.co" class="w-full px-3.5 py-3 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-hidden focus:ring-2 focus:ring-indigo-500" />
@@ -769,12 +941,14 @@
             <div class="flex items-center justify-between">
               <span class="text-3xl">✨</span>
               <span class="text-[11px] font-bold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full">
-                ${isCloudReady ? '☁️ Cloud Auth Active' : '🔒 Private Local Auth'}
+                ${isCloudReady ? '☁️ Cloud Auth Active' : '🔒 100% On-Device Local Auth'}
               </span>
             </div>
             <h2 class="text-2xl font-extrabold mt-3">${isSignup ? 'Create Your Account' : 'Sign In to HabitPop'}</h2>
             <p class="text-xs text-indigo-100 mt-1 leading-relaxed">
-              Track habits, write daily reflections, and unlock 50 trophies privately on your own profile.
+              ${isCloudReady
+                ? 'Signed-in profiles sync securely to your Supabase project.'
+                : 'In Local Mode, your email/username & habits stay 100% private on this device and are never sent anywhere.'}
             </p>
           </div>
 
@@ -988,7 +1162,7 @@
 
     /**
      * ============================================================================
-     * 5. STREAK & 50-TROPHY ACHIEVEMENT ENGINE
+     * 5. SCHEDULING, REST-DAY STREAKS, STREAK FREEZE SHIELDS & 50 TROPHIES
      * ============================================================================
      */
     function getCategory(catId) {
@@ -1007,6 +1181,22 @@
         color: habit.color || cat.color,
         catName: cat.name
       };
+    }
+
+    function isHabitScheduledOnDate(habit, dateKey) {
+      const days = habit.scheduledDays || [0, 1, 2, 3, 4, 5, 6];
+      if (days.length === 7) return true;
+      const dow = parseDateKey(dateKey).getDay();
+      return days.includes(dow);
+    }
+
+    function formatScheduleBadge(habit) {
+      const days = habit.scheduledDays || [0, 1, 2, 3, 4, 5, 6];
+      if (days.length === 7) return 'Daily';
+      const sorted = [...days].sort();
+      if (sorted.join(',') === '1,2,3,4,5') return 'Weekdays';
+      if (sorted.join(',') === '0,6') return 'Weekends';
+      return sorted.map(d => DAY_NAMES[d]).join('·');
     }
 
     function getHabitCountOnDate(habitId, dateKey) {
@@ -1035,9 +1225,13 @@
       return getHabitCountOnDate(habit.id, dateKey) >= habit.targetCount;
     }
 
-    function calculateHabitStreaks(habit) {
+    /**
+     * Calculates streaks respecting Rest Days (unscheduled days never break streaks)
+     * and up to `availableFreezes` (earned 1 per 7-day milestone, max 2 stored)
+     * that automatically bridge 1 missed scheduled day!
+     */
+    function calculateHabitStreaks(habit, availableFreezes = 0) {
       const todayKey = toDateKey();
-      const yesterdayKey = shiftDateKey(todayKey, -1);
 
       if (habit.frequencyType === 'weekly') {
         let currentWeeks = 0;
@@ -1056,48 +1250,99 @@
         return {
           current: currentWeeks,
           best: currentWeeks,
+          freezesUsed: 0,
           unitLabel: currentWeeks === 1 ? 'Week' : 'Weeks'
         };
       }
 
-      const allDates = Object.keys(appState.logs).sort();
-      let bestStreak = 0;
-      let runningStreak = 0;
-      let prevDate = null;
-
-      allDates.forEach(dKey => {
-        if (isHabitCompletedOnDate(habit, dKey)) {
-          if (prevDate && shiftDateKey(prevDate, 1) === dKey) {
-            runningStreak++;
-          } else {
-            runningStreak = 1;
-          }
-          if (runningStreak > bestStreak) bestStreak = runningStreak;
-          prevDate = dKey;
-        }
-      });
-
+      // 1. Walk backward from Today to calculate Current Active Streak
       let currentStreak = 0;
-      let cursor = isHabitCompletedOnDate(habit, todayKey)
-        ? todayKey
-        : (isHabitCompletedOnDate(habit, yesterdayKey) ? yesterdayKey : null);
+      let freezesLeft = availableFreezes;
+      let freezesUsed = 0;
+      let cursor = todayKey;
 
-      while (cursor && isHabitCompletedOnDate(habit, cursor)) {
-        currentStreak++;
+      for (let i = 0; i < 400; i++) {
+        const scheduled = isHabitScheduledOnDate(habit, cursor);
+        const completed = isHabitCompletedOnDate(habit, cursor);
+
+        if (completed) {
+          currentStreak++;
+        } else if (!scheduled) {
+          // Rest day: skip backward cleanly without breaking or incrementing streak
+        } else {
+          // Scheduled day not yet completed
+          if (cursor === todayKey) {
+            // Today is still in progress; check yesterday
+          } else if (freezesLeft > 0 && currentStreak > 0) {
+            // Bridge single missed scheduled day using a Streak Freeze Shield!
+            freezesLeft--;
+            freezesUsed++;
+          } else {
+            break;
+          }
+        }
         cursor = shiftDateKey(cursor, -1);
+      }
+
+      // 2. Scan historical logs forward to calculate Best Streak Ever
+      const logDates = Object.keys(appState.logs).sort();
+      let bestStreak = currentStreak;
+      if (logDates.length > 0) {
+        let scanCursor = logDates[0];
+        let running = 0;
+        let safety = 0;
+        while (scanCursor <= todayKey && safety < 1500) {
+          const scheduled = isHabitScheduledOnDate(habit, scanCursor);
+          const completed = isHabitCompletedOnDate(habit, scanCursor);
+          if (completed) {
+            running++;
+            if (running > bestStreak) bestStreak = running;
+          } else if (scheduled && scanCursor !== todayKey) {
+            running = 0;
+          }
+          scanCursor = shiftDateKey(scanCursor, 1);
+          safety++;
+        }
       }
 
       return {
         current: currentStreak,
         best: Math.max(bestStreak, currentStreak),
+        freezesUsed,
         unitLabel: currentStreak === 1 ? 'Day' : 'Days'
       };
     }
 
+    function computeStreakFreezeSummary() {
+      // Base calculation without freezes first to see earned milestones
+      let rawMaxStreak = 0;
+      appState.habits.forEach(h => {
+        const base = calculateHabitStreaks(h, 0);
+        if (base.best > rawMaxStreak) rawMaxStreak = base.best;
+      });
+      // Earn 1 Streak Freeze Shield per 7-day streak milestone (up to 2 stored)
+      const earnedShields = Math.min(2, Math.floor(rawMaxStreak / 7));
+
+      let maxFreezesUsedOnAnyHabit = 0;
+      appState.habits.forEach(h => {
+        const s = calculateHabitStreaks(h, earnedShields);
+        if (s.freezesUsed > maxFreezesUsedOnAnyHabit) {
+          maxFreezesUsedOnAnyHabit = s.freezesUsed;
+        }
+      });
+
+      return {
+        earnedShields,
+        activeShields: Math.max(0, earnedShields - maxFreezesUsedOnAnyHabit),
+        usedShields: maxFreezesUsedOnAnyHabit
+      };
+    }
+
     function computeAchievementStats() {
+      const freezeInfo = computeStreakFreezeSummary();
       let maxStreakEver = 0;
       appState.habits.forEach(h => {
-        const s = calculateHabitStreaks(h);
+        const s = calculateHabitStreaks(h, freezeInfo.earnedShields);
         if (s.best > maxStreakEver) maxStreakEver = s.best;
       });
 
@@ -1109,39 +1354,42 @@
       Object.keys(appState.logs).forEach(dKey => {
         const dayLog = appState.logs[dKey] || {};
         const completedCategories = new Set();
-        let completedHabitsCount = 0;
+        let scheduledCount = 0;
+        let completedScheduledCount = 0;
 
         appState.habits.forEach(h => {
           const count = dayLog[h.id] || 0;
           totalCheckins += count;
-          if (isHabitCompletedOnDate(h, dKey)) {
+          const isDone = isHabitCompletedOnDate(h, dKey);
+          if (isDone) {
             completedCategories.add(h.categoryId);
-            completedHabitsCount++;
+          }
+          if (isHabitScheduledOnDate(h, dKey)) {
+            scheduledCount++;
+            if (isDone) completedScheduledCount++;
           }
         });
 
         if (completedCategories.size > maxCategoriesInOneDay) {
           maxCategoriesInOneDay = completedCategories.size;
         }
-        if (appState.habits.length > 0 && completedHabitsCount === appState.habits.length) {
+        if (scheduledCount > 0 && completedScheduledCount === scheduledCount) {
           perfectDaysCount++;
           perfectDateSet.add(dKey);
         }
       });
 
-      // Evaluate secret day-pattern trophies (Weekend Warrior, Monday Momentum, Comeback Kid)
       let weekendSweep = false;
       let mondaySweep = false;
       let comebackAchieved = false;
 
       perfectDateSet.forEach(dKey => {
         const dt = parseDateKey(dKey);
-        const dow = dt.getDay(); // 0=Sun, 1=Mon, 6=Sat
+        const dow = dt.getDay();
         if (dow === 1) mondaySweep = true;
         if (dow === 6 && perfectDateSet.has(shiftDateKey(dKey, 1))) weekendSweep = true;
         if (dow === 0 && perfectDateSet.has(shiftDateKey(dKey, -1))) weekendSweep = true;
 
-        // Comeback: 100% today when yesterday had 0 completed habits
         const prevKey = shiftDateKey(dKey, -1);
         const prevCompleted = appState.habits.filter(h => isHabitCompletedOnDate(h, prevKey)).length;
         if (prevCompleted === 0 && Object.keys(appState.logs).length > 1) {
@@ -1149,12 +1397,10 @@
         }
       });
 
-      // Journal metrics
       const journalEntries = Object.values(appState.journals || {}).filter(txt => (txt || '').trim().length > 0);
       const journalCount = journalEntries.length;
       const longestJournal = journalEntries.reduce((max, txt) => Math.max(max, txt.trim().length), 0);
 
-      // Profile completeness
       const p = appState.profile || {};
       const hasReason = (p.reasons && p.reasons.length > 0) || (p.otherReason && p.otherReason.trim().length > 0);
       const profileComplete = Boolean((p.name || '').trim() && hasReason);
@@ -1170,6 +1416,7 @@
         weekendSweep,
         mondaySweep,
         comebackAchieved,
+        freezeInfo,
         flags: appState.secretFlags || {}
       };
     }
@@ -1190,6 +1437,7 @@
       if (newlyUnlocked.length > 0) {
         saveState();
         if (!silent) {
+          playSoundEffect('trophy');
           newlyUnlocked.forEach((t, idx) => {
             setTimeout(() => {
               const prefix = t.secret ? '🕵️ Secret Trophy Unlocked' : '🏆 Trophy Unlocked';
@@ -1312,14 +1560,17 @@
 
       if (currentTab === 'today') {
         const dt = parseDateKey(selectedDateKey);
-        const isToday = selectedDateKey === toDateKey();
-        headerSubtitle.textContent = isToday
+        const todayKey = toDateKey();
+        const yesterdayKey = shiftDateKey(todayKey, -1);
+        headerSubtitle.textContent = selectedDateKey === todayKey
           ? dt.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })
-          : `Viewing ${dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
+          : (selectedDateKey === yesterdayKey
+              ? `Yesterday • ${dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`
+              : `Viewing ${dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`);
         headerTitle.textContent = 'HabitPop';
         renderTodayView(main);
       } else if (currentTab === 'calendar') {
-        headerSubtitle.textContent = 'Streaks & Journal';
+        headerSubtitle.textContent = 'Streaks, Insights & Journal';
         headerTitle.textContent = 'Calendar';
         renderCalendarView(main);
       } else if (currentTab === 'trophies') {
@@ -1336,23 +1587,56 @@
 
     /**
      * ============================================================================
-     * 8. TODAY VIEW (Habits + Daily Mini-Journal)
+     * 8. TODAY VIEW (Today/Yesterday Toggle, Streak Freezes, Time Groups, Journal)
      * ============================================================================
      */
     function renderTodayView(container) {
       const todayKey = toDateKey();
-      const totalHabits = appState.habits.length;
-      const completedOnSelected = appState.habits.filter(h => isHabitCompletedOnDate(h, selectedDateKey)).length;
-      const pct = totalHabits === 0 ? 0 : Math.round((completedOnSelected / totalHabits) * 100);
+      const yesterdayKey = shiftDateKey(todayKey, -1);
+      const freezeInfo = computeStreakFreezeSummary();
+
+      // Calculate completion specifically for habits scheduled on selectedDateKey
+      const scheduledHabits = appState.habits.filter(h => isHabitScheduledOnDate(h, selectedDateKey));
+      const completedScheduled = scheduledHabits.filter(h => isHabitCompletedOnDate(h, selectedDateKey)).length;
+      const pct = scheduledHabits.length === 0 ? 0 : Math.round((completedScheduled / scheduledHabits.length) * 100);
 
       let topStreak = 0;
       appState.habits.forEach(h => {
-        const s = calculateHabitStreaks(h);
+        const s = calculateHabitStreaks(h, freezeInfo.earnedShields);
         if (h.frequencyType === 'daily' && s.current > topStreak) topStreak = s.current;
       });
 
-      // 7-day rolling date strip
-      let dateStripHtml = `<div class="grid grid-cols-7 gap-1.5">`;
+      // Quick Today / Yesterday Toggle Bar + Rolling 7-Day Strip
+      let html = `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex bg-white dark:bg-slate-800 p-1 rounded-2xl border border-slate-200/80 dark:border-slate-700 shadow-xs">
+            <button onclick="selectActiveDate('${todayKey}')" class="tap-scale px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all ${
+              selectedDateKey === todayKey
+                ? 'bg-indigo-600 text-white shadow-xs'
+                : 'text-slate-500 dark:text-slate-400'
+            }">
+              Today
+            </button>
+            <button onclick="selectActiveDate('${yesterdayKey}')" class="tap-scale px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all ${
+              selectedDateKey === yesterdayKey
+                ? 'bg-amber-500 text-white shadow-xs'
+                : 'text-slate-500 dark:text-slate-400'
+            }">
+              Yesterday
+            </button>
+          </div>
+
+          <!-- Streak Freeze Shield Badge -->
+          <button onclick="showStreakFreezeInfo()" class="tap-scale flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200/80 dark:border-sky-800/70 text-sky-700 dark:text-sky-300 text-xs font-extrabold shadow-xs" title="Streak Freeze Shields">
+            <span>❄️</span>
+            <span>${freezeInfo.activeShields}/2 Shields</span>
+          </button>
+        </div>
+
+        <!-- 7-Day Rolling Strip -->
+        <div class="grid grid-cols-7 gap-1.5">
+      `;
+
       for (let offset = -5; offset <= 1; offset++) {
         const dKey = shiftDateKey(todayKey, offset);
         const dt = parseDateKey(dKey);
@@ -1361,7 +1645,7 @@
         const isSelected = dKey === selectedDateKey;
         const isActualToday = dKey === todayKey;
 
-        dateStripHtml += `
+        html += `
           <button onclick="selectActiveDate('${dKey}')" class="tap-scale py-2 rounded-2xl flex flex-col items-center justify-center transition-all ${
             isSelected
               ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25'
@@ -1373,24 +1657,20 @@
           </button>
         `;
       }
-      dateStripHtml += `</div>`;
+      html += `</div>`;
 
-      const filteredHabits = selectedCategoryFilter === 'all'
-        ? appState.habits
-        : appState.habits.filter(h => h.categoryId === selectedCategoryFilter);
-
-      let html = `
-        ${dateStripHtml}
-
-        <!-- Progress Card -->
+      // Progress Card
+      html += `
         <div class="rounded-3xl p-5 text-white shadow-lg shadow-indigo-500/20 bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 relative overflow-hidden">
           <div class="flex items-center justify-between mb-3">
             <div>
-              <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-100">${selectedDateKey === todayKey ? "Today's Progress" : 'Selected Day'}</p>
-              <h2 class="text-3xl font-extrabold mt-0.5">${pct}% <span class="text-sm font-medium text-indigo-100">(${completedOnSelected}/${totalHabits})</span></h2>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-100">
+                ${selectedDateKey === todayKey ? "Today's Scheduled Goal" : (selectedDateKey === yesterdayKey ? "Yesterday's Catch-Up" : 'Selected Day')}
+              </p>
+              <h2 class="text-3xl font-extrabold mt-0.5">${pct}% <span class="text-sm font-medium text-indigo-100">(${completedScheduled}/${scheduledHabits.length})</span></h2>
             </div>
             <div class="bg-white/20 px-3.5 py-2 rounded-2xl text-right">
-              <p class="text-[10px] font-bold uppercase text-indigo-100">Best Active</p>
+              <p class="text-[10px] font-bold uppercase text-indigo-100">Top Streak</p>
               <p class="text-base font-extrabold">🔥 ${topStreak}d</p>
             </div>
           </div>
@@ -1441,80 +1721,105 @@
         </div>
       `;
 
-      // Habit Cards
+      const filteredHabits = selectedCategoryFilter === 'all'
+        ? appState.habits
+        : appState.habits.filter(h => h.categoryId === selectedCategoryFilter);
+
+      // Habit Cards grouped by Time of Day (Morning, Afternoon, Evening, Anytime)
       if (filteredHabits.length === 0) {
         html += `
           <div class="bg-white dark:bg-slate-800 rounded-3xl p-8 text-center border border-slate-200/70 dark:border-slate-700 space-y-3">
             <div class="text-4xl">🌈</div>
-            <h3 class="text-base font-extrabold">No habits yet</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 max-w-[240px] mx-auto">Tap the <span class="font-bold text-indigo-500">+</span> button at the top right to add your first habit.</p>
+            <h3 class="text-base font-extrabold">No habits in this view</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 max-w-[240px] mx-auto">Tap the <span class="font-bold text-indigo-500">+</span> button at the top right to create a habit.</p>
           </div>
         `;
       } else {
-        html += `<div class="space-y-3">`;
-        filteredHabits.forEach(habit => {
-          const theme = getHabitTheme(habit);
-          const dayCount = getHabitCountOnDate(habit.id, selectedDateKey);
-          const effectiveCount = habit.frequencyType === 'weekly'
-            ? getWeeklyCountForHabit(habit.id, selectedDateKey)
-            : dayCount;
-          const isDone = effectiveCount >= habit.targetCount;
-          const streakInfo = calculateHabitStreaks(habit);
-          const freqLabel = habit.frequencyType === 'weekly'
-            ? `${habit.targetCount}x / week`
-            : `${habit.targetCount}x / day`;
-
-          let segmentsHtml = '';
-          const visualSegCount = Math.max(habit.targetCount, Math.min(effectiveCount, habit.targetCount + 1));
-          for (let i = 1; i <= visualSegCount; i++) {
-            const filled = i <= effectiveCount;
-            segmentsHtml += `
-              <div class="h-2 flex-1 rounded-full transition-all duration-300 ${filled ? '' : 'bg-slate-200 dark:bg-slate-700'}" style="${filled ? `background-color: ${theme.color}` : ''}"></div>
-            `;
-          }
+        TIME_OF_DAY_GROUPS.forEach(group => {
+          const groupHabits = filteredHabits.filter(h => (h.timeOfDay || 'anytime') === group.id);
+          if (groupHabits.length === 0) return;
 
           html += `
-            <div class="bg-white dark:bg-slate-800 rounded-3xl p-4 shadow-xs border transition-all ${
-              isDone ? 'border-transparent ring-2' : 'border-slate-200/70 dark:border-slate-700/80'
-            }" style="${isDone ? `ring-color: ${theme.color};` : ''}">
-              <div class="flex items-center gap-3">
-                <div onclick="incrementHabit('${habit.id}', '${selectedDateKey}')" class="tap-scale cursor-pointer w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0" style="background-color: ${theme.color}22; color: ${theme.color}">
-                  ${theme.emoji}
-                </div>
+            <div class="space-y-2.5">
+              <div class="flex items-center gap-1.5 px-1 pt-1">
+                <span class="text-sm">${group.emoji}</span>
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">${group.label}</h3>
+                <span class="text-[11px] font-bold text-slate-400">(${groupHabits.length})</span>
+              </div>
+          `;
 
-                <div onclick="incrementHabit('${habit.id}', '${selectedDateKey}')" class="flex-1 min-w-0 cursor-pointer">
-                  <h3 class="text-base font-bold truncate ${isDone ? 'line-through opacity-60' : ''}">${escapeHtml(habit.name)}</h3>
-                  <div class="flex items-center gap-1.5 mt-1 flex-wrap">
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-lg" style="background-color: ${theme.color}20; color: ${theme.color}">
-                      ${escapeHtml(theme.catName)}
-                    </span>
-                    <span class="text-[11px] font-semibold text-slate-400">${freqLabel}</span>
-                    ${streakInfo.current > 0 ? `<span class="text-[11px] font-bold text-amber-500">🔥 ${streakInfo.current} ${streakInfo.unitLabel}</span>` : ''}
+          groupHabits.forEach(habit => {
+            const theme = getHabitTheme(habit);
+            const isScheduledToday = isHabitScheduledOnDate(habit, selectedDateKey);
+            const dayCount = getHabitCountOnDate(habit.id, selectedDateKey);
+            const effectiveCount = habit.frequencyType === 'weekly'
+              ? getWeeklyCountForHabit(habit.id, selectedDateKey)
+              : dayCount;
+            const isDone = effectiveCount >= habit.targetCount;
+            const streakInfo = calculateHabitStreaks(habit, freezeInfo.earnedShields);
+            const freqLabel = habit.frequencyType === 'weekly'
+              ? `${habit.targetCount}x / wk`
+              : `${habit.targetCount}x / day`;
+            const schedBadge = formatScheduleBadge(habit);
+
+            let segmentsHtml = '';
+            const visualSegCount = Math.max(habit.targetCount, Math.min(effectiveCount, habit.targetCount + 1));
+            for (let i = 1; i <= visualSegCount; i++) {
+              const filled = i <= effectiveCount;
+              segmentsHtml += `
+                <div class="h-2 flex-1 rounded-full transition-all duration-300 ${filled ? '' : 'bg-slate-200 dark:bg-slate-700'}" style="${filled ? `background-color: ${theme.color}` : ''}"></div>
+              `;
+            }
+
+            html += `
+              <div class="bg-white dark:bg-slate-800 rounded-3xl p-4 shadow-xs border transition-all ${
+                isDone
+                  ? 'border-transparent ring-2'
+                  : (!isScheduledToday ? 'border-dashed border-slate-300 dark:border-slate-700 opacity-85' : 'border-slate-200/70 dark:border-slate-700/80')
+              }" style="${isDone ? `ring-color: ${theme.color};` : ''}">
+                <div class="flex items-center gap-3">
+                  <div onclick="incrementHabit('${habit.id}', '${selectedDateKey}')" class="tap-scale cursor-pointer w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0" style="background-color: ${theme.color}22; color: ${theme.color}">
+                    ${theme.emoji}
+                  </div>
+
+                  <div onclick="incrementHabit('${habit.id}', '${selectedDateKey}')" class="flex-1 min-w-0 cursor-pointer">
+                    <div class="flex items-center gap-1.5">
+                      <h3 class="text-base font-bold truncate ${isDone ? 'line-through opacity-60' : ''}">${escapeHtml(habit.name)}</h3>
+                      ${!isScheduledToday ? `<span class="shrink-0 text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Rest Day</span>` : ''}
+                    </div>
+                    <div class="flex items-center gap-1.5 mt-1 flex-wrap">
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-lg" style="background-color: ${theme.color}20; color: ${theme.color}">
+                        ${escapeHtml(theme.catName)}
+                      </span>
+                      <span class="text-[11px] font-semibold text-slate-400">${freqLabel} • ${schedBadge}</span>
+                      ${streakInfo.current > 0 ? `<span class="text-[11px] font-bold text-amber-500">🔥 ${streakInfo.current}${streakInfo.unitLabel[0]}</span>` : ''}
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button onclick="openHabitModal('${habit.id}')" class="w-8 h-8 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center" aria-label="Edit Habit">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 12.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 18.75a.75.75 0 110-1.5.75.75 0 010 1.5z" />
+                      </svg>
+                    </button>
+
+                    <button onclick="incrementHabit('${habit.id}', '${selectedDateKey}')" class="tap-scale min-w-[62px] h-11 px-3 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-1 transition-all ${
+                      isDone ? 'text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200'
+                    }" style="${isDone ? `background-color: ${theme.color}` : ''}">
+                      ${isDone ? '✓ ' : ''}${effectiveCount}/${habit.targetCount}
+                    </button>
                   </div>
                 </div>
 
-                <div class="flex items-center gap-1 shrink-0">
-                  <button onclick="openHabitModal('${habit.id}')" class="w-8 h-8 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center" aria-label="Edit Habit">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 12.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 18.75a.75.75 0 110-1.5.75.75 0 010 1.5z" />
-                    </svg>
-                  </button>
-
-                  <button onclick="incrementHabit('${habit.id}', '${selectedDateKey}')" class="tap-scale min-w-[62px] h-11 px-3 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-1 transition-all ${
-                    isDone ? 'text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200'
-                  }" style="${isDone ? `background-color: ${theme.color}` : ''}">
-                    ${isDone ? '✓ ' : ''}${effectiveCount}/${habit.targetCount}
-                  </button>
+                <div onclick="incrementHabit('${habit.id}', '${selectedDateKey}')" class="cursor-pointer flex items-center gap-1.5 mt-3.5">
+                  ${segmentsHtml}
                 </div>
               </div>
+            `;
+          });
 
-              <div onclick="incrementHabit('${habit.id}', '${selectedDateKey}')" class="cursor-pointer flex items-center gap-1.5 mt-3.5">
-                ${segmentsHtml}
-              </div>
-            </div>
-          `;
+          html += `</div>`;
         });
-        html += `</div>`;
       }
 
       // Daily Mini-Journal Card
@@ -1552,6 +1857,30 @@
       container.innerHTML = html;
     }
 
+    function showStreakFreezeInfo() {
+      const freezeInfo = computeStreakFreezeSummary();
+      openModal(`
+        <div class="space-y-4 text-center py-1">
+          <div class="text-4xl">❄️</div>
+          <h3 class="text-lg font-extrabold">Streak Freeze Shields</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            You earn <strong>1 Streak Freeze Shield</strong> for every <strong>7-day streak milestone</strong> (up to <strong>2 stored</strong>). If you miss a scheduled habit day, an active shield automatically protects your streak!
+          </p>
+          <div class="bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 rounded-2xl p-3.5">
+            <p class="text-sm font-extrabold text-sky-700 dark:text-sky-300">
+              ${freezeInfo.activeShields} / 2 Shields Available
+            </p>
+            <p class="text-[11px] text-sky-600/80 dark:text-sky-400 mt-0.5">
+              Rest days never require a shield.
+            </p>
+          </div>
+          <button onclick="closeModal()" class="tap-scale w-full py-3 rounded-2xl bg-indigo-600 text-white font-extrabold text-xs">
+            Got It
+          </button>
+        </div>
+      `);
+    }
+
     function applyJournalStarter(promptIndex, textareaId) {
       const textarea = document.getElementById(textareaId);
       if (!textarea) return;
@@ -1567,6 +1896,7 @@
       if (!appState.journals) appState.journals = {};
       if (text) {
         appState.journals[dateKey] = text;
+        playSoundEffect('tap');
       } else {
         delete appState.journals[dateKey];
       }
@@ -1598,7 +1928,6 @@
       const currentVal = appState.logs[targetDateKey][habitId] || 0;
       const wasCompletedBefore = isHabitCompletedOnDate(habit, targetDateKey);
 
-      // Cycle: 0 -> 1 -> ... -> targetCount -> targetCount+1 (bonus overachiever!) -> 0
       let nextVal;
       if (habit.frequencyType === 'daily') {
         nextVal = currentVal >= habit.targetCount + 1 ? 0 : currentVal + 1;
@@ -1613,7 +1942,6 @@
 
       appState.logs[targetDateKey][habitId] = nextVal;
 
-      // Record secret achievement triggers
       if (!appState.secretFlags) appState.secretFlags = {};
       const nowHour = new Date().getHours();
       if (nextVal > 0) {
@@ -1629,18 +1957,90 @@
 
       const isCompletedNow = isHabitCompletedOnDate(habit, targetDateKey);
       if (!wasCompletedBefore && isCompletedNow) {
+        playSoundEffect('complete');
         fireConfetti();
+      } else {
+        playSoundEffect('tap');
       }
+
       evaluateAndUnlockTrophies(false);
       renderApp();
     }
 
     /**
      * ============================================================================
-     * 9. CALENDAR VIEW (Streaks + Interactive Day & Journal Detail Panel)
+     * 9. CALENDAR VIEW (Streaks, 30-Day Consistency Insights & Day Journal)
      * ============================================================================
      */
+    function computeConsistencyInsights() {
+      const todayKey = toDateKey();
+      let scheduledSlots30 = 0;
+      let completedSlots30 = 0;
+
+      const weekdayStats = Array.from({ length: 7 }, (_, i) => ({
+        dayName: DAY_NAMES[i],
+        scheduled: 0,
+        completed: 0
+      }));
+
+      const habitScores = appState.habits.map(h => ({
+        habit: h,
+        scheduled: 0,
+        completed: 0
+      }));
+
+      for (let offset = 0; offset < 30; offset++) {
+        const dKey = shiftDateKey(todayKey, -offset);
+        const dow = parseDateKey(dKey).getDay();
+
+        habitScores.forEach(entry => {
+          if (isHabitScheduledOnDate(entry.habit, dKey)) {
+            scheduledSlots30++;
+            weekdayStats[dow].scheduled++;
+            entry.scheduled++;
+
+            if (isHabitCompletedOnDate(entry.habit, dKey)) {
+              completedSlots30++;
+              weekdayStats[dow].completed++;
+              entry.completed++;
+            }
+          }
+        });
+      }
+
+      const consistencyPct = scheduledSlots30 === 0
+        ? 0
+        : Math.round((completedSlots30 / scheduledSlots30) * 100);
+
+      let bestWeekday = '—';
+      let bestWeekdayPct = -1;
+      weekdayStats.forEach(w => {
+        if (w.scheduled > 0) {
+          const pct = Math.round((w.completed / w.scheduled) * 100);
+          if (pct > bestWeekdayPct) {
+            bestWeekdayPct = pct;
+            bestWeekday = `${w.dayName} (${pct}%)`;
+          }
+        }
+      });
+
+      let topHabitLabel = '—';
+      let topHabitPct = -1;
+      habitScores.forEach(item => {
+        if (item.scheduled > 0) {
+          const pct = Math.round((item.completed / item.scheduled) * 100);
+          if (pct > topHabitPct) {
+            topHabitPct = pct;
+            topHabitLabel = `${item.habit.emoji || '✨'} ${item.habit.name}`;
+          }
+        }
+      });
+
+      return { consistencyPct, bestWeekday, topHabitLabel };
+    }
+
     function renderCalendarView(container) {
+      const freezeInfo = computeStreakFreezeSummary();
       const selectedHabit = calendarSelectedHabitId === 'all'
         ? null
         : appState.habits.find(h => h.id === calendarSelectedHabitId);
@@ -1650,6 +2050,7 @@
       }
 
       const accentColor = selectedHabit ? getHabitTheme(selectedHabit).color : '#6366F1';
+      const insights = computeConsistencyInsights();
 
       let html = `
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
@@ -1678,7 +2079,7 @@
       `;
 
       if (selectedHabit) {
-        const streaks = calculateHabitStreaks(selectedHabit);
+        const streaks = calculateHabitStreaks(selectedHabit, freezeInfo.earnedShields);
         const theme = getHabitTheme(selectedHabit);
         html += `
           <div class="rounded-3xl p-5 text-white shadow-md flex items-center justify-between" style="background: linear-gradient(135deg, ${theme.color}, ${theme.color}CC)">
@@ -1709,6 +2110,24 @@
           </div>
         `;
       }
+
+      // 30-Day Consistency Insights Card
+      html += `
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-4 shadow-xs border border-slate-200/70 dark:border-slate-700 grid grid-cols-3 gap-2 text-center">
+          <div class="bg-slate-50 dark:bg-slate-900 rounded-2xl p-2.5">
+            <p class="text-[10px] font-bold uppercase text-slate-400">30d Score</p>
+            <p class="text-sm font-extrabold text-indigo-600 dark:text-indigo-400 mt-0.5">${insights.consistencyPct}%</p>
+          </div>
+          <div class="bg-slate-50 dark:bg-slate-900 rounded-2xl p-2.5">
+            <p class="text-[10px] font-bold uppercase text-slate-400">Best Day</p>
+            <p class="text-xs font-extrabold mt-1 truncate">${escapeHtml(insights.bestWeekday)}</p>
+          </div>
+          <div class="bg-slate-50 dark:bg-slate-900 rounded-2xl p-2.5">
+            <p class="text-[10px] font-bold uppercase text-slate-400">Top Habit</p>
+            <p class="text-xs font-extrabold mt-1 truncate">${escapeHtml(insights.topHabitLabel)}</p>
+          </div>
+        </div>
+      `;
 
       const year = calendarViewDate.getFullYear();
       const month = calendarViewDate.getMonth();
@@ -1751,6 +2170,7 @@
         if (selectedHabit) {
           const count = getHabitCountOnDate(selectedHabit.id, dKey);
           const completed = isHabitCompletedOnDate(selectedHabit, dKey);
+          const scheduled = isHabitScheduledOnDate(selectedHabit, dKey);
 
           if (completed) {
             cellStyle = `background-color: ${accentColor}; color: #FFFFFF;`;
@@ -1764,12 +2184,14 @@
           } else if (count > 0) {
             cellStyle = `border: 2px solid ${accentColor}; background-color: ${accentColor}20; color: ${accentColor};`;
             textClass = 'font-bold';
+          } else if (!scheduled) {
+            textClass = 'text-slate-400 dark:text-slate-600';
           }
         } else {
-          const total = appState.habits.length;
-          if (total > 0) {
-            const doneCount = appState.habits.filter(h => isHabitCompletedOnDate(h, dKey)).length;
-            const ratio = doneCount / total;
+          const scheduledHabits = appState.habits.filter(h => isHabitScheduledOnDate(h, dKey));
+          if (scheduledHabits.length > 0) {
+            const doneCount = scheduledHabits.filter(h => isHabitCompletedOnDate(h, dKey)).length;
+            const ratio = doneCount / scheduledHabits.length;
             if (ratio === 1) {
               cellStyle = `background-color: #10B981; color: #FFFFFF;`;
               textClass = 'font-extrabold text-white';
@@ -1807,7 +2229,7 @@
         </div>
       `;
 
-      // Day Detail & Journal Panel right below the calendar
+      // Day Detail & Journal Panel
       const detailDate = calendarSelectedDayDetail || todayKey;
       const niceDetailDate = parseDateKey(detailDate).toLocaleDateString('en-US', {
         weekday: 'long',
@@ -1828,7 +2250,6 @@
             </button>
           </div>
 
-          <!-- Habits for selected date -->
           <div class="space-y-2">
             ${appState.habits.length === 0
               ? `<p class="text-xs text-slate-400">No habits created yet.</p>`
@@ -1836,13 +2257,14 @@
                   const theme = getHabitTheme(h);
                   const count = getHabitCountOnDate(h.id, detailDate);
                   const done = isHabitCompletedOnDate(h, detailDate);
+                  const scheduled = isHabitScheduledOnDate(h, detailDate);
                   return `
                     <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/60 dark:border-slate-700">
                       <div class="flex items-center gap-2 min-w-0">
                         <span class="text-lg shrink-0">${theme.emoji}</span>
                         <div class="min-w-0">
                           <p class="text-xs font-bold truncate">${escapeHtml(h.name)}</p>
-                          <p class="text-[10px] text-slate-400">${count} / ${h.targetCount}</p>
+                          <p class="text-[10px] text-slate-400">${count} / ${h.targetCount} ${!scheduled ? '• Rest Day' : ''}</p>
                         </div>
                       </div>
                       <button onclick="incrementHabit('${h.id}', '${detailDate}')" class="tap-scale shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-extrabold transition-all ${
@@ -1855,7 +2277,6 @@
                 }).join('')}
           </div>
 
-          <!-- Journal Entry for selected date -->
           <div class="pt-1 border-t border-slate-100 dark:border-slate-700">
             <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1.5">📓 Journal Entry for ${niceDetailDate}</label>
             <textarea id="calendar-journal-input" rows="3" placeholder="No entry for this day yet. Tap here to write a note or reflection..." class="w-full p-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-xs font-medium leading-relaxed focus:outline-hidden focus:ring-2 focus:ring-indigo-500">${escapeHtml(detailJournal)}</textarea>
@@ -1912,7 +2333,6 @@
           <div class="text-5xl">🏆</div>
         </div>
 
-        <!-- Trophy Filter Pills -->
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
           ${[
             { id: 'all', label: `All (${TROPHY_DEFINITIONS.length})` },
@@ -1965,7 +2385,6 @@
               </div>
             `;
           } else if (trophy.secret) {
-            // Masked Hidden / Secret Achievement
             html += `
               <div class="bg-slate-900/5 dark:bg-slate-800/40 rounded-3xl p-4 border border-dashed border-slate-300 dark:border-slate-700 flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-3">
@@ -1984,7 +2403,6 @@
               </div>
             `;
           } else {
-            // Standard Locked Achievement with Progress Bar
             html += `
               <div class="bg-slate-100/90 dark:bg-slate-800/50 rounded-3xl p-4 border border-slate-200/80 dark:border-slate-700/60 flex flex-col justify-between opacity-85">
                 <div class="w-11 h-11 rounded-2xl bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-2xl mb-3 grayscale opacity-60">
@@ -2022,6 +2440,7 @@
       const p = appState.profile || { name: '', height: '', weight: '', reasons: [], otherReason: '' };
       const displayName = (p.name || currentUser.name || 'HabitPop Member').trim();
       const isDark = sysConfig.theme === 'dark';
+      const isSoundOn = sysConfig.soundEnabled !== false;
       const isCloud = currentUser?.mode === 'supabase';
 
       const allActiveReasons = [
@@ -2035,7 +2454,7 @@
           <div class="rounded-3xl p-5 text-white bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-700 shadow-lg space-y-3">
             <div class="flex items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
-                <div class="w-13 h-13 w-12 h-12 rounded-2xl bg-white/20 text-white font-extrabold text-xl flex items-center justify-center shrink-0">
+                <div class="w-12 h-12 rounded-2xl bg-white/20 text-white font-extrabold text-xl flex items-center justify-center shrink-0">
                   ${escapeHtml(displayName.charAt(0).toUpperCase())}
                 </div>
                 <div class="min-w-0">
@@ -2095,7 +2514,6 @@
               </div>
             </div>
 
-            <!-- Reasons for using the app -->
             <div>
               <label class="block text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-2">Reasons for Using HabitPop</label>
               <div class="flex flex-wrap gap-2">
@@ -2120,7 +2538,7 @@
             </div>
           </div>
 
-          <!-- Appearance & Backup Controls -->
+          <!-- Appearance, Sound & Backup Controls -->
           <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 shadow-xs border border-slate-200/70 dark:border-slate-700 space-y-3">
             <h3 class="text-sm font-extrabold">App & Data Controls</h3>
 
@@ -2128,6 +2546,13 @@
               <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Theme Mode</span>
               <button onclick="toggleTheme(); renderApp()" class="tap-scale px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-xs font-extrabold">
                 ${isDark ? '☀️ Switch to Light' : '🌙 Switch to Dark'}
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between py-1">
+              <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Sound Chimes</span>
+              <button onclick="toggleSound(); renderApp()" class="tap-scale px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-xs font-extrabold">
+                ${isSoundOn ? '🔊 Sound On' : '🔇 Muted'}
               </button>
             </div>
 
@@ -2156,7 +2581,6 @@
 
     function toggleProfileReason(reason) {
       if (!appState.profile) appState.profile = { name: '', height: '', weight: '', reasons: [], otherReason: '' };
-      // Preserve unsaved text inputs before re-rendering
       const nameEl = document.getElementById('me-name');
       const heightEl = document.getElementById('me-height');
       const weightEl = document.getElementById('me-weight');
@@ -2183,6 +2607,7 @@
       appState.profile.otherReason = document.getElementById('me-other-reason').value.trim();
 
       saveState();
+      playSoundEffect('tap');
       evaluateAndUnlockTrophies(false);
       renderApp();
       showToast('Profile Saved', 'Your personal details have been updated.', '#6366F1');
@@ -2231,7 +2656,7 @@
 
     /**
      * ============================================================================
-     * 12. CENTERED MOBILE-SAFE MODALS (Confirmations, Habit Editor, Categories)
+     * 12. CENTERED MOBILE-SAFE MODALS (Habit Editor with Days/Time/Order, Categories)
      * ============================================================================
      */
     function openModal(innerHtml) {
@@ -2320,7 +2745,9 @@
         ? {
             ...existing,
             emoji: existing.emoji || getCategory(existing.categoryId).emoji,
-            color: existing.color || getCategory(existing.categoryId).color
+            color: existing.color || getCategory(existing.categoryId).color,
+            timeOfDay: existing.timeOfDay || 'anytime',
+            scheduledDays: [...(existing.scheduledDays || [0, 1, 2, 3, 4, 5, 6])]
           }
         : {
             id: null,
@@ -2328,28 +2755,64 @@
             emoji: defaultCat.emoji,
             color: defaultCat.color,
             categoryId: defaultCat.id,
+            timeOfDay: 'morning',
+            scheduledDays: [0, 1, 2, 3, 4, 5, 6],
             frequencyType: 'daily',
             targetCount: 1
           };
       renderHabitModalContent();
     }
 
+    function toggleDraftDay(dayIndex) {
+      const idx = draftHabit.scheduledDays.indexOf(dayIndex);
+      if (idx === -1) {
+        draftHabit.scheduledDays.push(dayIndex);
+      } else if (draftHabit.scheduledDays.length > 1) {
+        draftHabit.scheduledDays.splice(idx, 1);
+      }
+      renderHabitModalContent();
+    }
+
+    function setDraftDaysPreset(daysArr) {
+      draftHabit.scheduledDays = [...daysArr];
+      renderHabitModalContent();
+    }
+
+    function moveHabitOrder(habitId, delta) {
+      const idx = appState.habits.findIndex(h => h.id === habitId);
+      if (idx === -1) return;
+      const targetIdx = idx + delta;
+      if (targetIdx < 0 || targetIdx >= appState.habits.length) return;
+      const temp = appState.habits[idx];
+      appState.habits[idx] = appState.habits[targetIdx];
+      appState.habits[targetIdx] = temp;
+      saveState();
+      renderHabitModalContent();
+    }
+
     function renderHabitModalContent() {
       const isEdit = Boolean(draftHabit.id);
       const quickIcons = ['🪥', '🏃', '💧', '📖', '💪', '🧘', '🥗', '💤', '🎨', '🧹', '💻', '🎯'];
+      const habitIdx = isEdit ? appState.habits.findIndex(h => h.id === draftHabit.id) : -1;
 
       openModal(`
         <div class="space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-lg font-extrabold">${isEdit ? 'Edit Habit' : 'New Habit'}</h3>
-            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300 font-bold">✕</button>
+            <div class="flex items-center gap-1.5">
+              ${isEdit ? `
+                <button type="button" onclick="moveHabitOrder('${draftHabit.id}', -1)" ${habitIdx <= 0 ? 'disabled' : ''} class="tap-scale w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-700 text-xs font-extrabold disabled:opacity-35" title="Move Up">↑</button>
+                <button type="button" onclick="moveHabitOrder('${draftHabit.id}', 1)" ${habitIdx >= appState.habits.length - 1 ? 'disabled' : ''} class="tap-scale w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-700 text-xs font-extrabold disabled:opacity-35" title="Move Down">↓</button>
+              ` : ''}
+              <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300 font-bold">✕</button>
+            </div>
           </div>
 
           <div>
             <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase mb-1.5">Habit Name & Icon</label>
             <div class="flex gap-2">
               <input type="text" maxlength="2" value="${escapeHtml(draftHabit.emoji)}" oninput="draftHabit.emoji = this.value || '✨'" class="w-12 h-11 text-center text-xl rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-bold shrink-0" />
-              <input type="text" value="${escapeHtml(draftHabit.name)}" oninput="draftHabit.name = this.value" placeholder="e.g., Brush Teeth, Read 20m..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-semibold text-sm focus:outline-hidden focus:ring-2 focus:ring-indigo-500" />
+              <input type="text" value="${escapeHtml(draftHabit.name)}" oninput="draftHabit.name = this.value" placeholder="e.g., Brush Teeth, Incline Walk..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-semibold text-sm focus:outline-hidden focus:ring-2 focus:ring-indigo-500" />
             </div>
             <div class="flex gap-1.5 overflow-x-auto no-scrollbar pt-2">
               ${quickIcons.map(ic => `
@@ -2358,12 +2821,59 @@
             </div>
           </div>
 
+          <!-- Time of Day Group -->
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase mb-1.5">Time of Day Group</label>
+            <div class="grid grid-cols-4 gap-1.5">
+              ${TIME_OF_DAY_GROUPS.map(g => {
+                const active = draftHabit.timeOfDay === g.id;
+                return `
+                  <button type="button" onclick="draftHabit.timeOfDay='${g.id}'; renderHabitModalContent()" class="tap-scale py-2 px-1 rounded-2xl text-[11px] font-extrabold border transition-all flex flex-col items-center gap-0.5 ${
+                    active
+                      ? 'bg-indigo-600 border-indigo-600 text-white shadow-xs'
+                      : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                  }">
+                    <span>${g.emoji}</span>
+                    <span>${g.label}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Active Days & Rest-Day Scheduling -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase">Active Days (Unselected = Rest Day)</label>
+            </div>
+            <div class="grid grid-cols-7 gap-1.5">
+              ${DAY_LETTERS.map((letter, idx) => {
+                const active = draftHabit.scheduledDays.includes(idx);
+                return `
+                  <button type="button" onclick="toggleDraftDay(${idx})" class="tap-scale h-9 rounded-xl font-extrabold text-xs transition-all ${
+                    active
+                      ? 'text-white shadow-xs'
+                      : 'bg-slate-100 dark:bg-slate-900 text-slate-400 border border-slate-200 dark:border-slate-700'
+                  }" style="${active ? `background-color: ${draftHabit.color}` : ''}">
+                    ${letter}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="flex gap-1.5 mt-2 overflow-x-auto no-scrollbar">
+              <button type="button" onclick="setDraftDaysPreset([0,1,2,3,4,5,6])" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 text-[10px] font-bold">Every Day</button>
+              <button type="button" onclick="setDraftDaysPreset([1,2,3,4,5])" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 text-[10px] font-bold">Weekdays</button>
+              <button type="button" onclick="setDraftDaysPreset([0,6])" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 text-[10px] font-bold">Weekends</button>
+              <button type="button" onclick="setDraftDaysPreset([1,3,5,6])" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 text-[10px] font-bold">4x/Wk</button>
+            </div>
+          </div>
+
           <div>
             <div class="flex items-center justify-between mb-1.5">
               <label class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase">Category</label>
               <button type="button" onclick="openCustomCategoryModal()" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">+ New Category</button>
             </div>
-            <div class="grid grid-cols-2 gap-2 max-h-32 overflow-y-auto no-scrollbar">
+            <div class="grid grid-cols-2 gap-2 max-h-28 overflow-y-auto no-scrollbar">
               ${appState.categories.map(cat => {
                 const selected = draftHabit.categoryId === cat.id;
                 return `
@@ -2384,7 +2894,7 @@
             <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase mb-1.5">Card Color</label>
             <div class="grid grid-cols-6 gap-2">
               ${PALETTE_COLORS.map(hex => `
-                <button type="button" onclick="draftHabit.color='${hex}'; renderHabitModalContent()" class="tap-scale h-8 rounded-xl transition-transform ${
+                <button type="button" onclick="draftHabit.color='${hex}'; renderHabitModalContent()" class="tap-scale h-7 rounded-xl transition-transform ${
                   draftHabit.color === hex ? 'ring-2 ring-offset-2 ring-slate-900 dark:ring-white dark:ring-offset-slate-800 scale-105' : ''
                 }" style="background-color: ${hex}"></button>
               `).join('')}
@@ -2439,6 +2949,8 @@
           emoji: draftHabit.emoji || '✨',
           color: draftHabit.color || '#6366F1',
           categoryId: draftHabit.categoryId,
+          timeOfDay: draftHabit.timeOfDay || 'anytime',
+          scheduledDays: draftHabit.scheduledDays || [0, 1, 2, 3, 4, 5, 6],
           frequencyType: draftHabit.frequencyType,
           targetCount: draftHabit.targetCount,
           createdAt: toDateKey()
@@ -2446,6 +2958,7 @@
       }
 
       saveState();
+      playSoundEffect('tap');
       evaluateAndUnlockTrophies(false);
       closeModal();
       renderApp();
@@ -2521,6 +3034,7 @@
       appState.secretFlags.customCategory = true;
 
       saveState();
+      playSoundEffect('tap');
       evaluateAndUnlockTrophies(false);
 
       if (draftHabit) {

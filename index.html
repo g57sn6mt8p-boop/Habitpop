@@ -67,7 +67,7 @@
       background: var(--bg);
     }
 
-    /* Header with generous top safe-area breathing room */
+    /* Header */
     header {
       padding: calc(26px + env(safe-area-inset-top)) 18px 14px;
       display: flex;
@@ -134,7 +134,8 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 1rem;
+      font-size: 0.92rem;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -441,13 +442,13 @@
     }
 
     .edit-mini-btn {
-      width: 30px;
-      height: 30px;
+      padding: 6px 8px;
       border-radius: 9px;
-      border: none;
-      background: transparent;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.72rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -683,7 +684,7 @@
     }
 
     .trophy-emoji {
-      font-size: 1.65rem;
+      font-size: 1.55rem;
     }
 
     .trophy-badge {
@@ -893,7 +894,7 @@
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+      padding: 10px 10px calc(12px + env(safe-area-inset-bottom));
       z-index: 900;
     }
 
@@ -905,21 +906,28 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      padding: 5px 0;
-      font-size: 0.72rem;
+      gap: 4px;
+      padding: 6px 0;
+      font-size: 0.78rem;
       font-weight: 800;
       cursor: pointer;
       transition: color 0.15s ease, transform 0.15s ease;
     }
 
-    .nav-item span.nav-ico {
-      font-size: 1.25rem;
+    .nav-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: transparent;
+      transition: background 0.15s ease;
     }
 
     .nav-item.active {
       color: var(--primary);
-      transform: translateY(-1px);
+    }
+
+    .nav-item.active .nav-dot {
+      background: var(--primary);
     }
 
     /* Centered iPhone-Safe Toasts */
@@ -1146,10 +1154,10 @@
       <button class="btn-primary" id="auth-submit-btn" onclick="handleAuthSubmit()">Sign In</button>
 
       <div style="margin-top:12px;">
-        <button class="btn-secondary" onclick="quickGuestLogin()">⚡ Instant Local Guest Profile</button>
+        <button class="btn-secondary" onclick="quickGuestLogin()">Instant Local Guest Profile</button>
       </div>
       <p style="font-size:0.72rem; color:var(--text-muted); text-align:center; margin-top:12px; line-height:1.4;">
-        🔒 Local Mode keeps 100% of your habits, journal entries, and profile inside this device's browser storage. Nothing is uploaded externally.
+        Local Mode keeps 100% of your habits, journal entries, and profile inside this device's browser storage. Nothing is uploaded externally.
       </p>
     </div>
   </div>
@@ -1162,9 +1170,9 @@
         <div class="brand-sub" id="header-date-label">Wednesday, Dec 16</div>
       </div>
       <div class="header-actions">
-        <span class="mode-badge" id="storage-badge">Local 🔒</span>
-        <button class="icon-btn" id="sound-toggle-btn" onclick="toggleSound()" title="Toggle Sounds">🔊</button>
-        <button class="icon-btn" id="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark Mode">🌙</button>
+        <span class="mode-badge" id="storage-badge">Local</span>
+        <button class="icon-btn" id="sound-toggle-btn" onclick="toggleSound()" title="Toggle Sounds" style="width:auto; padding:0 9px; font-size:0.72rem;">SFX On</button>
+        <button class="icon-btn" id="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark Mode" style="width:auto; padding:0 9px; font-size:0.72rem;">Dark</button>
         <button class="add-top-btn" onclick="openHabitModal()" title="Add New Habit">+</button>
       </div>
     </header>
@@ -1178,7 +1186,7 @@
             <button id="btn-day-yesterday" onclick="setActiveDayOffset(-1)">Yesterday</button>
           </div>
           <div class="freeze-pill" title="Earned 1 per 7-day streak (max 2)">
-            🛡️ <span id="freeze-count">1</span> Freeze
+            <span id="freeze-count">1</span> Streak Freeze
           </div>
         </div>
 
@@ -1195,7 +1203,7 @@
 
         <!-- Prominent Purple Add Habit Button -->
         <button class="cta-add-habit" onclick="openHabitModal()">
-          <span style="font-size:1.2rem; line-height:1;">＋</span> Add a New Habit
+          <span style="font-size:1.2rem; line-height:1;">+</span> Add a New Habit
         </button>
 
         <div id="habits-list-container"></div>
@@ -1203,13 +1211,13 @@
         <!-- Daily Mini Journal -->
         <div class="card" style="margin-top:16px;">
           <div class="journal-header">
-            <span class="journal-title" id="today-journal-heading">📓 Daily Mini-Journal</span>
+            <span class="journal-title" id="today-journal-heading">Daily Mini-Journal</span>
             <span style="font-size:0.72rem; color:var(--text-muted); font-weight:700;" id="journal-saved-status">Auto-saved</span>
           </div>
           <div class="prompt-chips">
-            <button class="chip-btn" onclick="appendJournalPrompt('I couldn’t finish everything today, but I’m ready for tomorrow!')">💪 Ready for tomorrow</button>
-            <button class="chip-btn" onclick="appendJournalPrompt('Tomorrow I plan on starting early with ')">🌅 Tomorrow's plan</button>
-            <button class="chip-btn" onclick="appendJournalPrompt('Great momentum today! Feeling proud of ')">✨ Win of the day</button>
+            <button class="chip-btn" onclick="appendJournalPrompt('I couldn’t finish everything today, but I’m ready for tomorrow!')">Ready for tomorrow</button>
+            <button class="chip-btn" onclick="appendJournalPrompt('Tomorrow I plan on starting early with ')">Tomorrow's plan</button>
+            <button class="chip-btn" onclick="appendJournalPrompt('Great momentum today! Feeling proud of ')">Win of the day</button>
           </div>
           <textarea id="today-journal-input" rows="3" placeholder="Write a quick reflection or plan for tomorrow..." oninput="saveTodayJournal(this.value)"></textarea>
         </div>
@@ -1219,7 +1227,7 @@
       <section id="tab-calendar" class="tab-view">
         <div class="section-page-header">
           <h2 class="section-page-title">Streaks & Insights</h2>
-          <span style="font-size:0.76rem; font-weight:800; color:var(--primary);" id="cal-streak-pill">🔥 0d Streak</span>
+          <span style="font-size:0.76rem; font-weight:800; color:var(--primary);" id="cal-streak-pill">0d Best Streak</span>
         </div>
 
         <div class="insights-grid">
@@ -1375,11 +1383,11 @@
         <div class="card">
           <h3 style="font-size:0.95rem; font-weight:900; margin-bottom:10px;">Account & Backup</h3>
           <div style="display:flex; flex-direction:column; gap:8px;">
-            <button class="btn-secondary" onclick="exportBackupJSON()">📤 Export JSON Backup</button>
-            <button class="btn-secondary" onclick="triggerImportJSON()">📥 Import JSON Backup</button>
+            <button class="btn-secondary" onclick="exportBackupJSON()">Export JSON Backup</button>
+            <button class="btn-secondary" onclick="triggerImportJSON()">Import JSON Backup</button>
             <input type="file" id="import-file-input" accept=".json" style="display:none;" onchange="handleImportJSON(event)" />
-            <button class="btn-secondary" onclick="openConfirmModal('Reset Demo Habits?', 'This will replace your current habits with fresh sample habits.', resetToDemo)">🔄 Restore Demo Habits</button>
-            <button class="btn-danger" onclick="logoutUser()">🚪 Sign Out (<span id="current-user-label">user</span>)</button>
+            <button class="btn-secondary" onclick="openConfirmModal('Reset Demo Habits?', 'This will replace your current habits with fresh sample habits.', resetToDemo)">Restore Demo Habits</button>
+            <button class="btn-danger" onclick="logoutUser()">Sign Out (<span id="current-user-label">user</span>)</button>
           </div>
         </div>
       </section>
@@ -1388,20 +1396,20 @@
     <!-- PINNED BOTTOM DOCK -->
     <nav id="bottom-nav">
       <button class="nav-item active" id="nav-today" onclick="switchTab('today')">
-        <span class="nav-ico">✅</span>
         <span>Today</span>
+        <span class="nav-dot"></span>
       </button>
       <button class="nav-item" id="nav-calendar" onclick="switchTab('calendar')">
-        <span class="nav-ico">📅</span>
         <span>Calendar</span>
+        <span class="nav-dot"></span>
       </button>
       <button class="nav-item" id="nav-trophies" onclick="switchTab('trophies')">
-        <span class="nav-ico">🏆</span>
         <span>Trophies</span>
+        <span class="nav-dot"></span>
       </button>
       <button class="nav-item" id="nav-me" onclick="switchTab('me')">
-        <span class="nav-ico">👤</span>
         <span>Me</span>
+        <span class="nav-dot"></span>
       </button>
     </nav>
   </div>
@@ -1424,7 +1432,7 @@
       <!-- Categorized Rich Emoji Picker -->
       <div class="form-group">
         <div class="form-label">
-          <span>Choose Icon (<span id="selected-emoji-preview" style="font-size:1.1rem;">✨</span>)</span>
+          <span>Choose Habit Icon (<span id="selected-emoji-preview" style="font-size:1.1rem;">✨</span>)</span>
           <input type="text" id="custom-emoji-input" maxlength="4" placeholder="Or type emoji" style="width:110px; padding:4px 8px; font-size:0.78rem;" oninput="selectCustomEmoji(this.value)" />
         </div>
         <div class="emoji-cat-tabs" id="emoji-cat-tabs"></div>
@@ -1446,15 +1454,15 @@
         <div>
           <label class="form-label">Time of Day</label>
           <select id="habit-time-select">
-            <option value="Morning">🌅 Morning</option>
-            <option value="Afternoon">☀️ Afternoon</option>
-            <option value="Evening">🌙 Evening</option>
-            <option value="Anytime" selected>⭐ Anytime</option>
+            <option value="Morning">Morning</option>
+            <option value="Afternoon">Afternoon</option>
+            <option value="Evening">Evening</option>
+            <option value="Anytime" selected>Anytime</option>
           </select>
         </div>
         <div>
-          <label class="form-label">+ New Category</label>
-          <button type="button" class="btn-secondary" style="padding:10px;" onclick="openCategoryModal()">+ Custom Cat</button>
+          <label class="form-label">New Category</label>
+          <button type="button" class="btn-secondary" style="padding:10px;" onclick="openCategoryModal()">+ Custom</button>
         </div>
       </div>
 
@@ -1484,12 +1492,12 @@
       </div>
 
       <div id="edit-order-controls" style="display:none; gap:8px; margin-bottom:10px;">
-        <button type="button" class="btn-secondary" onclick="moveHabitOrder(-1)">⬆️ Move Up</button>
-        <button type="button" class="btn-secondary" onclick="moveHabitOrder(1)">⬇️ Move Down</button>
+        <button type="button" class="btn-secondary" onclick="moveHabitOrder(-1)">Move Up</button>
+        <button type="button" class="btn-secondary" onclick="moveHabitOrder(1)">Move Down</button>
       </div>
 
       <button class="btn-primary" onclick="saveHabit()">Save Habit</button>
-      <button type="button" id="delete-habit-btn" class="btn-danger" style="margin-top:8px; display:none;" onclick="confirmDeleteHabit()">🗑️ Delete Habit</button>
+      <button type="button" id="delete-habit-btn" class="btn-danger" style="margin-top:8px; display:none;" onclick="confirmDeleteHabit()">Delete Habit</button>
     </div>
   </div>
 
@@ -1503,10 +1511,6 @@
       <div class="form-group">
         <label class="form-label">Category Name</label>
         <input type="text" id="new-cat-name" placeholder="e.g. Music Practice, Skincare" />
-      </div>
-      <div class="form-group">
-        <label class="form-label">Category Emoji</label>
-        <input type="text" id="new-cat-emoji" maxlength="4" value="🎯" />
       </div>
       <button class="btn-primary" onclick="saveCustomCategory()">Create Category</button>
     </div>
@@ -1525,12 +1529,12 @@
   </div>
 
   <script>
-    // ========= EMOJI CATALOG (140+ CATEGORIZED EMOJIS) =========
+    // ========= EMOJI CATALOG (FOR HABIT ICONS ONLY) =========
     const EMOJI_LIBRARY = {
       "Fitness": ["🏋️", "🏃", "🚶", "🚴", "🧘", "🤸", "🏊", "🥊", "⚽", "🏀", "🎾", "⚾", "🧗", "💪", "🔥", "⚡", "⏱️", "👟", "🥤", "🫀"],
       "Health": ["🪥", "💧", "🥗", "🍎", "🥦", "💊", "😴", "🛏️", "🧼", "🧴", "🧖", "🩺", "🧠", "🦷", "👁️", "🍵", "🥛", "🚭", "☀️", "🌿"],
       "Study & Work": ["📚", "📖", "✍️", "🇯🇵", "🇬🇧", "💻", "⌨️", "📝", "🎯", "🎓", "📊", "📅", "🗂️", "💡", "🔬", "🧮", "🗣️", "🎧", "📌", "🏆"],
-      "Home & Food": ["🍳", "🥘", "🍱", "☕", "🧹", "🧺", " dishes", "🪴", "🐕", "🐈", "🛒", "💰", "🏦", "🧾", "🛠️", "📦", "🕯️", "🚿", "🗑️", "🔑"].map(e => e.trim()),
+      "Home & Food": ["🍳", "🥘", "🍱", "☕", "🧹", "🧺", "🍽️", "🪴", "🐕", "🐈", "🛒", "💰", "🏦", "🧾", "🛠️", "📦", "🕯️", "🚿", "🗑️", "🔑"],
       "Mind & Hobby": ["🎸", "🎹", "🎨", "📷", "🎮", "🎲", "🧩", "♟️", "🎬", "🎵", "🎤", "📓", "🕯️", "🙏", "📵", "🌅", "🌙", "✈️", "🗺️", "💌"],
       "Symbols": ["✨", "⭐", "🌟", "💎", "🚀", "🌈", "❤️", "💜", "💙", "💚", "🧡", "💛", "✅", "🎉", "🛡️", "👑", "🍀", "🌸", "🌊", "⛰️"]
     };
@@ -1538,11 +1542,11 @@
     const HABIT_COLORS = ["#6c5ce7", "#ec4899", "#10b981", "#3b82f6", "#f59e0b", "#ef4444", "#14b8a6", "#8b5cf6"];
 
     const DEFAULT_CATEGORIES = [
-      { id: "cat_health", name: "Health & Fitness", emoji: "🏋️", color: "#10b981" },
-      { id: "cat_hygiene", name: "Daily Hygiene", emoji: "🪥", color: "#3b82f6" },
-      { id: "cat_study", name: "Language & Study", emoji: "📚", color: "#6c5ce7" },
-      { id: "cat_home", name: "Home & Chores", emoji: "🧹", color: "#f59e0b" },
-      { id: "cat_mind", name: "Mind & Hobby", emoji: "🎸", color: "#ec4899" }
+      { id: "cat_health", name: "Health & Fitness", color: "#10b981" },
+      { id: "cat_hygiene", name: "Daily Hygiene", color: "#3b82f6" },
+      { id: "cat_study", name: "Language & Study", color: "#6c5ce7" },
+      { id: "cat_home", name: "Home & Chores", color: "#f59e0b" },
+      { id: "cat_mind", name: "Mind & Hobby", color: "#ec4899" }
     ];
 
     const REASON_OPTIONS = [
@@ -1719,7 +1723,7 @@
         userData = createDefaultUserData(prettyName.charAt(0).toUpperCase() + prettyName.slice(1));
         currentUserKey = rawUser;
         saveUserData();
-        showToast("Welcome to HabitPop! 🎉");
+        showToast("Welcome to HabitPop!");
         bootApp();
       } else {
         if (!accounts[rawUser] || accounts[rawUser] !== btoa(pass)) {
@@ -1742,7 +1746,6 @@
       const saved = localStorage.getItem("habitpop_user_" + userKey);
       if (saved) {
         userData = JSON.parse(saved);
-        // Ensure newer fields exist on older saved profiles
         userData.flags = userData.flags || {};
         userData.journals = userData.journals || {};
         userData.unlockedTrophies = userData.unlockedTrophies || {};
@@ -1791,7 +1794,7 @@
       saveUserData();
       updateHeaderButtons();
       if (userData.soundEnabled) playTone("complete");
-      showToast(userData.soundEnabled ? "Sound effects ON 🔊" : "Sound effects muted 🔇");
+      showToast(userData.soundEnabled ? "Sound effects ON" : "Sound effects muted");
     }
 
     function toggleTheme() {
@@ -1806,8 +1809,8 @@
     }
 
     function updateHeaderButtons() {
-      document.getElementById("theme-toggle-btn").textContent = userData.darkMode ? "☀️" : "🌙";
-      document.getElementById("sound-toggle-btn").textContent = userData.soundEnabled ? "🔊" : "🔇";
+      document.getElementById("theme-toggle-btn").textContent = userData.darkMode ? "Light" : "Dark";
+      document.getElementById("sound-toggle-btn").textContent = userData.soundEnabled ? "SFX On" : "Muted";
     }
 
     // ========= BOOT & NAVIGATION =========
@@ -1858,9 +1861,8 @@
       document.getElementById("goal-card-title").textContent =
         activeDayOffset === 0 ? "Today's Scheduled Goal" : "Yesterday's Scheduled Goal";
       document.getElementById("today-journal-heading").textContent =
-        activeDayOffset === 0 ? "📓 Today's Mini-Journal" : "📓 Yesterday's Mini-Journal";
+        activeDayOffset === 0 ? "Today's Mini-Journal" : "Yesterday's Mini-Journal";
 
-      // Calculate scheduled completion
       const scheduledHabits = userData.habits.filter(h => (h.days || [0,1,2,3,4,5,6]).includes(dow));
       let completedScheduled = 0;
       scheduledHabits.forEach(h => {
@@ -1874,13 +1876,12 @@
         `${completedScheduled} of ${scheduledHabits.length} scheduled habits completed`;
       document.getElementById("freeze-count").textContent = userData.freezes || 0;
 
-      // Group habits by Time of Day
       const groups = ["Morning", "Afternoon", "Evening", "Anytime"];
       const container = document.getElementById("habits-list-container");
       container.innerHTML = "";
 
       if (userData.habits.length === 0) {
-        container.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted); font-size:0.86rem;">No habits yet! Tap <strong>Add a New Habit</strong> above to get started.</div>`;
+        container.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted); font-size:0.86rem;">No habits yet. Tap <strong>Add a New Habit</strong> above to get started.</div>`;
       } else {
         groups.forEach(g => {
           const items = userData.habits.filter(h => (h.timeOfDay || "Anytime") === g);
@@ -1895,7 +1896,7 @@
             const count = dayLog[h.id] || 0;
             const isDone = count >= h.target;
             const isScheduled = (h.days || [0,1,2,3,4,5,6]).includes(dow);
-            const cat = userData.categories.find(c => c.id === h.categoryId) || { name: "General", emoji: "✨", color: "#6c5ce7" };
+            const cat = userData.categories.find(c => c.id === h.categoryId) || { name: "General", color: "#6c5ce7" };
             const streak = calculateHabitStreak(h.id);
 
             const card = document.createElement("div");
@@ -1906,17 +1907,17 @@
                 <div class="habit-info">
                   <div class="habit-name">${escapeHtml(h.name)}</div>
                   <div class="habit-meta">
-                    <span class="cat-tag" style="background:${cat.color}20; color:${cat.color};">${cat.emoji} ${escapeHtml(cat.name)}</span>
-                    <span>🔥 ${streak}d</span>
+                    <span class="cat-tag" style="background:${cat.color}20; color:${cat.color};">${escapeHtml(cat.name)}</span>
+                    <span>${streak}d streak</span>
                     ${!isScheduled ? `<span>• Rest Day</span>` : ""}
                   </div>
                 </div>
               </div>
               <div class="habit-right">
                 <button class="tap-counter ${isDone ? "done" : ""}" onclick="incrementHabit('${h.id}')">
-                  ${isDone && h.target === 1 ? "✓ Done" : `${count}/${h.target}`}
+                  ${isDone && h.target === 1 ? "Done" : `${count}/${h.target}`}
                 </button>
-                <button class="edit-mini-btn" onclick="openHabitModal('${h.id}')" title="Edit">⚙️</button>
+                <button class="edit-mini-btn" onclick="openHabitModal('${h.id}')" title="Edit">Edit</button>
               </div>
             `;
             container.appendChild(card);
@@ -1924,7 +1925,6 @@
         });
       }
 
-      // Journal text
       document.getElementById("today-journal-input").value = userData.journals[dateStr] || "";
     }
 
@@ -1936,14 +1936,12 @@
       if (!userData.logs[dateStr]) userData.logs[dateStr] = {};
       const current = userData.logs[dateStr][habitId] || 0;
 
-      // Cycle if already over target, or allow +1 overachievement tap
       let next = current + 1;
       if (current > habit.target) {
         next = 0;
       }
       userData.logs[dateStr][habitId] = next;
 
-      // Secret trophy triggers
       const hour = new Date().getHours();
       if (next > 0 && hour < 7) userData.flags.earlyBird = true;
       if (next > 0 && hour >= 23) userData.flags.nightOwl = true;
@@ -1953,10 +1951,10 @@
 
       if (next === habit.target) {
         playTone("complete");
-        showToast(`${habit.emoji} ${habit.name} completed!`);
+        showToast(`${habit.name} completed!`);
       } else if (next > habit.target) {
         playTone("complete");
-        showToast(`💥 Overachiever bonus on ${habit.name}!`);
+        showToast(`Overachiever bonus on ${habit.name}!`);
       } else {
         playTone("tap");
       }
@@ -1984,7 +1982,7 @@
       evaluateTrophies(true);
     }
 
-    // ========= STREAK CALCULATION (REST-DAY & FREEZE AWARE) =========
+    // ========= STREAK CALCULATION =========
     function calculateHabitStreak(habitId) {
       const habit = userData.habits.find(h => h.id === habitId);
       if (!habit) return 0;
@@ -2001,10 +1999,8 @@
         if (count >= habit.target) {
           streak++;
         } else if (!isScheduled) {
-          // Rest day bridges streak cleanly
           continue;
         } else if (offset === 0) {
-          // Today isn't over yet
           continue;
         } else if (freezesLeft > 0) {
           freezesLeft--;
@@ -2018,18 +2014,16 @@
 
     // ========= CALENDAR & INSIGHTS =========
     function renderCalendar() {
-      // Insights
       const stats = computeGlobalStats();
       document.getElementById("stat-30d").textContent = stats.consistency30d + "%";
       document.getElementById("stat-best-dow").textContent = stats.bestDow;
       document.getElementById("stat-top-habit").textContent = stats.topHabit;
-      document.getElementById("cal-streak-pill").textContent = `🔥 ${stats.bestStreak}d Best`;
+      document.getElementById("cal-streak-pill").textContent = `${stats.bestStreak}d Best Streak`;
 
-      // Habit Filter Pills
       const filterRow = document.getElementById("cal-habit-filter");
       filterRow.innerHTML = `<button class="filter-pill ${calFilterHabitId === "ALL" ? "active" : ""}" onclick="setCalFilter('ALL')">All Habits</button>`;
       userData.habits.forEach(h => {
-        filterRow.innerHTML += `<button class="filter-pill ${calFilterHabitId === h.id ? "active" : ""}" onclick="setCalFilter('${h.id}')">${h.emoji} ${escapeHtml(h.name)}</button>`;
+        filterRow.innerHTML += `<button class="filter-pill ${calFilterHabitId === h.id ? "active" : ""}" onclick="setCalFilter('${h.id}')">${escapeHtml(h.name)}</button>`;
       });
 
       const firstDay = new Date(calYear, calMonth, 1);
@@ -2177,14 +2171,12 @@
         if (st > bestStreak) bestStreak = st;
       });
 
-      // Earn 1 freeze per 7-day streak milestone (up to 2)
       const milestoneLevel = Math.floor(bestStreak / 7);
       if (milestoneLevel > (userData.earnedFreezeMilestones || 0)) {
         userData.earnedFreezeMilestones = milestoneLevel;
         userData.freezes = Math.min(2, (userData.freezes || 0) + 1);
       }
 
-      // 30-day consistency
       let daysWithHit = 0;
       for (let i = 0; i < 30; i++) {
         const dStr = getDateStr(-i);
@@ -2202,7 +2194,7 @@
       userData.habits.forEach(h => {
         if ((habitCounts[h.id] || 0) > topVal) {
           topVal = habitCounts[h.id];
-          topHabit = `${h.emoji} ${h.name}`;
+          topHabit = h.name;
         }
       });
 
@@ -2241,7 +2233,7 @@
         saveUserData();
         if (notify) {
           playTone("trophy");
-          newlyUnlocked.forEach(t => showToast(`🏆 Trophy Unlocked: ${t.name}!`));
+          newlyUnlocked.forEach(t => showToast(`Trophy Unlocked: ${t.name}!`));
         }
       }
     }
@@ -2276,7 +2268,7 @@
         grid.innerHTML += `
           <div class="trophy-card ${isUnlocked ? "unlocked" : "locked"}">
             <div class="trophy-top">
-              <span class="trophy-emoji">${hideDetails ? "❓" : t.icon}</span>
+              <span class="trophy-emoji">${hideDetails ? "?" : t.icon}</span>
               <span class="trophy-badge">${isUnlocked ? "UNLOCKED" : (t.secret ? "SECRET" : "LOCKED")}</span>
             </div>
             <div class="trophy-name">${hideDetails ? "???" : t.name}</div>
@@ -2291,11 +2283,11 @@
       if (!dateStr) return "";
       const [, m, d] = dateStr.split("-").map(Number);
       const signs = [
-        ["♑ Capricorn", 1, 19], ["♒ Aquarius", 2, 18], ["♓ Pisces", 3, 20],
-        ["♈ Aries", 4, 19], ["♉ Taurus", 5, 20], ["♊ Gemini", 6, 20],
-        ["♋ Cancer", 7, 22], ["♌ Leo", 8, 22], ["♍ Virgo", 9, 22],
-        ["♎ Libra", 10, 22], ["♏ Scorpio", 11, 21], ["♐ Sagittarius", 12, 21],
-        ["♑ Capricorn", 12, 31]
+        ["Capricorn", 1, 19], ["Aquarius", 2, 18], ["Pisces", 3, 20],
+        ["Aries", 4, 19], ["Taurus", 5, 20], ["Gemini", 6, 20],
+        ["Cancer", 7, 22], ["Leo", 8, 22], ["Virgo", 9, 22],
+        ["Libra", 10, 22], ["Scorpio", 11, 21], ["Sagittarius", 12, 21],
+        ["Capricorn", 12, 31]
       ];
       for (const [label, sm, sd] of signs) {
         if (m < sm || (m === sm && d <= sd)) return label;
@@ -2372,26 +2364,26 @@
       document.getElementById("profile-card-bio").textContent = quote ? `${bio} — “${quote}”` : bio;
 
       const pills = [];
-      if (loc) pills.push(`📍 ${loc}`);
+      if (loc) pills.push(loc);
       if (bday) {
         const z = getZodiacSign(bday);
-        pills.push(`🎂 ${bday} ${z ? `(${z})` : ""}`);
+        pills.push(`${bday} ${z ? `(${z})` : ""}`);
       }
       if (userData.profile.heightUnit === "cm") {
         const cm = document.getElementById("prof-height-cm").value;
-        if (cm) pills.push(`📏 ${cm} cm`);
+        if (cm) pills.push(`${cm} cm`);
       } else {
         const ft = document.getElementById("prof-height-ft").value;
         const inc = document.getElementById("prof-height-in").value;
-        if (ft || inc) pills.push(`📏 ${ft || 0}'${inc || 0}"`);
+        if (ft || inc) pills.push(`${ft || 0}'${inc || 0}"`);
       }
       const wVal = document.getElementById("prof-weight-val").value;
-      if (wVal) pills.push(`⚖️ ${wVal} ${userData.profile.weightUnit}`);
+      if (wVal) pills.push(`${wVal} ${userData.profile.weightUnit}`);
 
       const allReasons = [...(userData.profile.reasons || [])];
       const otherR = document.getElementById("prof-reason-other").value.trim();
       if (otherR) allReasons.push(otherR);
-      allReasons.slice(0, 3).forEach(r => pills.push(`✨ ${r}`));
+      allReasons.slice(0, 3).forEach(r => pills.push(r));
 
       document.getElementById("profile-card-pills").innerHTML =
         pills.map(p => `<span class="social-pill">${escapeHtml(p)}</span>`).join("");
@@ -2415,7 +2407,7 @@
       saveUserData();
       updateProfilePreview();
       evaluateTrophies(true);
-      showToast("Profile saved! ✨");
+      showToast("Profile saved!");
     }
 
     // ========= HABIT MODAL & EMOJI BROWSER =========
@@ -2454,7 +2446,7 @@
 
     function openHabitModal(habitId = null) {
       const catSel = document.getElementById("habit-cat-select");
-      catSel.innerHTML = userData.categories.map(c => `<option value="${c.id}">${c.emoji} ${escapeHtml(c.name)}</option>`).join("");
+      catSel.innerHTML = userData.categories.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join("");
 
       const colorRow = document.getElementById("habit-color-row");
       colorRow.innerHTML = HABIT_COLORS.map(c => `<div class="color-dot" data-color="${c}" style="background:${c};" onclick="pickHabitColor('${c}')"></div>`).join("");
@@ -2541,7 +2533,7 @@
           days,
           color: selectedColor
         });
-        showToast("New habit added! 🎉");
+        showToast("New habit added!");
       }
 
       saveUserData();
@@ -2559,7 +2551,7 @@
       userData.habits.splice(newIdx, 0, item);
       saveUserData();
       renderToday();
-      showToast(dir < 0 ? "Moved up ⬆️" : "Moved down ⬇️");
+      showToast(dir < 0 ? "Moved up" : "Moved down");
     }
 
     function confirmDeleteHabit() {
@@ -2575,23 +2567,21 @@
 
     function openCategoryModal() {
       document.getElementById("new-cat-name").value = "";
-      document.getElementById("new-cat-emoji").value = "🎯";
       document.getElementById("category-modal").classList.add("open");
     }
 
     function saveCustomCategory() {
       const name = document.getElementById("new-cat-name").value.trim();
-      const emoji = document.getElementById("new-cat-emoji").value.trim() || "🎯";
       if (!name) {
         showToast("Enter a category name.");
         return;
       }
-      const newCat = { id: "cat_" + Date.now(), name, emoji, color: "#6c5ce7" };
+      const newCat = { id: "cat_" + Date.now(), name, color: "#6c5ce7" };
       userData.categories.push(newCat);
       saveUserData();
       closeModal("category-modal");
       const catSel = document.getElementById("habit-cat-select");
-      catSel.innerHTML += `<option value="${newCat.id}" selected>${newCat.emoji} ${escapeHtml(newCat.name)}</option>`;
+      catSel.innerHTML += `<option value="${newCat.id}" selected>${escapeHtml(newCat.name)}</option>`;
       evaluateTrophies(true);
       showToast(`Category "${name}" created!`);
     }
@@ -2608,7 +2598,7 @@
       a.download = `habitpop-backup-${getDateStr(0)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast("Backup downloaded! 🔐");
+      showToast("Backup downloaded!");
     }
 
     function triggerImportJSON() {
@@ -2626,7 +2616,7 @@
           userData = parsed;
           saveUserData();
           bootApp();
-          showToast("Backup restored successfully! 🎉");
+          showToast("Backup restored successfully!");
         } catch (err) {
           showToast("Invalid HabitPop backup file.");
         }

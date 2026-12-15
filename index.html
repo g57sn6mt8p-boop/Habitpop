@@ -105,6 +105,8 @@
       color: var(--text-muted);
       font-weight: 600;
       margin-top: 3px;
+      cursor: pointer;
+      user-select: none;
     }
 
     .header-actions {
@@ -324,13 +326,42 @@
       justify-content: center;
       gap: 8px;
       cursor: pointer;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       box-shadow: 0 6px 18px var(--primary-glow);
       transition: transform 0.15s ease, opacity 0.2s ease;
     }
 
     .cta-add-habit:active {
       transform: scale(0.98);
+    }
+
+    /* Clear Demo Banner */
+    .demo-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px dashed var(--primary-light);
+      border-radius: 15px;
+      padding: 10px 13px;
+      margin-bottom: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .clear-demo-btn {
+      border: none;
+      background: rgba(239, 68, 68, 0.14);
+      color: #ef4444;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     /* Section Headers */
@@ -583,6 +614,9 @@
 
     textarea, input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="date"], select {
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      display: block;
       padding: 11px 13px;
       border-radius: 13px;
       border: 1px solid var(--border);
@@ -874,6 +908,7 @@
 
     .form-group {
       margin-bottom: 12px;
+      min-width: 0;
     }
 
     .form-label {
@@ -912,8 +947,12 @@
 
     .dual-input-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .dual-input-row > div {
+      min-width: 0;
     }
 
     .reason-chips {
@@ -970,6 +1009,18 @@
       border: none;
       background: rgba(239, 68, 68, 0.14);
       color: #ef4444;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-danger-solid {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: none;
+      background: #ef4444;
+      color: #fff;
       font-size: 0.84rem;
       font-weight: 800;
       cursor: pointer;
@@ -1294,7 +1345,7 @@
     <header>
       <div class="brand-wrap">
         <div class="brand-title" id="brand-logo-btn" onclick="handleLogoEasterEgg()">HabitPop</div>
-        <div class="brand-sub" id="header-date-label">Wednesday, Dec 16</div>
+        <div class="brand-sub" id="header-date-label" onclick="handleDateEgg()">Wednesday, Dec 16</div>
       </div>
       <div class="header-actions">
         <span class="mode-badge" id="storage-badge">Local 🔒</span>
@@ -1332,6 +1383,12 @@
         <button class="cta-add-habit" onclick="openHabitModal()">
           <span style="font-size:1.2rem; line-height:1;">+</span> Add a New Habit
         </button>
+
+        <!-- Clear Demo Habits Banner (shown when demo habits exist) -->
+        <div class="demo-banner" id="clear-demo-banner" style="display:none;">
+          <span>Viewing starter demo habits</span>
+          <button class="clear-demo-btn" onclick="confirmClearDemo()">Clear Demo</button>
+        </div>
 
         <div id="habits-list-container"></div>
 
@@ -1399,7 +1456,7 @@
       <section id="tab-trophies" class="tab-view">
         <div class="trophy-summary">
           <h2 class="section-page-title" style="cursor:pointer;" onclick="handleTrophyTitleEgg()">Trophy Case</h2>
-          <span style="font-size:0.82rem; font-weight:800; color:var(--accent-amber);" id="trophy-count-label">0 / 53 Unlocked</span>
+          <span style="font-size:0.82rem; font-weight:800; color:var(--accent-amber);" id="trophy-count-label">0 / 57 Unlocked</span>
         </div>
         <div class="pill-scroll" style="margin-bottom:10px;">
           <button class="filter-pill active" id="tfilter-all" onclick="setTrophyFilter('all')">All</button>
@@ -1452,15 +1509,14 @@
             <textarea id="prof-bio" rows="2" placeholder="Tell your future self what you're aiming for..." oninput="updateProfilePreview()"></textarea>
           </div>
 
-          <div class="dual-input-row form-group">
-            <div>
-              <label class="form-label">Birthday</label>
-              <input type="date" id="prof-birthday" onchange="updateProfilePreview()" />
-            </div>
-            <div>
-              <label class="form-label">City / Location</label>
-              <input type="text" id="prof-location" placeholder="e.g. Tokyo, Japan" oninput="updateProfilePreview()" />
-            </div>
+          <div class="form-group">
+            <label class="form-label">Birthday</label>
+            <input type="date" id="prof-birthday" onchange="updateProfilePreview()" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">City / Location</label>
+            <input type="text" id="prof-location" placeholder="e.g. Tokyo, Japan" oninput="updateProfilePreview()" />
           </div>
 
           <!-- Height with cm / ft-in selector -->
@@ -1518,8 +1574,9 @@
             <button class="btn-secondary" onclick="exportBackupJSON()">Export JSON Backup</button>
             <button class="btn-secondary" onclick="triggerImportJSON()">Import JSON Backup</button>
             <input type="file" id="import-file-input" accept=".json" style="display:none;" onchange="handleImportJSON(event)" />
-            <button class="btn-secondary" onclick="openConfirmModal('Reset Demo Habits?', 'This will replace your current habits with fresh sample habits.', resetToDemo)">Restore Demo Habits</button>
-            <button class="btn-danger" onclick="logoutUser()">Sign Out (<span id="current-user-label">user</span>)</button>
+            <button class="btn-secondary" onclick="openConfirmModal('Restore Demo Habits?', 'This will replace your current habits with starter sample habits.', resetToDemo)">Restore Demo Habits</button>
+            <button class="btn-danger" onclick="confirmResetAllData()">Reset All Data</button>
+            <button class="btn-secondary" onclick="logoutUser()">Sign Out (<span id="current-user-label">user</span>)</button>
           </div>
         </div>
 
@@ -1649,7 +1706,7 @@
   <!-- STREAK FREEZE EXPLANATION MODAL -->
   <div class="modal-backdrop" id="freeze-modal">
     <div class="modal-box" style="text-align:center;">
-      <div style="font-size:2.4rem; margin-bottom:6px;">❄️</div>
+      <div style="font-size:2.4rem; margin-bottom:6px; cursor:pointer; user-select:none;" onclick="handleSnowflakeEgg()">❄️</div>
       <h3 class="modal-title" style="margin-bottom:8px;">How Streak Freeze Works</h3>
       <p style="font-size:0.86rem; color:var(--text-muted); line-height:1.5; margin-bottom:14px;">
         A <strong>Streak Freeze</strong> automatically protects your active habit streaks if you miss a scheduled day—so travel, busy workdays, or rest days won't wipe out your progress.
@@ -1682,10 +1739,10 @@
   <div class="modal-backdrop" id="confirm-modal">
     <div class="modal-box" style="text-align:center;">
       <h3 class="modal-title" id="confirm-title" style="margin-bottom:8px;">Are you sure?</h3>
-      <p id="confirm-body" style="font-size:0.86rem; color:var(--text-muted); margin-bottom:16px;"></p>
+      <p id="confirm-body" style="font-size:0.86rem; color:var(--text-muted); margin-bottom:16px; line-height:1.45;"></p>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <button class="btn-secondary" onclick="closeModal('confirm-modal')">Cancel</button>
-        <button class="btn-danger" id="confirm-yes-btn">Confirm</button>
+        <button class="btn-danger-solid" id="confirm-yes-btn">Confirm</button>
       </div>
     </div>
   </div>
@@ -1730,7 +1787,7 @@
       "Creative consistency"
     ];
 
-    // ========= 53 TROPHIES (38 VISIBLE + 15 SECRET ???) =========
+    // ========= 57 TROPHIES (38 VISIBLE + 19 SECRET ???) =========
     const TROPHIES = [
       { id: "st_1", name: "First Step", desc: "Reach a 1-day habit streak.", icon: "🌱", secret: false, check: s => s.bestStreak >= 1 },
       { id: "st_3", name: "Spark", desc: "Reach a 3-day habit streak.", icon: "🔥", secret: false, check: s => s.bestStreak >= 3 },
@@ -1773,7 +1830,7 @@
       { id: "div_5", name: "Renaissance Soul", desc: "Complete habits across 5 categories in one day.", icon: "🎨", secret: false, check: s => s.maxCatsInDay >= 5 },
       { id: "prof_1", name: "Identity Set", desc: "Fill out your name & bio on the Me page.", icon: "🪪", secret: false, check: s => s.profileComplete },
 
-      // 15 SECRET ACHIEVEMENTS
+      // 19 SECRET ACHIEVEMENTS
       { id: "sec_early", name: "Early Bird", desc: "Log a habit before 7:00 AM.", hint: "Check in while the sun is rising...", icon: "🌅", secret: true, check: (s, u) => !!u.flags.earlyBird },
       { id: "sec_night", name: "Night Owl", desc: "Log a habit after 11:00 PM.", hint: "Late-night dedication pays off...", icon: "🦉", secret: true, check: (s, u) => !!u.flags.nightOwl },
       { id: "sec_wknd", name: "Weekend Warrior", desc: "Complete a perfect day on Saturday or Sunday.", hint: "Don't take the weekend off...", icon: "🏕️", secret: true, check: (s, u) => !!u.flags.weekendWarrior },
@@ -1788,7 +1845,11 @@
       { id: "sec_bday", name: "Birthday Wish", desc: "Add your birthday on the Me profile page.", hint: "Tell HabitPop when to celebrate you...", icon: "🎂", secret: true, check: (s, u) => !!(u.profile && u.profile.birthday) },
       { id: "sec_pop", name: "Pop Fanatic", desc: "Tap the HabitPop logo 7 times.", hint: "Give the logo some extra love...", icon: "💖", secret: true, check: (s, u) => !!u.flags.popFanatic },
       { id: "sec_chest", name: "Treasure Hunter", desc: "Tap the Trophy Case title 5 times.", hint: "Knock on the trophy case...", icon: "🗝️", secret: true, check: (s, u) => !!u.flags.treasureHunter },
-      { id: "sec_supporter", name: "Supporter", desc: "Discover the creator credit easter egg.", hint: "Tap the signature at the bottom of Me...", icon: "🌟", secret: true, check: (s, u) => !!u.flags.supporter }
+      { id: "sec_supporter", name: "Supporter", desc: "Discover the creator credit easter egg.", hint: "Tap the signature at the bottom of Me...", icon: "🌟", secret: true, check: (s, u) => !!u.flags.supporter },
+      { id: "sec_lights", name: "Disco Lights", desc: "Flip the Dark/Light switch 5 times.", hint: "Flick the light switch on and off...", icon: "🪩", secret: true, check: (s, u) => !!u.flags.discoLights },
+      { id: "sec_freeze", name: "Brain Freeze", desc: "Tap the snowflake inside Streak Freeze 5 times.", hint: "Poke the giant snowflake...", icon: "🥶", secret: true, check: (s, u) => !!u.flags.brainFreeze },
+      { id: "sec_cheat", name: "Cheat Code", desc: "Enter a classic secret word in the journal.", hint: "Try writing 'konami' in your journal...", icon: "🕹️", secret: true, check: (s, u) => !!u.flags.cheatCode },
+      { id: "sec_chrono", name: "Chronomancer", desc: "Tap today's date in the header 5 times.", hint: "Test the flow of time at the top...", icon: "🕰️", secret: true, check: (s, u) => !!u.flags.chronomancer }
     ];
 
     // ========= STATE & STORAGE =========
@@ -1811,6 +1872,9 @@
     let logoTapCount = 0;
     let trophyTitleTapCount = 0;
     let creditTapCount = 0;
+    let themeTapCount = 0;
+    let snowflakeTapCount = 0;
+    let dateTapCount = 0;
 
     function getDateStr(offsetDays = 0) {
       const d = new Date();
@@ -1826,19 +1890,17 @@
       return new Date(y, m - 1, d);
     }
 
-    function createDefaultUserData(displayName = "HabitPop User") {
+    function createDefaultUserData(displayName = "HabitPop User", includeDemo = true) {
       const today = getDateStr(0);
       return {
         categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
-        habits: [
-          { id: "h_1", name: "Brush Teeth", mode: "build", emoji: "🪥", categoryId: "cat_hygiene", target: 2, timeOfDay: "Morning", days: [0,1,2,3,4,5,6], color: "#3b82f6" },
-          { id: "h_2", name: "Drink 2L Water", mode: "build", emoji: "💧", categoryId: "cat_health", target: 4, timeOfDay: "Anytime", days: [0,1,2,3,4,5,6], color: "#10b981" },
-          { id: "h_3", name: "Workout / Walk", mode: "build", emoji: "🏋️", categoryId: "cat_health", target: 1, timeOfDay: "Afternoon", days: [1,3,5,6], color: "#ec4899" },
-          { id: "h_4", name: "No Junk Food", mode: "avoid", emoji: "🥗", categoryId: "cat_health", target: 1, timeOfDay: "Anytime", days: [0,1,2,3,4,5,6], color: "#14b8a6" }
-        ],
-        logs: {
-          [today]: { "h_1": 1 }
-        },
+        habits: includeDemo ? [
+          { id: "h_1", isDemo: true, name: "Brush Teeth", mode: "build", emoji: "🪥", categoryId: "cat_hygiene", target: 2, timeOfDay: "Morning", days: [0,1,2,3,4,5,6], color: "#3b82f6" },
+          { id: "h_2", isDemo: true, name: "Drink 2L Water", mode: "build", emoji: "💧", categoryId: "cat_health", target: 4, timeOfDay: "Anytime", days: [0,1,2,3,4,5,6], color: "#10b981" },
+          { id: "h_3", isDemo: true, name: "Workout / Walk", mode: "build", emoji: "🏋️", categoryId: "cat_health", target: 1, timeOfDay: "Afternoon", days: [1,3,5,6], color: "#ec4899" },
+          { id: "h_4", isDemo: true, name: "No Junk Food", mode: "avoid", emoji: "🥗", categoryId: "cat_health", target: 1, timeOfDay: "Anytime", days: [0,1,2,3,4,5,6], color: "#14b8a6" }
+        ] : [],
+        logs: includeDemo ? { [today]: { "h_1": 1 } } : {},
         journals: {},
         unlockedTrophies: {},
         flags: {},
@@ -1851,7 +1913,7 @@
           bannerTheme: "pink",
           avatar: "😎",
           name: displayName,
-          handle: "@" + displayName.toLowerCase().replace(/[^a-z0-9]/g, "") || "@habitpop",
+          handle: "@" + (displayName.toLowerCase().replace(/[^a-z0-9]/g, "") || "habitpop"),
           bio: "Building strong daily habits one tap at a time.",
           birthday: "",
           location: "",
@@ -1900,7 +1962,7 @@
         localStorage.setItem("habitpop_accounts", JSON.stringify(accounts));
         localStorage.setItem("habitpop_session", rawUser);
         const prettyName = rawUser.split("@")[0];
-        userData = createDefaultUserData(prettyName.charAt(0).toUpperCase() + prettyName.slice(1));
+        userData = createDefaultUserData(prettyName.charAt(0).toUpperCase() + prettyName.slice(1), true);
         currentUserKey = rawUser;
         saveUserData();
         showToast("Welcome to HabitPop!");
@@ -1931,7 +1993,7 @@
         userData.unlockedTrophies = userData.unlockedTrophies || {};
         userData.profile = Object.assign(createDefaultUserData().profile, userData.profile || {});
       } else {
-        userData = createDefaultUserData(userKey === "guest_local" ? "Guest" : userKey.split("@")[0]);
+        userData = createDefaultUserData(userKey === "guest_local" ? "Guest" : userKey.split("@")[0], true);
         saveUserData();
       }
       bootApp();
@@ -1951,21 +2013,32 @@
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
         const now = ctx.currentTime;
-        const notes = type === "secret" ? [523.25, 659.25, 783.99, 987.77, 1318.51]
-                    : type === "trophy" ? [523.25, 659.25, 783.99, 1046.5]
-                    : type === "complete" ? [587.33, 880]
-                    : [440];
+        let notes = [440];
+        let wave = "sine";
+
+        if (type === "overachiever") {
+          notes = [587.33, 739.99, 880, 1174.66];
+          wave = "triangle";
+        } else if (type === "secret") {
+          notes = [523.25, 659.25, 783.99, 987.77, 1318.51];
+          wave = "triangle";
+        } else if (type === "trophy") {
+          notes = [523.25, 659.25, 783.99, 1046.5];
+        } else if (type === "complete") {
+          notes = [587.33, 880];
+        }
+
         notes.forEach((freq, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
-          osc.type = type === "secret" ? "triangle" : "sine";
+          osc.type = wave;
           osc.frequency.setValueAtTime(freq, now + idx * 0.075);
-          gain.gain.setValueAtTime(0.08, now + idx * 0.075);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.075 + 0.18);
+          gain.gain.setValueAtTime(0.085, now + idx * 0.075);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.075 + 0.19);
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start(now + idx * 0.075);
-          osc.stop(now + idx * 0.075 + 0.2);
+          osc.stop(now + idx * 0.075 + 0.21);
         });
       } catch (e) {}
     }
@@ -1980,8 +2053,16 @@
 
     function toggleTheme() {
       userData.darkMode = !userData.darkMode;
+      themeTapCount++;
+      if (themeTapCount === 5) {
+        themeTapCount = 0;
+        userData.flags.discoLights = true;
+        playTone("secret");
+        showToast("🪩 Secret Discovered: Disco Lights!");
+      }
       saveUserData();
       applyTheme();
+      evaluateTrophies(true);
     }
 
     function applyTheme() {
@@ -2037,6 +2118,30 @@
       }
     }
 
+    function handleSnowflakeEgg() {
+      snowflakeTapCount++;
+      if (snowflakeTapCount === 5) {
+        snowflakeTapCount = 0;
+        userData.flags.brainFreeze = true;
+        saveUserData();
+        playTone("secret");
+        showToast("🥶 Secret Discovered: Brain Freeze!");
+        evaluateTrophies(true);
+      }
+    }
+
+    function handleDateEgg() {
+      dateTapCount++;
+      if (dateTapCount === 5) {
+        dateTapCount = 0;
+        userData.flags.chronomancer = true;
+        saveUserData();
+        playTone("secret");
+        showToast("🕰️ Secret Discovered: Chronomancer!");
+        evaluateTrophies(true);
+      }
+    }
+
     // ========= BOOT & NAVIGATION =========
     function bootApp() {
       document.getElementById("auth-screen").style.display = "none";
@@ -2079,7 +2184,6 @@
 
     function isHabitCompletedForLog(habit, val) {
       if ((habit.mode || "build") === "avoid") {
-        // val === 1 means avoided (completed), val === -1 means slipped
         return val === 1;
       }
       return val >= habit.target;
@@ -2094,6 +2198,10 @@
         activeDayOffset === 0 ? "Today's Scheduled Goal" : "Yesterday's Scheduled Goal";
       document.getElementById("today-journal-heading").textContent =
         activeDayOffset === 0 ? "Today's Mini-Journal" : "Yesterday's Mini-Journal";
+
+      // Show Clear Demo banner if any demo habits exist
+      const hasDemo = userData.habits.some(h => h.isDemo);
+      document.getElementById("clear-demo-banner").style.display = hasDemo ? "flex" : "none";
 
       const scheduledHabits = userData.habits.filter(h => (h.days || [0,1,2,3,4,5,6]).includes(dow));
       let completedScheduled = 0;
@@ -2186,6 +2294,19 @@
       }
 
       document.getElementById("today-journal-input").value = userData.journals[dateStr] || "";
+    }
+
+    function confirmClearDemo() {
+      openConfirmModal(
+        "Clear Demo Habits?",
+        "This will remove the starter demo habits so you can start fresh with your own.",
+        () => {
+          userData.habits = userData.habits.filter(h => !h.isDemo);
+          saveUserData();
+          renderToday();
+          showToast("Demo habits cleared!");
+        }
+      );
     }
 
     function attachSwipeHandlers(wrap, card, bg, habitId) {
@@ -2321,15 +2442,20 @@
 
       if (delta > 0) {
         recordSecretFlags(next >= habit.target);
-        if (next > habit.target) userData.flags.overachiever = true;
+        const overAmount = next - habit.target;
 
         if (next === habit.target) {
           playTone("complete");
           showToast(`${habit.name} completed!`);
-        } else if (next > habit.target) {
-          playTone("complete");
-          const bonus = next - habit.target;
-          showToast(`Overachiever +${bonus} on ${habit.name}!`);
+        } else if (overAmount === 1 || overAmount === 5 || overAmount === 10) {
+          userData.flags.overachiever = true;
+          playTone("overachiever");
+          const tierLabel = overAmount === 10 ? "Legendary +10" : (overAmount === 5 ? "Ultra +5" : "Overachiever +1");
+          showToast(`${tierLabel} on ${habit.name}!`);
+        } else if (overAmount > 1) {
+          userData.flags.overachiever = true;
+          playTone("tap");
+          showToast(`Overachiever +${overAmount} on ${habit.name}!`);
         } else {
           playTone("tap");
         }
@@ -2353,6 +2479,14 @@
       const dateStr = getDateStr(activeDayOffset);
       if (text.trim()) {
         userData.journals[dateStr] = text;
+        const lower = text.toLowerCase();
+        if (lower.includes("konami") || lower.includes("iddqd")) {
+          if (!userData.flags.cheatCode) {
+            userData.flags.cheatCode = true;
+            playTone("secret");
+            showToast("🕹️ Secret Discovered: Cheat Code!");
+          }
+        }
       } else {
         delete userData.journals[dateStr];
       }
@@ -2947,12 +3081,13 @@
       if (id) {
         const idx = userData.habits.findIndex(h => h.id === id);
         if (idx >= 0) {
-          userData.habits[idx] = { ...userData.habits[idx], name, mode: selectedHabitMode, emoji: selectedEmoji, categoryId, target, timeOfDay, days, color: selectedColor };
+          userData.habits[idx] = { ...userData.habits[idx], isDemo: false, name, mode: selectedHabitMode, emoji: selectedEmoji, categoryId, target, timeOfDay, days, color: selectedColor };
         }
         showToast("Habit updated!");
       } else {
         userData.habits.push({
           id: "h_" + Date.now(),
+          isDemo: false,
           name,
           mode: selectedHabitMode,
           emoji: selectedEmoji,
@@ -3021,7 +3156,7 @@
       showToast(`Category "${name}" created!`);
     }
 
-    // ========= BACKUP / RESTORE / MODALS =========
+    // ========= BACKUP / RESTORE / RESET ALL DATA =========
     function exportBackupJSON() {
       userData.flags.vaultKeeper = true;
       saveUserData();
@@ -3061,11 +3196,35 @@
 
     function resetToDemo() {
       const keepProfile = userData.profile;
-      userData = createDefaultUserData(keepProfile.name || "HabitPop User");
+      const keepTrophies = userData.unlockedTrophies;
+      const keepFlags = userData.flags;
+      userData = createDefaultUserData(keepProfile.name || "HabitPop User", true);
       userData.profile = keepProfile;
+      userData.unlockedTrophies = keepTrophies;
+      userData.flags = keepFlags;
       saveUserData();
       renderToday();
       showToast("Demo habits restored.");
+    }
+
+    function confirmResetAllData() {
+      openConfirmModal(
+        "Reset All Data?",
+        "Warning: This will permanently erase ALL your habits, check-in history, journal notes, streak freezes, and unlocked trophies. This cannot be undone.",
+        () => {
+          const keepProfile = userData.profile;
+          const keepDark = userData.darkMode;
+          const keepSound = userData.soundEnabled;
+          userData = createDefaultUserData(keepProfile.name || "HabitPop User", false);
+          userData.profile = keepProfile;
+          userData.darkMode = keepDark;
+          userData.soundEnabled = keepSound;
+          saveUserData();
+          renderToday();
+          renderTrophies();
+          showToast("All habits, logs, and trophies have been reset.");
+        }
+      );
     }
 
     function openConfirmModal(title, body, onYes) {

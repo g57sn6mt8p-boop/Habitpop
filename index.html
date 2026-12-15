@@ -453,6 +453,7 @@
       justify-content: center;
       font-size: 1.35rem;
       flex-shrink: 0;
+      overflow: hidden;
     }
 
     .habit-info {
@@ -612,12 +613,12 @@
       cursor: pointer;
     }
 
-    textarea, input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="date"], select {
+    textarea, input[type="text"], input[type="email"], input[type="password"], input[type="number"], select {
       width: 100%;
       max-width: 100%;
       min-width: 0;
       display: block;
-      padding: 11px 13px;
+      padding: 11px 12px;
       border-radius: 13px;
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -867,8 +868,13 @@
       align-items: center;
       justify-content: center;
       font-size: 2rem;
+      line-height: 1;
+      overflow: hidden;
+      text-align: center;
       flex-shrink: 0;
       border: 2px solid rgba(255, 255, 255, 0.55);
+      cursor: pointer;
+      user-select: none;
     }
 
     .social-name {
@@ -953,6 +959,19 @@
 
     .dual-input-row > div {
       min-width: 0;
+    }
+
+    /* 3-Column Birthday Roller Row */
+    .triple-roller-row {
+      display: grid;
+      grid-template-columns: 1.15fr 1.25fr 0.9fr;
+      gap: 8px;
+    }
+
+    .triple-roller-row select {
+      padding: 10px 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
     }
 
     .reason-chips {
@@ -1384,7 +1403,7 @@
           <span style="font-size:1.2rem; line-height:1;">+</span> Add a New Habit
         </button>
 
-        <!-- Clear Demo Habits Banner (shown when demo habits exist) -->
+        <!-- Clear Demo Habits Banner -->
         <div class="demo-banner" id="clear-demo-banner" style="display:none;">
           <span>Viewing starter demo habits</span>
           <button class="clear-demo-btn" onclick="confirmClearDemo()">Clear Demo</button>
@@ -1456,7 +1475,7 @@
       <section id="tab-trophies" class="tab-view">
         <div class="trophy-summary">
           <h2 class="section-page-title" style="cursor:pointer;" onclick="handleTrophyTitleEgg()">Trophy Case</h2>
-          <span style="font-size:0.82rem; font-weight:800; color:var(--accent-amber);" id="trophy-count-label">0 / 57 Unlocked</span>
+          <span style="font-size:0.82rem; font-weight:800; color:var(--accent-amber);" id="trophy-count-label">0 / 61 Unlocked</span>
         </div>
         <div class="pill-scroll" style="margin-bottom:10px;">
           <button class="filter-pill active" id="tfilter-all" onclick="setTrophyFilter('all')">All</button>
@@ -1470,7 +1489,7 @@
       <section id="tab-me" class="tab-view">
         <div class="social-banner" id="profile-banner-card">
           <div class="social-top">
-            <div class="avatar-circle" id="profile-avatar-display">😎</div>
+            <div class="avatar-circle" id="profile-avatar-display" onclick="handleAvatarEgg()">😎</div>
             <div style="min-width:0; flex:1;">
               <div class="social-name" id="profile-card-name">HabitPop Explorer</div>
               <div class="social-handle" id="profile-card-handle">@habitbuilder</div>
@@ -1490,8 +1509,8 @@
 
           <div class="dual-input-row form-group">
             <div>
-              <label class="form-label">Avatar Emoji</label>
-              <input type="text" id="prof-avatar" maxlength="4" placeholder="😎" oninput="updateProfilePreview()" />
+              <label class="form-label">Avatar (1 Emoji / Char)</label>
+              <input type="text" id="prof-avatar" placeholder="😎" oninput="handleSingleEmojiInput(this, true)" />
             </div>
             <div>
               <label class="form-label">@Handle</label>
@@ -1509,9 +1528,14 @@
             <textarea id="prof-bio" rows="2" placeholder="Tell your future self what you're aiming for..." oninput="updateProfilePreview()"></textarea>
           </div>
 
+          <!-- 3-Part Birthday Roller (Year / Month / Day) -->
           <div class="form-group">
-            <label class="form-label">Birthday</label>
-            <input type="date" id="prof-birthday" onchange="updateProfilePreview()" />
+            <label class="form-label">Birthday (Year / Month / Day)</label>
+            <div class="triple-roller-row">
+              <select id="prof-bday-year" onchange="onBirthdayRollerChange()"></select>
+              <select id="prof-bday-month" onchange="onBirthdayRollerChange()"></select>
+              <select id="prof-bday-day" onchange="updateProfilePreview()"></select>
+            </div>
           </div>
 
           <div class="form-group">
@@ -1635,7 +1659,7 @@
       <div class="form-group">
         <div class="form-label">
           <span>Choose Habit Icon (<span id="selected-emoji-preview" style="font-size:1.1rem;">✨</span>)</span>
-          <input type="text" id="custom-emoji-input" maxlength="4" placeholder="Or type emoji" style="width:110px; padding:4px 8px; font-size:0.78rem;" oninput="selectCustomEmoji(this.value)" />
+          <input type="text" id="custom-emoji-input" placeholder="1 emoji/char" style="width:110px; padding:4px 8px; font-size:0.78rem;" oninput="handleSingleEmojiInput(this, false)" />
         </div>
         <div class="emoji-cat-tabs" id="emoji-cat-tabs"></div>
         <div class="emoji-grid" id="emoji-grid"></div>
@@ -1787,7 +1811,7 @@
       "Creative consistency"
     ];
 
-    // ========= 57 TROPHIES (38 VISIBLE + 19 SECRET ???) =========
+    // ========= 61 TROPHIES (38 VISIBLE + 23 SECRET ???) =========
     const TROPHIES = [
       { id: "st_1", name: "First Step", desc: "Reach a 1-day habit streak.", icon: "🌱", secret: false, check: s => s.bestStreak >= 1 },
       { id: "st_3", name: "Spark", desc: "Reach a 3-day habit streak.", icon: "🔥", secret: false, check: s => s.bestStreak >= 3 },
@@ -1830,7 +1854,7 @@
       { id: "div_5", name: "Renaissance Soul", desc: "Complete habits across 5 categories in one day.", icon: "🎨", secret: false, check: s => s.maxCatsInDay >= 5 },
       { id: "prof_1", name: "Identity Set", desc: "Fill out your name & bio on the Me page.", icon: "🪪", secret: false, check: s => s.profileComplete },
 
-      // 19 SECRET ACHIEVEMENTS
+      // 23 SECRET ACHIEVEMENTS
       { id: "sec_early", name: "Early Bird", desc: "Log a habit before 7:00 AM.", hint: "Check in while the sun is rising...", icon: "🌅", secret: true, check: (s, u) => !!u.flags.earlyBird },
       { id: "sec_night", name: "Night Owl", desc: "Log a habit after 11:00 PM.", hint: "Late-night dedication pays off...", icon: "🦉", secret: true, check: (s, u) => !!u.flags.nightOwl },
       { id: "sec_wknd", name: "Weekend Warrior", desc: "Complete a perfect day on Saturday or Sunday.", hint: "Don't take the weekend off...", icon: "🏕️", secret: true, check: (s, u) => !!u.flags.weekendWarrior },
@@ -1849,7 +1873,11 @@
       { id: "sec_lights", name: "Disco Lights", desc: "Flip the Dark/Light switch 5 times.", hint: "Flick the light switch on and off...", icon: "🪩", secret: true, check: (s, u) => !!u.flags.discoLights },
       { id: "sec_freeze", name: "Brain Freeze", desc: "Tap the snowflake inside Streak Freeze 5 times.", hint: "Poke the giant snowflake...", icon: "🥶", secret: true, check: (s, u) => !!u.flags.brainFreeze },
       { id: "sec_cheat", name: "Cheat Code", desc: "Enter a classic secret word in the journal.", hint: "Try writing 'konami' in your journal...", icon: "🕹️", secret: true, check: (s, u) => !!u.flags.cheatCode },
-      { id: "sec_chrono", name: "Chronomancer", desc: "Tap today's date in the header 5 times.", hint: "Test the flow of time at the top...", icon: "🕰️", secret: true, check: (s, u) => !!u.flags.chronomancer }
+      { id: "sec_chrono", name: "Chronomancer", desc: "Tap today's date in the header 5 times.", hint: "Test the flow of time at the top...", icon: "🕰️", secret: true, check: (s, u) => !!u.flags.chronomancer },
+      { id: "sec_echo", name: "Echo Chamber", desc: "Tap the sound toggle 6 times.", hint: "Check if this mic is on...", icon: "🎛️", secret: true, check: (s, u) => !!u.flags.echoChamber },
+      { id: "sec_mirror", name: "Mirror Self", desc: "Tap your profile avatar 5 times on the Me page.", hint: "Admire your reflection...", icon: "🪞", secret: true, check: (s, u) => !!u.flags.mirrorSelf },
+      { id: "sec_superfan", name: "Superfan", desc: "Mention HabitPop in your daily journal.", hint: "Write the app's name in your notes...", icon: "💌", secret: true, check: (s, u) => !!u.flags.superfan },
+      { id: "sec_comet", name: "Unstoppable Force", desc: "Push a single habit to +100 over target.", hint: "Go way beyond 100% on one habit...", icon: "☄️", secret: true, check: (s, u) => !!u.flags.unstoppableForce }
     ];
 
     // ========= STATE & STORAGE =========
@@ -1875,6 +1903,32 @@
     let themeTapCount = 0;
     let snowflakeTapCount = 0;
     let dateTapCount = 0;
+    let soundTapCount = 0;
+    let avatarTapCount = 0;
+
+    function getFirstGrapheme(str) {
+      if (!str) return "";
+      const trimmed = str.trim();
+      if (!trimmed) return "";
+      if (typeof Intl !== "undefined" && Intl.Segmenter) {
+        const seg = new Intl.Segmenter("en", { granularity: "grapheme" });
+        const iter = seg.segment(trimmed)[Symbol.iterator]();
+        const first = iter.next();
+        return first && first.value ? first.value.segment : "";
+      }
+      return Array.from(trimmed)[0] || "";
+    }
+
+    function handleSingleEmojiInput(inputEl, isAvatar) {
+      const single = getFirstGrapheme(inputEl.value);
+      inputEl.value = single;
+      if (isAvatar) {
+        updateProfilePreview();
+      } else if (single) {
+        selectedEmoji = single;
+        document.getElementById("selected-emoji-preview").textContent = selectedEmoji;
+      }
+    }
 
     function getDateStr(offsetDays = 0) {
       const d = new Date();
@@ -2016,7 +2070,10 @@
         let notes = [440];
         let wave = "sine";
 
-        if (type === "overachiever") {
+        if (type === "overachiever_mega") {
+          notes = [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98];
+          wave = "triangle";
+        } else if (type === "overachiever") {
           notes = [587.33, 739.99, 880, 1174.66];
           wave = "triangle";
         } else if (type === "secret") {
@@ -2032,19 +2089,31 @@
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = wave;
-          osc.frequency.setValueAtTime(freq, now + idx * 0.075);
-          gain.gain.setValueAtTime(0.085, now + idx * 0.075);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.075 + 0.19);
+          osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+          gain.gain.setValueAtTime(0.085, now + idx * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.19);
           osc.connect(gain);
           gain.connect(ctx.destination);
-          osc.start(now + idx * 0.075);
-          osc.stop(now + idx * 0.075 + 0.21);
+          osc.start(now + idx * 0.07);
+          osc.stop(now + idx * 0.07 + 0.21);
         });
       } catch (e) {}
     }
 
     function toggleSound() {
       userData.soundEnabled = !userData.soundEnabled;
+      soundTapCount++;
+      if (soundTapCount === 6) {
+        soundTapCount = 0;
+        userData.flags.echoChamber = true;
+        userData.soundEnabled = true;
+        saveUserData();
+        updateHeaderButtons();
+        playTone("secret");
+        showToast("🎛️ Secret Discovered: Echo Chamber!");
+        evaluateTrophies(true);
+        return;
+      }
       saveUserData();
       updateHeaderButtons();
       if (userData.soundEnabled) playTone("complete");
@@ -2142,11 +2211,24 @@
       }
     }
 
+    function handleAvatarEgg() {
+      avatarTapCount++;
+      if (avatarTapCount === 5) {
+        avatarTapCount = 0;
+        userData.flags.mirrorSelf = true;
+        saveUserData();
+        playTone("secret");
+        showToast("🪞 Secret Discovered: Mirror Self!");
+        evaluateTrophies(true);
+      }
+    }
+
     // ========= BOOT & NAVIGATION =========
     function bootApp() {
       document.getElementById("auth-screen").style.display = "none";
       document.getElementById("app-shell").style.display = "block";
       document.getElementById("current-user-label").textContent = currentUserKey;
+      initBirthdayRollers();
       applyTheme();
       updateHeaderDate();
       renderToday();
@@ -2199,7 +2281,6 @@
       document.getElementById("today-journal-heading").textContent =
         activeDayOffset === 0 ? "Today's Mini-Journal" : "Yesterday's Mini-Journal";
 
-      // Show Clear Demo banner if any demo habits exist
       const hasDemo = userData.habits.some(h => h.isDemo);
       document.getElementById("clear-demo-banner").style.display = hasDemo ? "flex" : "none";
 
@@ -2443,15 +2524,28 @@
       if (delta > 0) {
         recordSecretFlags(next >= habit.target);
         const overAmount = next - habit.target;
+        const specialMilestones = [1, 5, 10, 50, 100, 500, 1000];
+
+        if (overAmount >= 100) {
+          userData.flags.unstoppableForce = true;
+        }
 
         if (next === habit.target) {
           playTone("complete");
           showToast(`${habit.name} completed!`);
-        } else if (overAmount === 1 || overAmount === 5 || overAmount === 10) {
+        } else if (specialMilestones.includes(overAmount)) {
           userData.flags.overachiever = true;
-          playTone("overachiever");
-          const tierLabel = overAmount === 10 ? "Legendary +10" : (overAmount === 5 ? "Ultra +5" : "Overachiever +1");
-          showToast(`${tierLabel} on ${habit.name}!`);
+          playTone(overAmount >= 50 ? "overachiever_mega" : "overachiever");
+          const labels = {
+            1: "Overachiever +1",
+            5: "Ultra +5",
+            10: "Legendary +10",
+            50: "Mythic +50",
+            100: "Titan +100",
+            500: "Godlike +500",
+            1000: "Ascended +1,000"
+          };
+          showToast(`${labels[overAmount]} on ${habit.name}!`);
         } else if (overAmount > 1) {
           userData.flags.overachiever = true;
           playTone("tap");
@@ -2480,12 +2574,15 @@
       if (text.trim()) {
         userData.journals[dateStr] = text;
         const lower = text.toLowerCase();
-        if (lower.includes("konami") || lower.includes("iddqd")) {
-          if (!userData.flags.cheatCode) {
-            userData.flags.cheatCode = true;
-            playTone("secret");
-            showToast("🕹️ Secret Discovered: Cheat Code!");
-          }
+        if ((lower.includes("konami") || lower.includes("iddqd")) && !userData.flags.cheatCode) {
+          userData.flags.cheatCode = true;
+          playTone("secret");
+          showToast("🕹️ Secret Discovered: Cheat Code!");
+        }
+        if (lower.includes("habitpop") && !userData.flags.superfan) {
+          userData.flags.superfan = true;
+          playTone("secret");
+          showToast("💌 Secret Discovered: Superfan!");
         }
       } else {
         delete userData.journals[dateStr];
@@ -2799,6 +2896,69 @@
       });
     }
 
+    // ========= BIRTHDAY 3-ROLLER HELPER =========
+    const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+    function initBirthdayRollers() {
+      const ySel = document.getElementById("prof-bday-year");
+      const mSel = document.getElementById("prof-bday-month");
+      if (ySel.options.length > 0) return;
+
+      ySel.innerHTML = `<option value="">Year</option>`;
+      const currentYear = new Date().getFullYear();
+      for (let y = currentYear; y >= 1920; y--) {
+        ySel.innerHTML += `<option value="${y}">${y}</option>`;
+      }
+
+      mSel.innerHTML = `<option value="">Month</option>`;
+      MONTH_NAMES.forEach((name, idx) => {
+        const val = String(idx + 1).padStart(2, "0");
+        mSel.innerHTML += `<option value="${val}">${name}</option>`;
+      });
+
+      populateDayRoller(2000, 1, "");
+    }
+
+    function populateDayRoller(year, month, selectedDay) {
+      const dSel = document.getElementById("prof-bday-day");
+      const daysInMonth = (year && month) ? new Date(Number(year), Number(month), 0).getDate() : 31;
+      dSel.innerHTML = `<option value="">Day</option>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const val = String(d).padStart(2, "0");
+        dSel.innerHTML += `<option value="${val}" ${val === selectedDay ? "selected" : ""}>${d}</option>`;
+      }
+    }
+
+    function onBirthdayRollerChange() {
+      const y = document.getElementById("prof-bday-year").value;
+      const m = document.getElementById("prof-bday-month").value;
+      const d = document.getElementById("prof-bday-day").value;
+      populateDayRoller(y || 2000, m || 1, d);
+      updateProfilePreview();
+    }
+
+    function getBirthdayFromRollers() {
+      const y = document.getElementById("prof-bday-year").value;
+      const m = document.getElementById("prof-bday-month").value;
+      const d = document.getElementById("prof-bday-day").value;
+      if (y && m && d) return `${y}-${m}-${d}`;
+      return "";
+    }
+
+    function setBirthdayRollers(dateStr) {
+      initBirthdayRollers();
+      if (!dateStr || !dateStr.includes("-")) {
+        document.getElementById("prof-bday-year").value = "";
+        document.getElementById("prof-bday-month").value = "";
+        populateDayRoller(2000, 1, "");
+        return;
+      }
+      const [y, m, d] = dateStr.split("-");
+      document.getElementById("prof-bday-year").value = y;
+      document.getElementById("prof-bday-month").value = m;
+      populateDayRoller(y, m, d);
+    }
+
     // ========= ME / SOCIAL PROFILE =========
     function getZodiacSign(dateStr) {
       if (!dateStr) return "";
@@ -2859,11 +3019,11 @@
       renderBannerSwatches();
       applyBannerTheme(p.bannerTheme || "pink");
 
-      document.getElementById("prof-avatar").value = p.avatar || "😎";
+      document.getElementById("prof-avatar").value = getFirstGrapheme(p.avatar) || "😎";
       document.getElementById("prof-handle").value = p.handle || "";
       document.getElementById("prof-name").value = p.name || "";
       document.getElementById("prof-bio").value = p.bio || "";
-      document.getElementById("prof-birthday").value = p.birthday || "";
+      setBirthdayRollers(p.birthday || "");
       document.getElementById("prof-location").value = p.location || "";
       document.getElementById("prof-height-cm").value = p.heightCm || "";
       document.getElementById("prof-height-ft").value = p.heightFt || "";
@@ -2895,12 +3055,12 @@
     }
 
     function updateProfilePreview() {
-      const avatar = document.getElementById("prof-avatar").value.trim() || "😎";
+      const avatar = getFirstGrapheme(document.getElementById("prof-avatar").value) || "😎";
       const name = document.getElementById("prof-name").value.trim() || "HabitPop Explorer";
       let handle = document.getElementById("prof-handle").value.trim() || "@habitbuilder";
       if (!handle.startsWith("@")) handle = "@" + handle;
       const bio = document.getElementById("prof-bio").value.trim() || "Building better routines one day at a time.";
-      const bday = document.getElementById("prof-birthday").value;
+      const bday = getBirthdayFromRollers();
       const loc = document.getElementById("prof-location").value.trim();
       const quote = document.getElementById("prof-quote").value.trim();
 
@@ -2937,11 +3097,11 @@
 
     function saveProfile() {
       const p = userData.profile;
-      p.avatar = document.getElementById("prof-avatar").value.trim() || "😎";
+      p.avatar = getFirstGrapheme(document.getElementById("prof-avatar").value) || "😎";
       p.handle = document.getElementById("prof-handle").value.trim();
       p.name = document.getElementById("prof-name").value.trim();
       p.bio = document.getElementById("prof-bio").value.trim();
-      p.birthday = document.getElementById("prof-birthday").value;
+      p.birthday = getBirthdayFromRollers();
       p.location = document.getElementById("prof-location").value.trim();
       p.heightCm = document.getElementById("prof-height-cm").value;
       p.heightFt = document.getElementById("prof-height-ft").value;
@@ -2997,19 +3157,14 @@
       renderEmojiPicker();
     }
 
-    function selectCustomEmoji(val) {
-      if (val.trim()) {
-        selectedEmoji = val.trim();
-        document.getElementById("selected-emoji-preview").textContent = selectedEmoji;
-      }
-    }
-
     function openHabitModal(habitId = null) {
       const catSel = document.getElementById("habit-cat-select");
       catSel.innerHTML = userData.categories.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join("");
 
       const colorRow = document.getElementById("habit-color-row");
       colorRow.innerHTML = HABIT_COLORS.map(c => `<div class="color-dot" data-color="${c}" style="background:${c};" onclick="pickHabitColor('${c}')"></div>`).join("");
+
+      document.getElementById("custom-emoji-input").value = "";
 
       if (habitId) {
         const h = userData.habits.find(x => x.id === habitId);
@@ -3021,7 +3176,7 @@
         document.getElementById("habit-target-input").value = h.target || 1;
         document.getElementById("habit-time-select").value = h.timeOfDay || "Anytime";
         catSel.value = h.categoryId;
-        selectedEmoji = h.emoji;
+        selectedEmoji = getFirstGrapheme(h.emoji) || "✨";
         pickHabitColor(h.color || HABIT_COLORS[0]);
         setDowPreset(h.days || [0,1,2,3,4,5,6]);
         document.getElementById("delete-habit-btn").style.display = "block";
@@ -3072,6 +3227,7 @@
       const categoryId = document.getElementById("habit-cat-select").value;
       const timeOfDay = document.getElementById("habit-time-select").value;
       const days = Array.from(document.querySelectorAll("#dow-picker .dow-btn.active")).map(b => Number(b.dataset.dow));
+      const cleanEmoji = getFirstGrapheme(selectedEmoji) || "✨";
 
       if (days.length === 0) {
         showToast("Select at least one day of the week.");
@@ -3081,7 +3237,7 @@
       if (id) {
         const idx = userData.habits.findIndex(h => h.id === id);
         if (idx >= 0) {
-          userData.habits[idx] = { ...userData.habits[idx], isDemo: false, name, mode: selectedHabitMode, emoji: selectedEmoji, categoryId, target, timeOfDay, days, color: selectedColor };
+          userData.habits[idx] = { ...userData.habits[idx], isDemo: false, name, mode: selectedHabitMode, emoji: cleanEmoji, categoryId, target, timeOfDay, days, color: selectedColor };
         }
         showToast("Habit updated!");
       } else {
@@ -3090,7 +3246,7 @@
           isDemo: false,
           name,
           mode: selectedHabitMode,
-          emoji: selectedEmoji,
+          emoji: cleanEmoji,
           categoryId,
           target,
           timeOfDay,

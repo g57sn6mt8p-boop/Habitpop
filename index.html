@@ -7,8 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="HabitPop" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
-<link rel="icon" type="image/png" href="./apple-touch-icon.png" />
-
+  <link rel="icon" type="image/png" href="./apple-touch-icon.png" />
   <title>HabitPop — Personal Habit & Streak Tracker</title>
   <style>
     :root {
@@ -115,7 +114,7 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
@@ -123,12 +122,12 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 6px 10px;
+      padding: 6px 9px;
       border-radius: 999px;
       background: rgba(16, 185, 129, 0.14);
       border: 1px solid rgba(16, 185, 129, 0.35);
       color: var(--accent-green);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
       white-space: nowrap;
     }
@@ -140,14 +139,14 @@
     }
 
     .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 1rem;
-      font-weight: 700;
+      font-size: 0.95rem;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -160,13 +159,13 @@
     }
 
     .add-top-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
       border: none;
       background: var(--primary);
       color: #fff;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -338,33 +337,112 @@
       transform: scale(0.98);
     }
 
+    /* Non-Invasive Quick Tip Card */
+    .tip-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 16px;
+      padding: 12px 13px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .tip-strip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .tip-strip-title {
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .tip-strip-body {
+      font-size: 0.76rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .tip-strip-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 9px;
+    }
+
+    .tip-link-btn {
+      border: none;
+      background: rgba(108, 92, 231, 0.12);
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .tip-skip-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 6px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
     /* Clear Demo Banner */
     .demo-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       background: var(--surface);
       border: 1px dashed var(--primary-light);
       border-radius: 15px;
-      padding: 10px 13px;
+      padding: 10px 12px;
       margin-bottom: 12px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
       font-weight: 600;
+    }
+
+    .demo-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .guide-mini-btn {
+      border: none;
+      background: rgba(108, 92, 231, 0.14);
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .clear-demo-btn {
       border: none;
       background: rgba(239, 68, 68, 0.14);
       color: #ef4444;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 10px;
       cursor: pointer;
       white-space: nowrap;
-      flex-shrink: 0;
     }
 
     /* Section Headers */
@@ -1060,6 +1138,34 @@
       user-select: none;
     }
 
+    /* Guide Modal Items */
+    .guide-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .guide-item {
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      line-height: 1.42;
+    }
+
+    .guide-item strong {
+      display: block;
+      font-size: 0.83rem;
+      margin-bottom: 2px;
+      color: var(--text);
+    }
+
+    .guide-item span {
+      color: var(--text-muted);
+    }
+
     /* Pinned Bottom Dock */
     #bottom-nav {
       position: fixed;
@@ -1371,6 +1477,7 @@
       </div>
       <div class="header-actions">
         <span class="mode-badge" id="storage-badge">Local 🔒</span>
+        <button class="icon-btn" onclick="openQuickGuideModal()" title="Quick Guide & Controls">?</button>
         <button class="icon-btn" id="sound-toggle-btn" onclick="toggleSound()" title="Toggle Sounds">🔊</button>
         <button class="icon-btn" id="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark Mode">🌙</button>
         <button class="add-top-btn" onclick="openHabitModal()" title="Add New Habit">+</button>
@@ -1406,10 +1513,27 @@
           <span style="font-size:1.2rem; line-height:1;">+</span> Add a New Habit
         </button>
 
+        <!-- Non-Invasive Quick Tip Card -->
+        <div class="tip-strip" id="quick-tip-card" style="display:none;">
+          <div class="tip-strip-top">
+            <span class="tip-strip-title">Quick Tip: Gesture & Tap Controls</span>
+          </div>
+          <div class="tip-strip-body">
+            <strong>Swipe right</strong> on any habit to complete (+1), <strong>swipe left</strong> to undo (−1), or <strong>swipe all the way left</strong> to delete. You can also tap cards or +/− buttons directly!
+          </div>
+          <div class="tip-strip-actions">
+            <button class="tip-link-btn" onclick="openQuickGuideModal()">See All Basics</button>
+            <button class="tip-skip-btn" onclick="skipAllTips()">Skip All Tips</button>
+          </div>
+        </div>
+
         <!-- Clear Demo Habits Banner -->
         <div class="demo-banner" id="clear-demo-banner" style="display:none;">
-          <span>Viewing starter demo habits</span>
-          <button class="clear-demo-btn" onclick="confirmClearDemo()">Clear Demo</button>
+          <span>Starter demo habits</span>
+          <div class="demo-banner-actions">
+            <button class="guide-mini-btn" onclick="openQuickGuideModal()">Quick Guide</button>
+            <button class="clear-demo-btn" onclick="confirmClearDemo()">Clear Demo</button>
+          </div>
         </div>
 
         <div id="habits-list-container"></div>
@@ -1598,6 +1722,8 @@
         <div class="card">
           <h3 style="font-size:0.95rem; font-weight:900; margin-bottom:10px;">Account & Backup</h3>
           <div style="display:flex; flex-direction:column; gap:8px;">
+            <button class="btn-secondary" onclick="openQuickGuideModal()">Open Quick Guide</button>
+            <button class="btn-secondary" onclick="restoreQuickTips()">Show Quick Tips Again</button>
             <button class="btn-secondary" onclick="exportBackupJSON()">Export JSON Backup</button>
             <button class="btn-secondary" onclick="triggerImportJSON()">Import JSON Backup</button>
             <input type="file" id="import-file-input" accept=".json" style="display:none;" onchange="handleImportJSON(event)" />
@@ -1630,6 +1756,38 @@
         <span class="nav-dot"></span>
       </button>
     </nav>
+  </div>
+
+  <!-- QUICK GUIDE / TUTORIAL MODAL -->
+  <div class="modal-backdrop" id="guide-modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="modal-title">HabitPop Quick Guide</span>
+        <button class="icon-btn" onclick="closeModal('guide-modal')">✕</button>
+      </div>
+      <div class="guide-list">
+        <div class="guide-item">
+          <strong>1. Swipe or Tap Habit Cards</strong>
+          <span>Swipe <strong>right</strong> to complete (+1), swipe <strong>left</strong> to undo (−1), or swipe <strong>all the way left</strong> to delete a habit. You can also tap the card or +/− buttons directly.</span>
+        </div>
+        <div class="guide-item">
+          <strong>2. Overachiever Bonuses</strong>
+          <span>Keep tapping past your daily target (like 2/1 or 6/1) to earn Overachiever bonuses and unlock special milestone sound effects.</span>
+        </div>
+        <div class="guide-item">
+          <strong>3. Build vs. Limit / Avoid Habits</strong>
+          <span>When tapping <strong>+ Add a New Habit</strong>, choose <strong>Build (Do It)</strong> for daily goals or <strong>Limit / Avoid (Skip It)</strong> for things like "No Junk Food".</span>
+        </div>
+        <div class="guide-item">
+          <strong>4. Yesterday & Streak Freezes ❄️</strong>
+          <span>Forgot to log last night? Tap <strong>Yesterday</strong> at the top. Every 7-day streak earns a <strong>Streak Freeze</strong> that protects you automatically if you miss a day.</span>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button class="btn-primary" onclick="closeModal('guide-modal')">Got It</button>
+        <button class="btn-secondary" onclick="skipAllTips(true)">Skip All Tips</button>
+      </div>
+    </div>
   </div>
 
   <!-- ADD / EDIT HABIT MODAL -->
@@ -1961,6 +2119,7 @@
         journals: {},
         unlockedTrophies: {},
         flags: {},
+        tipsDismissed: false,
         freezes: 1,
         earnedFreezeMilestones: 0,
         soundEnabled: true,
@@ -1990,6 +2149,25 @@
     function saveUserData() {
       if (!currentUserKey || !userData) return;
       localStorage.setItem("habitpop_user_" + currentUserKey, JSON.stringify(userData));
+    }
+
+    // ========= QUICK TIPS & GUIDE =========
+    function openQuickGuideModal() {
+      document.getElementById("guide-modal").classList.add("open");
+    }
+
+    function skipAllTips(fromModal = false) {
+      userData.tipsDismissed = true;
+      saveUserData();
+      if (fromModal) closeModal("guide-modal");
+      renderToday();
+      showToast("Tips hidden. Tap '?' anytime to view the guide.");
+    }
+
+    function restoreQuickTips() {
+      userData.tipsDismissed = false;
+      saveUserData();
+      showToast("Quick tips restored on Today tab!");
     }
 
     // ========= AUTH =========
@@ -2284,6 +2462,10 @@
       document.getElementById("today-journal-heading").textContent =
         activeDayOffset === 0 ? "Today's Mini-Journal" : "Yesterday's Mini-Journal";
 
+      // Show non-invasive tip card unless dismissed
+      document.getElementById("quick-tip-card").style.display = userData.tipsDismissed ? "none" : "block";
+
+      // Show Clear Demo banner if demo habits exist
       const hasDemo = userData.habits.some(h => h.isDemo);
       document.getElementById("clear-demo-banner").style.display = hasDemo ? "flex" : "none";
 
@@ -3357,10 +3539,12 @@
       const keepProfile = userData.profile;
       const keepTrophies = userData.unlockedTrophies;
       const keepFlags = userData.flags;
+      const keepTips = userData.tipsDismissed;
       userData = createDefaultUserData(keepProfile.name || "HabitPop User", true);
       userData.profile = keepProfile;
       userData.unlockedTrophies = keepTrophies;
       userData.flags = keepFlags;
+      userData.tipsDismissed = keepTips;
       saveUserData();
       renderToday();
       showToast("Demo habits restored.");

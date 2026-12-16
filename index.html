@@ -53,7 +53,7 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -71,11 +71,11 @@
 
     /* Header */
     header {
-      padding: calc(26px + env(safe-area-inset-top)) 18px 14px;
+      padding: calc(26px + env(safe-area-inset-top)) 16px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       position: sticky;
       top: 0;
       z-index: 50;
@@ -89,7 +89,7 @@
     }
 
     .brand-title {
-      font-size: 1.65rem;
+      font-size: 1.58rem;
       font-weight: 900;
       letter-spacing: -0.03em;
       background: var(--brand-grad);
@@ -103,31 +103,34 @@
     }
 
     .brand-sub {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
       font-weight: 600;
       margin-top: 3px;
       cursor: pointer;
       user-select: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
     .mode-badge {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 6px 9px;
+      gap: 3px;
+      padding: 5px 8px;
       border-radius: 999px;
       background: rgba(16, 185, 129, 0.14);
       border: 1px solid rgba(16, 185, 129, 0.35);
       color: var(--accent-green);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       white-space: nowrap;
     }
@@ -139,13 +142,13 @@
     }
 
     .icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
@@ -159,13 +162,13 @@
     }
 
     .add-top-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
       border: none;
       background: var(--primary);
       color: #fff;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -229,9 +232,9 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 6px 13px;
+      padding: 6px 12px;
       border-radius: 10px;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -249,13 +252,14 @@
       gap: 5px;
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 14px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       color: var(--accent-blue);
       cursor: pointer;
       transition: transform 0.15s ease;
+      white-space: nowrap;
     }
 
     .freeze-pill:active {
@@ -364,7 +368,7 @@
 
     .tip-strip-body {
       font-size: 0.76rem;
-      line-height: 1.45;
+      line-height: 1.48;
       color: var(--text-muted);
       font-weight: 600;
     }
@@ -1152,7 +1156,7 @@
       border-radius: 14px;
       padding: 10px 12px;
       font-size: 0.8rem;
-      line-height: 1.42;
+      line-height: 1.45;
     }
 
     .guide-item strong {
@@ -1407,8 +1411,9 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 26px;
-      padding: 24px 20px;
+      padding: 22px 20px;
       box-shadow: var(--shadow);
+      position: relative;
     }
 
     .auth-intro-box {
@@ -1430,14 +1435,17 @@
   <!-- AUTH SCREEN -->
   <div id="auth-screen" style="display:none;">
     <div class="auth-card">
+      <div style="display:flex; justify-content:flex-end; margin-bottom:4px;">
+        <button class="icon-btn" id="auth-lang-btn" onclick="toggleLanguage()" style="width:auto; padding:0 10px; font-size:0.74rem;">日本語</button>
+      </div>
       <div style="text-align:center; margin-bottom:14px;">
         <div class="brand-title" style="font-size:2.1rem;">HabitPop</div>
-        <p style="font-size:0.84rem; color:var(--text-muted); margin-top:4px; font-weight:700;">
+        <p id="auth-tagline" style="font-size:0.84rem; color:var(--text-muted); margin-top:4px; font-weight:700;">
           Build streaks, track daily goals, and level up your routine
         </p>
       </div>
 
-      <div class="auth-intro-box">
+      <div class="auth-intro-box" id="auth-intro-box">
         <strong style="color:var(--text);">What is HabitPop?</strong><br />
         HabitPop is a colorful, distraction-free personal habit tracker. Create custom habits with daily targets, track your consistency on an interactive streak calendar, write quick daily journal reflections, and unlock achievements—all stored privately on your device.
       </div>
@@ -1448,20 +1456,20 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label">Username or Email (stored locally)</label>
+        <label class="form-label" id="auth-email-lbl">Username or Email (stored locally)</label>
         <input type="text" id="auth-email" placeholder="e.g. john@local or your name" />
       </div>
       <div class="form-group">
-        <label class="form-label">Passcode / Password</label>
+        <label class="form-label" id="auth-pass-lbl">Passcode / Password</label>
         <input type="password" id="auth-pass" placeholder="Enter passcode" />
       </div>
 
       <button class="btn-primary" id="auth-submit-btn" onclick="handleAuthSubmit()">Sign In</button>
 
       <div style="margin-top:10px;">
-        <button class="btn-secondary" onclick="quickGuestLogin()">Instant Local Guest Profile</button>
+        <button class="btn-secondary" id="auth-guest-btn" onclick="quickGuestLogin()">Instant Local Guest Profile</button>
       </div>
-      <p style="font-size:0.71rem; color:var(--text-muted); text-align:center; margin-top:12px; line-height:1.4;">
+      <p id="auth-privacy-note" style="font-size:0.71rem; color:var(--text-muted); text-align:center; margin-top:12px; line-height:1.4;">
         Local Mode keeps 100% of your habits, journal entries, and profile inside this device's browser storage. Nothing is uploaded externally.
       </p>
       <div class="credit-footer">Made by: AbsolutelyJohnD</div>
@@ -1477,10 +1485,11 @@
       </div>
       <div class="header-actions">
         <span class="mode-badge" id="storage-badge">Local 🔒</span>
-        <button class="icon-btn" onclick="openQuickGuideModal()" title="Quick Guide & Controls">?</button>
-        <button class="icon-btn" id="sound-toggle-btn" onclick="toggleSound()" title="Toggle Sounds">🔊</button>
-        <button class="icon-btn" id="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark Mode">🌙</button>
-        <button class="add-top-btn" onclick="openHabitModal()" title="Add New Habit">+</button>
+        <button class="icon-btn" id="lang-toggle-btn" onclick="toggleLanguage()" title="Language" style="width:auto; padding:0 7px; font-size:0.72rem;">JP</button>
+        <button class="icon-btn" onclick="openQuickGuideModal()" title="Quick Guide">?</button>
+        <button class="icon-btn" id="sound-toggle-btn" onclick="toggleSound()" title="Sound">🔊</button>
+        <button class="icon-btn" id="theme-toggle-btn" onclick="toggleTheme()" title="Theme">🌙</button>
+        <button class="add-top-btn" onclick="openHabitModal()" title="Add">+</button>
       </div>
     </header>
 
@@ -1492,8 +1501,8 @@
             <button id="btn-day-today" class="active" onclick="setActiveDayOffset(0)">Today</button>
             <button id="btn-day-yesterday" onclick="setActiveDayOffset(-1)">Yesterday</button>
           </div>
-          <button class="freeze-pill" onclick="openFreezeModal()" title="Tap to learn how Streak Freeze works">
-            ❄️ <span id="freeze-count">1</span> Streak Freeze
+          <button class="freeze-pill" id="freeze-pill-btn" onclick="openFreezeModal()">
+            ❄️ <span id="freeze-count">1</span> <span id="freeze-pill-lbl">Streak Freeze</span>
           </button>
         </div>
 
@@ -1510,29 +1519,29 @@
 
         <!-- Prominent Purple Add Habit Button -->
         <button class="cta-add-habit" onclick="openHabitModal()">
-          <span style="font-size:1.2rem; line-height:1;">+</span> Add a New Habit
+          <span style="font-size:1.2rem; line-height:1;">+</span> <span id="cta-add-lbl">Add a New Habit</span>
         </button>
 
         <!-- Non-Invasive Quick Tip Card -->
         <div class="tip-strip" id="quick-tip-card" style="display:none;">
           <div class="tip-strip-top">
-            <span class="tip-strip-title">Quick Tip: Gesture & Tap Controls</span>
+            <span class="tip-strip-title" id="tip-strip-title">Quick Tip: Gesture & Tap Controls</span>
           </div>
-          <div class="tip-strip-body">
+          <div class="tip-strip-body" id="tip-strip-body">
             <strong>Swipe right</strong> on any habit to complete (+1), <strong>swipe left</strong> to undo (−1), or <strong>swipe all the way left</strong> to delete. You can also tap cards or +/− buttons directly!
           </div>
           <div class="tip-strip-actions">
-            <button class="tip-link-btn" onclick="openQuickGuideModal()">See All Basics</button>
-            <button class="tip-skip-btn" onclick="skipAllTips()">Skip All Tips</button>
+            <button class="tip-link-btn" id="tip-guide-btn" onclick="openQuickGuideModal()">See All Basics</button>
+            <button class="tip-skip-btn" id="tip-skip-btn" onclick="skipAllTips()">Skip All Tips</button>
           </div>
         </div>
 
         <!-- Clear Demo Habits Banner -->
         <div class="demo-banner" id="clear-demo-banner" style="display:none;">
-          <span>Starter demo habits</span>
+          <span id="demo-banner-lbl">Starter demo habits</span>
           <div class="demo-banner-actions">
-            <button class="guide-mini-btn" onclick="openQuickGuideModal()">Quick Guide</button>
-            <button class="clear-demo-btn" onclick="confirmClearDemo()">Clear Demo</button>
+            <button class="guide-mini-btn" id="demo-guide-btn" onclick="openQuickGuideModal()">Quick Guide</button>
+            <button class="clear-demo-btn" id="demo-clear-btn" onclick="confirmClearDemo()">Clear Demo</button>
           </div>
         </div>
 
@@ -1544,11 +1553,7 @@
             <span class="journal-title" id="today-journal-heading">Daily Mini-Journal</span>
             <span style="font-size:0.72rem; color:var(--text-muted); font-weight:700;" id="journal-saved-status">Auto-saved</span>
           </div>
-          <div class="prompt-chips">
-            <button class="chip-btn" onclick="appendJournalPrompt('I couldn’t finish everything today, but I’m ready for tomorrow!')">Ready for tomorrow</button>
-            <button class="chip-btn" onclick="appendJournalPrompt('Tomorrow I plan on starting early with ')">Tomorrow's plan</button>
-            <button class="chip-btn" onclick="appendJournalPrompt('Great momentum today! Feeling proud of ')">Win of the day</button>
-          </div>
+          <div class="prompt-chips" id="journal-prompt-chips"></div>
           <textarea id="today-journal-input" rows="3" placeholder="Write a quick reflection or plan for tomorrow..." oninput="saveTodayJournal(this.value)"></textarea>
         </div>
       </section>
@@ -1556,22 +1561,22 @@
       <!-- CALENDAR TAB -->
       <section id="tab-calendar" class="tab-view">
         <div class="section-page-header">
-          <h2 class="section-page-title">Streaks & Insights</h2>
+          <h2 class="section-page-title" id="cal-page-title">Streaks & Insights</h2>
           <span style="font-size:0.76rem; font-weight:800; color:var(--primary);" id="cal-streak-pill">0d Best Streak</span>
         </div>
 
         <div class="insights-grid">
           <div class="insight-box">
             <div class="insight-val" id="stat-30d">0%</div>
-            <div class="insight-lbl">30-Day Score</div>
+            <div class="insight-lbl" id="lbl-stat-30d">30-Day Score</div>
           </div>
           <div class="insight-box">
             <div class="insight-val" id="stat-best-dow">—</div>
-            <div class="insight-lbl">Best Day</div>
+            <div class="insight-lbl" id="lbl-stat-best-dow">Best Day</div>
           </div>
           <div class="insight-box">
             <div class="insight-val" id="stat-top-habit">—</div>
-            <div class="insight-lbl">Top Habit</div>
+            <div class="insight-lbl" id="lbl-stat-top-habit">Top Habit</div>
           </div>
         </div>
 
@@ -1593,7 +1598,7 @@
             <span id="cal-selected-score" style="font-size:0.76rem; font-weight:800; color:var(--accent-green);"></span>
           </div>
           <div id="cal-selected-habits" style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;"></div>
-          <label class="form-label">Journal Note for This Date</label>
+          <label class="form-label" id="cal-journal-lbl">Journal Note for This Date</label>
           <textarea id="cal-journal-input" rows="2" placeholder="No note yet — tap here to add one..." oninput="saveCalendarJournal(this.value)"></textarea>
         </div>
       </section>
@@ -1601,7 +1606,7 @@
       <!-- TROPHIES TAB -->
       <section id="tab-trophies" class="tab-view">
         <div class="trophy-summary">
-          <h2 class="section-page-title" style="cursor:pointer;" onclick="handleTrophyTitleEgg()">Trophy Case</h2>
+          <h2 class="section-page-title" id="trophy-page-title" style="cursor:pointer;" onclick="handleTrophyTitleEgg()">Trophy Case</h2>
           <span style="font-size:0.82rem; font-weight:800; color:var(--accent-amber);" id="trophy-count-label">0 / 61 Unlocked</span>
         </div>
         <div class="pill-scroll" style="margin-bottom:10px;">
@@ -1627,37 +1632,37 @@
         </div>
 
         <div class="card">
-          <h3 style="font-size:0.98rem; font-weight:900; margin-bottom:12px;">Edit Profile</h3>
+          <h3 id="me-edit-title" style="font-size:0.98rem; font-weight:900; margin-bottom:12px;">Edit Profile</h3>
 
           <div class="form-group">
-            <label class="form-label">Profile Banner Color</label>
+            <label class="form-label" id="lbl-banner-color">Profile Banner Color</label>
             <div class="color-row" id="banner-color-row"></div>
           </div>
 
           <div class="dual-input-row form-group">
             <div>
-              <label class="form-label">Avatar (1 Emoji / Char)</label>
+              <label class="form-label" id="lbl-avatar">Avatar (1 Emoji / Char)</label>
               <input type="text" id="prof-avatar" placeholder="😎" oninput="handleSingleEmojiInput(this, true)" />
             </div>
             <div>
-              <label class="form-label">@Handle</label>
+              <label class="form-label" id="lbl-handle">@Handle</label>
               <input type="text" id="prof-handle" placeholder="@username" oninput="updateProfilePreview()" />
             </div>
           </div>
 
           <div class="form-group">
-            <label class="form-label">Display Name</label>
+            <label class="form-label" id="lbl-display-name">Display Name</label>
             <input type="text" id="prof-name" placeholder="Your name" oninput="updateProfilePreview()" />
           </div>
 
           <div class="form-group">
-            <label class="form-label">Bio / Personal Motto</label>
+            <label class="form-label" id="lbl-bio">Bio / Personal Motto</label>
             <textarea id="prof-bio" rows="2" placeholder="Tell your future self what you're aiming for..." oninput="updateProfilePreview()"></textarea>
           </div>
 
           <!-- 3-Part Birthday Roller (Year / Month / Day) -->
           <div class="form-group">
-            <label class="form-label">Birthday (Year / Month / Day)</label>
+            <label class="form-label" id="lbl-bday">Birthday (Year / Month / Day)</label>
             <div class="triple-roller-row">
               <select id="prof-bday-year" onchange="onBirthdayRollerChange()"></select>
               <select id="prof-bday-month" onchange="onBirthdayRollerChange()"></select>
@@ -1666,14 +1671,14 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label">City / Location</label>
+            <label class="form-label" id="lbl-location">City / Location</label>
             <input type="text" id="prof-location" placeholder="e.g. Tokyo, Japan" oninput="updateProfilePreview()" />
           </div>
 
           <!-- Height with cm / ft-in selector -->
           <div class="form-group">
             <div class="form-label">
-              <span>Height</span>
+              <span id="lbl-height">Height</span>
               <div class="unit-toggle">
                 <button type="button" id="h-unit-cm" class="active" onclick="setHeightUnit('cm')">cm</button>
                 <button type="button" id="h-unit-ft" onclick="setHeightUnit('ft')">ft / in</button>
@@ -1691,7 +1696,7 @@
           <!-- Weight with kg / lbs selector -->
           <div class="form-group">
             <div class="form-label">
-              <span>Weight</span>
+              <span id="lbl-weight">Weight</span>
               <div class="unit-toggle">
                 <button type="button" id="w-unit-kg" class="active" onclick="setWeightUnit('kg')">kg</button>
                 <button type="button" id="w-unit-lbs" onclick="setWeightUnit('lbs')">lbs</button>
@@ -1701,35 +1706,35 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label">Favorite Quote / Mantra</label>
+            <label class="form-label" id="lbl-quote">Favorite Quote / Mantra</label>
             <input type="text" id="prof-quote" placeholder="e.g. Discipline equals freedom" oninput="updateProfilePreview()" />
           </div>
 
           <div class="form-group">
-            <label class="form-label">Reasons for Using HabitPop</label>
+            <label class="form-label" id="lbl-reasons">Reasons for Using HabitPop</label>
             <div class="reason-chips" id="reason-chips-container"></div>
           </div>
 
           <div class="form-group">
-            <label class="form-label">Other Reason (Optional)</label>
+            <label class="form-label" id="lbl-reason-other">Other Reason (Optional)</label>
             <input type="text" id="prof-reason-other" placeholder="Write your own reason..." oninput="updateProfilePreview()" />
           </div>
 
-          <button class="btn-primary" onclick="saveProfile()">Save Profile</button>
+          <button class="btn-primary" id="btn-save-profile" onclick="saveProfile()">Save Profile</button>
         </div>
 
         <!-- Account & Data Controls -->
         <div class="card">
-          <h3 style="font-size:0.95rem; font-weight:900; margin-bottom:10px;">Account & Backup</h3>
+          <h3 id="me-account-title" style="font-size:0.95rem; font-weight:900; margin-bottom:10px;">Account & Backup</h3>
           <div style="display:flex; flex-direction:column; gap:8px;">
-            <button class="btn-secondary" onclick="openQuickGuideModal()">Open Quick Guide</button>
-            <button class="btn-secondary" onclick="restoreQuickTips()">Show Quick Tips Again</button>
-            <button class="btn-secondary" onclick="exportBackupJSON()">Export JSON Backup</button>
-            <button class="btn-secondary" onclick="triggerImportJSON()">Import JSON Backup</button>
+            <button class="btn-secondary" id="btn-me-guide" onclick="openQuickGuideModal()">Open Quick Guide</button>
+            <button class="btn-secondary" id="btn-me-tips" onclick="restoreQuickTips()">Show Quick Tips Again</button>
+            <button class="btn-secondary" id="btn-me-export" onclick="exportBackupJSON()">Export JSON Backup</button>
+            <button class="btn-secondary" id="btn-me-import" onclick="triggerImportJSON()">Import JSON Backup</button>
             <input type="file" id="import-file-input" accept=".json" style="display:none;" onchange="handleImportJSON(event)" />
-            <button class="btn-secondary" onclick="openConfirmModal('Restore Demo Habits?', 'This will replace your current habits with starter sample habits.', resetToDemo)">Restore Demo Habits</button>
-            <button class="btn-danger" onclick="confirmResetAllData()">Reset All Data</button>
-            <button class="btn-secondary" onclick="logoutUser()">Sign Out (<span id="current-user-label">user</span>)</button>
+            <button class="btn-secondary" id="btn-me-demo" onclick="confirmRestoreDemo()">Restore Demo Habits</button>
+            <button class="btn-danger" id="btn-me-reset" onclick="confirmResetAllData()">Reset All Data</button>
+            <button class="btn-secondary" onclick="logoutUser()"><span id="btn-me-signout">Sign Out</span> (<span id="current-user-label">user</span>)</button>
           </div>
         </div>
 
@@ -1740,19 +1745,19 @@
     <!-- PINNED BOTTOM DOCK -->
     <nav id="bottom-nav">
       <button class="nav-item active" id="nav-today" onclick="switchTab('today')">
-        <span>Today</span>
+        <span id="nav-lbl-today">Today</span>
         <span class="nav-dot"></span>
       </button>
       <button class="nav-item" id="nav-calendar" onclick="switchTab('calendar')">
-        <span>Calendar</span>
+        <span id="nav-lbl-calendar">Calendar</span>
         <span class="nav-dot"></span>
       </button>
       <button class="nav-item" id="nav-trophies" onclick="switchTab('trophies')">
-        <span>Trophies</span>
+        <span id="nav-lbl-trophies">Trophies</span>
         <span class="nav-dot"></span>
       </button>
       <button class="nav-item" id="nav-me" onclick="switchTab('me')">
-        <span>Me</span>
+        <span id="nav-lbl-me">Me</span>
         <span class="nav-dot"></span>
       </button>
     </nav>
@@ -1762,30 +1767,13 @@
   <div class="modal-backdrop" id="guide-modal">
     <div class="modal-box">
       <div class="modal-head">
-        <span class="modal-title">HabitPop Quick Guide</span>
+        <span class="modal-title" id="guide-modal-title">HabitPop Quick Guide</span>
         <button class="icon-btn" onclick="closeModal('guide-modal')">✕</button>
       </div>
-      <div class="guide-list">
-        <div class="guide-item">
-          <strong>1. Swipe or Tap Habit Cards</strong>
-          <span>Swipe <strong>right</strong> to complete (+1), swipe <strong>left</strong> to undo (−1), or swipe <strong>all the way left</strong> to delete a habit. You can also tap the card or +/− buttons directly.</span>
-        </div>
-        <div class="guide-item">
-          <strong>2. Overachiever Bonuses</strong>
-          <span>Keep tapping past your daily target (like 2/1 or 6/1) to earn Overachiever bonuses and unlock special milestone sound effects.</span>
-        </div>
-        <div class="guide-item">
-          <strong>3. Build vs. Limit / Avoid Habits</strong>
-          <span>When tapping <strong>+ Add a New Habit</strong>, choose <strong>Build (Do It)</strong> for daily goals or <strong>Limit / Avoid (Skip It)</strong> for things like "No Junk Food".</span>
-        </div>
-        <div class="guide-item">
-          <strong>4. Yesterday & Streak Freezes ❄️</strong>
-          <span>Forgot to log last night? Tap <strong>Yesterday</strong> at the top. Every 7-day streak earns a <strong>Streak Freeze</strong> that protects you automatically if you miss a day.</span>
-        </div>
-      </div>
+      <div class="guide-list" id="guide-list-body"></div>
       <div style="display:flex; flex-direction:column; gap:8px;">
-        <button class="btn-primary" onclick="closeModal('guide-modal')">Got It</button>
-        <button class="btn-secondary" onclick="skipAllTips(true)">Skip All Tips</button>
+        <button class="btn-primary" id="guide-got-it-btn" onclick="closeModal('guide-modal')">Got It</button>
+        <button class="btn-secondary" id="guide-skip-btn" onclick="skipAllTips(true)">Skip All Tips</button>
       </div>
     </div>
   </div>
@@ -1801,7 +1789,7 @@
       <input type="hidden" id="edit-habit-id" />
 
       <div class="form-group">
-        <label class="form-label">Habit Mode</label>
+        <label class="form-label" id="lbl-habit-mode">Habit Mode</label>
         <div class="segmented" style="width:100%; display:grid; grid-template-columns:1fr 1fr;">
           <button type="button" id="hmode-build" class="active" onclick="setHabitMode('build')">Build (Do It)</button>
           <button type="button" id="hmode-avoid" onclick="setHabitMode('avoid')">Limit / Avoid (Skip It)</button>
@@ -1812,15 +1800,15 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label">Habit Name</label>
+        <label class="form-label" id="lbl-habit-name">Habit Name</label>
         <input type="text" id="habit-name-input" placeholder="e.g. Brush Teeth, Lift Weights" />
       </div>
 
       <!-- Categorized Rich Emoji Picker -->
       <div class="form-group">
         <div class="form-label">
-          <span>Choose Habit Icon (<span id="selected-emoji-preview" style="font-size:1.1rem;">✨</span>)</span>
-          <input type="text" id="custom-emoji-input" placeholder="1 emoji/char" style="width:110px; padding:4px 8px; font-size:0.78rem;" oninput="handleSingleEmojiInput(this, false)" />
+          <span><span id="lbl-choose-icon">Choose Habit Icon</span> (<span id="selected-emoji-preview" style="font-size:1.1rem;">✨</span>)</span>
+          <input type="text" id="custom-emoji-input" placeholder="1 emoji" style="width:105px; padding:4px 8px; font-size:0.78rem;" oninput="handleSingleEmojiInput(this, false)" />
         </div>
         <div class="emoji-cat-tabs" id="emoji-cat-tabs"></div>
         <div class="emoji-grid" id="emoji-grid"></div>
@@ -1828,62 +1816,49 @@
 
       <div class="dual-input-row form-group">
         <div>
-          <label class="form-label">Category</label>
+          <label class="form-label" id="lbl-habit-cat">Category</label>
           <select id="habit-cat-select"></select>
         </div>
         <div id="target-input-wrap">
-          <label class="form-label">Daily Target</label>
+          <label class="form-label" id="lbl-habit-target">Daily Target</label>
           <input type="number" id="habit-target-input" min="1" max="50" value="1" />
         </div>
       </div>
 
       <div class="dual-input-row form-group">
         <div>
-          <label class="form-label">Time of Day</label>
-          <select id="habit-time-select">
-            <option value="Morning">Morning</option>
-            <option value="Afternoon">Afternoon</option>
-            <option value="Evening">Evening</option>
-            <option value="Anytime" selected>Anytime</option>
-          </select>
+          <label class="form-label" id="lbl-habit-time">Time of Day</label>
+          <select id="habit-time-select"></select>
         </div>
         <div>
-          <label class="form-label">New Category</label>
-          <button type="button" class="btn-secondary" style="padding:10px;" onclick="openCategoryModal()">+ Custom</button>
+          <label class="form-label" id="lbl-new-cat">New Category</label>
+          <button type="button" class="btn-secondary" id="btn-open-cat" style="padding:10px;" onclick="openCategoryModal()">+ Custom</button>
         </div>
       </div>
 
       <div class="form-group">
         <div class="form-label">
-          <span>Scheduled Days</span>
+          <span id="lbl-sched-days">Scheduled Days</span>
           <div style="display:flex; gap:5px;">
-            <button type="button" class="chip-btn" style="padding:2px 7px; font-size:0.66rem;" onclick="setDowPreset([0,1,2,3,4,5,6])">All</button>
-            <button type="button" class="chip-btn" style="padding:2px 7px; font-size:0.66rem;" onclick="setDowPreset([1,2,3,4,5])">Wkdays</button>
-            <button type="button" class="chip-btn" style="padding:2px 7px; font-size:0.66rem;" onclick="setDowPreset([1,3,5,6])">4x/Wk</button>
+            <button type="button" class="chip-btn" id="preset-all" style="padding:2px 7px; font-size:0.66rem;" onclick="setDowPreset([0,1,2,3,4,5,6])">All</button>
+            <button type="button" class="chip-btn" id="preset-wk" style="padding:2px 7px; font-size:0.66rem;" onclick="setDowPreset([1,2,3,4,5])">Wkdays</button>
+            <button type="button" class="chip-btn" id="preset-4x" style="padding:2px 7px; font-size:0.66rem;" onclick="setDowPreset([1,3,5,6])">4x/Wk</button>
           </div>
         </div>
-        <div class="dow-picker" id="dow-picker">
-          <button type="button" class="dow-btn active" data-dow="0" onclick="toggleDowBtn(this)">S</button>
-          <button type="button" class="dow-btn active" data-dow="1" onclick="toggleDowBtn(this)">M</button>
-          <button type="button" class="dow-btn active" data-dow="2" onclick="toggleDowBtn(this)">T</button>
-          <button type="button" class="dow-btn active" data-dow="3" onclick="toggleDowBtn(this)">W</button>
-          <button type="button" class="dow-btn active" data-dow="4" onclick="toggleDowBtn(this)">T</button>
-          <button type="button" class="dow-btn active" data-dow="5" onclick="toggleDowBtn(this)">F</button>
-          <button type="button" class="dow-btn active" data-dow="6" onclick="toggleDowBtn(this)">S</button>
-        </div>
+        <div class="dow-picker" id="dow-picker"></div>
       </div>
 
       <div class="form-group">
-        <label class="form-label">Accent Color</label>
+        <label class="form-label" id="lbl-accent-color">Accent Color</label>
         <div class="color-row" id="habit-color-row"></div>
       </div>
 
       <div id="edit-order-controls" style="display:none; gap:8px; margin-bottom:10px;">
-        <button type="button" class="btn-secondary" onclick="moveHabitOrder(-1)">Move Up</button>
-        <button type="button" class="btn-secondary" onclick="moveHabitOrder(1)">Move Down</button>
+        <button type="button" class="btn-secondary" id="btn-move-up" onclick="moveHabitOrder(-1)">Move Up</button>
+        <button type="button" class="btn-secondary" id="btn-move-down" onclick="moveHabitOrder(1)">Move Down</button>
       </div>
 
-      <button class="btn-primary" onclick="saveHabit()">Save Habit</button>
+      <button class="btn-primary" id="btn-save-habit" onclick="saveHabit()">Save Habit</button>
       <button type="button" id="delete-habit-btn" class="btn-danger" style="margin-top:8px; display:none;" onclick="confirmDeleteHabit()">Delete Habit</button>
     </div>
   </div>
@@ -1892,16 +1867,12 @@
   <div class="modal-backdrop" id="freeze-modal">
     <div class="modal-box" style="text-align:center;">
       <div style="font-size:2.4rem; margin-bottom:6px; cursor:pointer; user-select:none;" onclick="handleSnowflakeEgg()">❄️</div>
-      <h3 class="modal-title" style="margin-bottom:8px;">How Streak Freeze Works</h3>
-      <p style="font-size:0.86rem; color:var(--text-muted); line-height:1.5; margin-bottom:14px;">
+      <h3 class="modal-title" id="freeze-modal-title" style="margin-bottom:8px;">How Streak Freeze Works</h3>
+      <p id="freeze-modal-desc" style="font-size:0.86rem; color:var(--text-muted); line-height:1.5; margin-bottom:14px;">
         A <strong>Streak Freeze</strong> automatically protects your active habit streaks if you miss a scheduled day—so travel, busy workdays, or rest days won't wipe out your progress.
       </p>
-      <div style="background:var(--surface-2); border-radius:14px; padding:12px; font-size:0.8rem; text-align:left; margin-bottom:16px; line-height:1.5;">
-        <div>• <strong>How to earn:</strong> Reach every 7-day streak milestone to earn +1 Streak Freeze.</div>
-        <div>• <strong>Storage limit:</strong> You can hold up to <strong>2 Streak Freezes</strong> at once.</div>
-        <div>• <strong>Current balance:</strong> You have <strong><span id="modal-freeze-bal">1</span> Streak Freeze</strong> ready.</div>
-      </div>
-      <button class="btn-primary" onclick="closeModal('freeze-modal')">Got It</button>
+      <div id="freeze-modal-bullets" style="background:var(--surface-2); border-radius:14px; padding:12px; font-size:0.8rem; text-align:left; margin-bottom:16px; line-height:1.55;"></div>
+      <button class="btn-primary" id="freeze-got-it-btn" onclick="closeModal('freeze-modal')">Got It</button>
     </div>
   </div>
 
@@ -1909,14 +1880,14 @@
   <div class="modal-backdrop" id="category-modal">
     <div class="modal-box">
       <div class="modal-head">
-        <span class="modal-title">New Custom Category</span>
+        <span class="modal-title" id="cat-modal-title">New Custom Category</span>
         <button class="icon-btn" onclick="closeModal('category-modal')">✕</button>
       </div>
       <div class="form-group">
-        <label class="form-label">Category Name</label>
+        <label class="form-label" id="lbl-cat-name">Category Name</label>
         <input type="text" id="new-cat-name" placeholder="e.g. Music Practice, Skincare" />
       </div>
-      <button class="btn-primary" onclick="saveCustomCategory()">Create Category</button>
+      <button class="btn-primary" id="btn-create-cat" onclick="saveCustomCategory()">Create Category</button>
     </div>
   </div>
 
@@ -1926,14 +1897,513 @@
       <h3 class="modal-title" id="confirm-title" style="margin-bottom:8px;">Are you sure?</h3>
       <p id="confirm-body" style="font-size:0.86rem; color:var(--text-muted); margin-bottom:16px; line-height:1.45;"></p>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-        <button class="btn-secondary" onclick="closeModal('confirm-modal')">Cancel</button>
+        <button class="btn-secondary" id="confirm-cancel-btn" onclick="closeModal('confirm-modal')">Cancel</button>
         <button class="btn-danger-solid" id="confirm-yes-btn">Confirm</button>
       </div>
     </div>
   </div>
 
   <script>
-    // ========= EMOJI CATALOG (FOR HABIT ICONS ONLY) =========
+    // ========= TRANSLATION DICTIONARY (EN / JA) =========
+    let currentLang = localStorage.getItem("habitpop_lang") || "en";
+
+    const I18N = {
+      en: {
+        authTagline: "Build streaks, track daily goals, and level up your routine",
+        whatIsTitle: "What is HabitPop?",
+        whatIsBody: "HabitPop is a colorful, distraction-free personal habit tracker. Create custom habits with daily targets, track your consistency on an interactive streak calendar, write quick daily journal reflections, and unlock achievements—all stored privately on your device.",
+        signIn: "Sign In",
+        createAccount: "Create Account",
+        createLocalAccount: "Create Local Account",
+        emailLbl: "Username or Email (stored locally)",
+        emailPh: "e.g. john@local or your name",
+        passLbl: "Passcode / Password",
+        passPh: "Enter passcode",
+        guestBtn: "Instant Local Guest Profile",
+        privacyNote: "Local Mode keeps 100% of your habits, journal entries, and profile inside this device's browser storage. Nothing is uploaded externally.",
+        localBadge: "Local 🔒",
+        cloudBadge: "Cloud 💻",
+        today: "Today",
+        yesterday: "Yesterday",
+        streakFreeze: "Streak Freeze",
+        todaysGoal: "Today's Scheduled Goal",
+        yesterdaysGoal: "Yesterday's Scheduled Goal",
+        goalSub: (done, total) => `${done} of ${total} scheduled habits completed`,
+        addNewHabit: "Add a New Habit",
+        tipTitle: "Quick Tip: Gesture & Tap Controls",
+        tipBody: "<strong>Swipe right</strong> on any habit to complete (+1), <strong>swipe left</strong> to undo (−1), or <strong>swipe all the way left</strong> to delete. You can also tap cards or +/− buttons directly!",
+        seeAllBasics: "See All Basics",
+        skipAllTips: "Skip All Tips",
+        starterDemo: "Starter demo habits",
+        quickGuide: "Quick Guide",
+        clearDemo: "Clear Demo",
+        noHabits: "No habits yet. Tap <strong>Add a New Habit</strong> above to get started.",
+        streakSuffix: "d streak",
+        bonusSuffix: "Bonus",
+        restDay: "• Rest Day",
+        limitAvoidBadge: "Limit / Avoid",
+        avoided: "Avoided",
+        slipped: "Slipped",
+        skipQ: "Skip?",
+        edit: "Edit",
+        swipeDone: "✓ Complete +1",
+        swipeUndo: "Undo −1",
+        swipeDel: "Release to Delete",
+        todaysJournal: "Today's Mini-Journal",
+        yesterdaysJournal: "Yesterday's Mini-Journal",
+        autoSaved: "Auto-saved",
+        journalPh: "Write a quick reflection or plan for tomorrow...",
+        prompts: [
+          { label: "Ready for tomorrow", text: "I couldn’t finish everything today, but I’m ready for tomorrow!" },
+          { label: "Tomorrow's plan", text: "Tomorrow I plan on starting early with " },
+          { label: "Win of the day", text: "Great momentum today! Feeling proud of " }
+        ],
+        streaksInsights: "Streaks & Insights",
+        bestStreakPill: d => `${d}d Best Streak`,
+        score30d: "30-Day Score",
+        bestDay: "Best Day",
+        topHabit: "Top Habit",
+        allHabits: "All Habits",
+        selectedDate: "Selected Date",
+        completedCount: n => `${n} Completed`,
+        noCompletedDate: "No habits completed on this date.",
+        calJournalLbl: "Journal Note for This Date",
+        calJournalPh: "No note yet — tap here to add one...",
+        trophyCase: "Trophy Case",
+        unlockedCount: (u, t) => `${u} / ${t} Unlocked`,
+        filterAll: "All",
+        filterUnlocked: "Unlocked",
+        filterSecret: "Secret",
+        badgeUnlocked: "UNLOCKED",
+        badgeSecret: "SECRET",
+        badgeLocked: "LOCKED",
+        editProfile: "Edit Profile",
+        bannerColor: "Profile Banner Color",
+        avatarLbl: "Avatar (1 Emoji / Char)",
+        handleLbl: "@Handle",
+        displayName: "Display Name",
+        displayNamePh: "Your name",
+        bioLbl: "Bio / Personal Motto",
+        bioPh: "Tell your future self what you're aiming for...",
+        bdayLbl: "Birthday (Year / Month / Day)",
+        yearOpt: "Year",
+        monthOpt: "Month",
+        dayOpt: "Day",
+        locationLbl: "City / Location",
+        locationPh: "e.g. Tokyo, Japan",
+        heightLbl: "Height",
+        heightCmPh: "e.g. 175",
+        heightFtPh: "Feet (e.g. 5)",
+        heightInPh: "Inches (e.g. 9)",
+        weightLbl: "Weight",
+        weightPh: "e.g. 72",
+        quoteLbl: "Favorite Quote / Mantra",
+        quotePh: "e.g. Discipline equals freedom",
+        reasonsLbl: "Reasons for Using HabitPop",
+        otherReasonLbl: "Other Reason (Optional)",
+        otherReasonPh: "Write your own reason...",
+        saveProfile: "Save Profile",
+        accountBackup: "Account & Backup",
+        openQuickGuide: "Open Quick Guide",
+        showTipsAgain: "Show Quick Tips Again",
+        exportBackup: "Export JSON Backup",
+        importBackup: "Import JSON Backup",
+        restoreDemoBtn: "Restore Demo Habits",
+        resetAllBtn: "Reset All Data",
+        signOut: "Sign Out",
+        navToday: "Today",
+        navCalendar: "Calendar",
+        navTrophies: "Trophies",
+        navMe: "Me",
+        newHabitTitle: "New Habit",
+        editHabitTitle: "Edit Habit",
+        habitModeLbl: "Habit Mode",
+        modeBuild: "Build (Do It)",
+        modeAvoid: "Limit / Avoid (Skip It)",
+        helperBuild: "Complete your daily target to build your streak.",
+        helperAvoid: "For things you want to skip or avoid (e.g. 'Didn't eat chocolate' or 'No soda').",
+        habitNameLbl: "Habit Name",
+        phBuild: "e.g. Brush Teeth, Lift Weights",
+        phAvoid: "e.g. Didn't eat chocolate, No soda",
+        chooseIconLbl: "Choose Habit Icon",
+        customEmojiPh: "1 emoji",
+        catLbl: "Category",
+        targetLbl: "Daily Target",
+        timeLbl: "Time of Day",
+        newCatLbl: "New Category",
+        customBtn: "+ Custom",
+        schedDaysLbl: "Scheduled Days",
+        presetAll: "All",
+        presetWk: "Wkdays",
+        preset4x: "4x/Wk",
+        accentColorLbl: "Accent Color",
+        moveUp: "Move Up",
+        moveDown: "Move Down",
+        saveHabit: "Save Habit",
+        deleteHabit: "Delete Habit",
+        newCustomCatTitle: "New Custom Category",
+        catNameLbl: "Category Name",
+        catNamePh: "e.g. Music Practice, Skincare",
+        createCatBtn: "Create Category",
+        cancel: "Cancel",
+        confirm: "Confirm",
+        gotIt: "Got It",
+        freezeTitle: "How Streak Freeze Works",
+        freezeDesc: "A <strong>Streak Freeze</strong> automatically protects your active habit streaks if you miss a scheduled day—so travel, busy workdays, or rest days won't wipe out your progress.",
+        freezeBullets: bal => `
+          <div>• <strong>How to earn:</strong> Reach every 7-day streak milestone to earn +1 Streak Freeze.</div>
+          <div>• <strong>Storage limit:</strong> You can hold up to <strong>2 Streak Freezes</strong> at once.</div>
+          <div>• <strong>Current balance:</strong> You have <strong>${bal} Streak Freeze</strong> ready.</div>
+        `,
+        guideTitle: "HabitPop Quick Guide",
+        guideItems: [
+          { t: "1. Swipe or Tap Habit Cards", b: "Swipe <strong>right</strong> to complete (+1), swipe <strong>left</strong> to undo (−1), or swipe <strong>all the way left</strong> to delete a habit. You can also tap the card or +/− buttons directly." },
+          { t: "2. Overachiever Bonuses", b: "Keep tapping past your daily target (like 2/1 or 6/1) to earn Overachiever bonuses and unlock special milestone sound effects." },
+          { t: "3. Build vs. Limit / Avoid Habits", b: "When tapping <strong>+ Add a New Habit</strong>, choose <strong>Build (Do It)</strong> for daily goals or <strong>Limit / Avoid (Skip It)</strong> for things like 'No Junk Food'." },
+          { t: "4. Yesterday & Streak Freezes ❄️", b: "Forgot to log last night? Tap <strong>Yesterday</strong> at the top. Every 7-day streak earns a <strong>Streak Freeze</strong> that protects you automatically if you miss a day." }
+        ],
+        times: { Morning: "Morning", Afternoon: "Afternoon", Evening: "Evening", Anytime: "Anytime" },
+        dowsShort: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+        dowsLetter: ["S", "M", "T", "W", "T", "F", "S"],
+        months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        emojiCats: { "Fitness": "Fitness", "Health": "Health", "Study & Work": "Study & Work", "Home & Food": "Home & Food", "Mind & Hobby": "Mind & Hobby", "Symbols": "Symbols" },
+        reasons: ["Build daily discipline", "Health & fitness", "Language & study", "Better hygiene & sleep", "Stay organized", "Mental clarity", "Creative consistency"],
+        banners: { pink: "Pink Pop", purple: "Royal Purple", blue: "Ocean Blue", green: "Emerald", amber: "Sunset Gold", slate: "Midnight" },
+        defaultCats: { cat_health: "Health & Fitness", cat_hygiene: "Daily Hygiene", cat_study: "Language & Study", cat_home: "Home & Chores", cat_mind: "Mind & Hobby" }
+      },
+      ja: {
+        authTagline: "ストリークを積み重ね、毎日の目標を達成しよう",
+        whatIsTitle: "HabitPopとは？",
+        whatIsBody: "HabitPopは、カラフルでシンプルに使える個人向け習慣トラッカーです。目標回数の設定、ストリークカレンダーでの進捗確認、毎日のミニ日記、実績トロフィーの解除など、すべてのデータが端末内に安全に保存されます。",
+        signIn: "ログイン",
+        createAccount: "アカウント作成",
+        createLocalAccount: "ローカルアカウント作成",
+        emailLbl: "ユーザー名またはメール（端末内保存）",
+        emailPh: "例: john@local またはニックネーム",
+        passLbl: "パスコード / パスワード",
+        passPh: "パスコードを入力",
+        guestBtn: "ゲストとしてすぐに始める",
+        privacyNote: "ローカルモードでは、すべての習慣・日記・プロフィールがこの端末のブラウザ内にのみ保存され、外部に送信されることはありません。",
+        localBadge: "ローカル 🔒",
+        cloudBadge: "クラウド 💻",
+        today: "今日",
+        yesterday: "昨日",
+        streakFreeze: "フリーズ",
+        todaysGoal: "今日の予定目標",
+        yesterdaysGoal: "昨日の予定目標",
+        goalSub: (done, total) => `予定された習慣 ${total}個中 ${done}個 達成`,
+        addNewHabit: "新しい習慣を追加",
+        tipTitle: "クイックヒント：スワイプ＆タップ操作",
+        tipBody: "習慣カードを<strong>右にスワイプ</strong>で達成 (+1)、<strong>左にスワイプ</strong>で取り消し (−1)、<strong>左端までスワイプ</strong>で削除できます。カードや +/− ボタンのタップでも操作できます！",
+        seeAllBasics: "基本ガイドを見る",
+        skipAllTips: "ヒントをすべて非表示",
+        starterDemo: "サンプル習慣を表示中",
+        quickGuide: "使い方",
+        clearDemo: "デモを削除",
+        noHabits: "習慣がまだありません。上の<strong>「新しい習慣を追加」</strong>から作成しましょう。",
+        streakSuffix: "日連続",
+        bonusSuffix: "ボーナス",
+        restDay: "• 休息日",
+        limitAvoidBadge: "制限・我慢",
+        avoided: "我慢成功",
+        slipped: "失敗",
+        skipQ: "未確認",
+        edit: "編集",
+        swipeDone: "✓ 達成 +1",
+        swipeUndo: "戻す −1",
+        swipeDel: "離して削除",
+        todaysJournal: "今日のミニ日記",
+        yesterdaysJournal: "昨日のミニ日記",
+        autoSaved: "自動保存",
+        journalPh: "今日の振り返りや明日の予定をメモしよう...",
+        prompts: [
+          { label: "明日に向けて", text: "今日は全部できなかったけど、明日はまた頑張る！" },
+          { label: "明日の予定", text: "明日は朝からこれに取り組む予定：" },
+          { label: "今日の達成感", text: "今日はいい流れだった！特に頑張れたこと：" }
+        ],
+        streaksInsights: "ストリークと分析",
+        bestStreakPill: d => `最高 ${d}日連続`,
+        score30d: "30日達成率",
+        bestDay: "一番得意な曜日",
+        topHabit: "トップ習慣",
+        allHabits: "すべての習慣",
+        selectedDate: "選択した日付",
+        completedCount: n => `${n}個 達成`,
+        noCompletedDate: "この日に達成した習慣はありません。",
+        calJournalLbl: "この日の日記メモ",
+        calJournalPh: "メモはまだありません — タップして記入...",
+        trophyCase: "トロフィーケース",
+        unlockedCount: (u, t) => `${u} / ${t} 解除済み`,
+        filterAll: "すべて",
+        filterUnlocked: "解除済み",
+        filterSecret: "シークレット",
+        badgeUnlocked: "解除済み",
+        badgeSecret: "秘密",
+        badgeLocked: "未解除",
+        editProfile: "プロフィール編集",
+        bannerColor: "バナーカラー",
+        avatarLbl: "アバター (絵文字1つ)",
+        handleLbl: "@ユーザーID",
+        displayName: "表示名",
+        displayNamePh: "あなたの名前",
+        bioLbl: "自己紹介 / モットー",
+        bioPh: "目標やモットーを入力...",
+        bdayLbl: "誕生日 (年 / 月 / 日)",
+        yearOpt: "年",
+        monthOpt: "月",
+        dayOpt: "日",
+        locationLbl: "居住地 / エリア",
+        locationPh: "例: 東京都墨田区",
+        heightLbl: "身長",
+        heightCmPh: "例: 175",
+        heightFtPh: "フィート (例: 5)",
+        heightInPh: "インチ (例: 9)",
+        weightLbl: "体重",
+        weightPh: "例: 72",
+        quoteLbl: "好きな言葉 / 座右の銘",
+        quotePh: "例: 継続は力なり",
+        reasonsLbl: "HabitPopを使う理由",
+        otherReasonLbl: "その他の理由（任意）",
+        otherReasonPh: "自由に入力...",
+        saveProfile: "プロフィールを保存",
+        accountBackup: "アカウントとバックアップ",
+        openQuickGuide: "クイックガイドを開く",
+        showTipsAgain: "クイックヒントを再表示",
+        exportBackup: "JSONバックアップを書き出す",
+        importBackup: "JSONバックアップを読み込む",
+        restoreDemoBtn: "デモ習慣を復元",
+        resetAllBtn: "すべてのデータをリセット",
+        signOut: "ログアウト",
+        navToday: "今日",
+        navCalendar: "カレンダー",
+        navTrophies: "トロフィー",
+        navMe: "マイページ",
+        newHabitTitle: "新しい習慣",
+        editHabitTitle: "習慣を編集",
+        habitModeLbl: "習慣タイプ",
+        modeBuild: "習慣化 (実行する)",
+        modeAvoid: "制限・我慢 (控える)",
+        helperBuild: "毎日の目標回数を達成してストリークを伸ばします。",
+        helperAvoid: "控えたい・やめたいことに使います（例：「チョコを食べない」「ジュースを控える」）。",
+        habitNameLbl: "習慣名",
+        phBuild: "例: 歯磨き、筋トレ、日本語の勉強",
+        phAvoid: "例: チョコを食べない、夜更かししない",
+        chooseIconLbl: "アイコンを選択",
+        customEmojiPh: "絵文字1つ",
+        catLbl: "カテゴリー",
+        targetLbl: "1日の目標回数",
+        timeLbl: "時間帯",
+        newCatLbl: "新規カテゴリー",
+        customBtn: "+ 作成",
+        schedDaysLbl: "実施する曜日",
+        presetAll: "毎日",
+        presetWk: "平日",
+        preset4x: "週4回",
+        accentColorLbl: "アクセントカラー",
+        moveUp: "上へ移動",
+        moveDown: "下へ移動",
+        saveHabit: "習慣を保存",
+        deleteHabit: "習慣を削除",
+        newCustomCatTitle: "カスタムカテゴリー作成",
+        catNameLbl: "カテゴリー名",
+        catNamePh: "例: 音楽練習、スキンケア",
+        createCatBtn: "カテゴリーを作成",
+        cancel: "キャンセル",
+        confirm: "実行する",
+        gotIt: "閉じる",
+        freezeTitle: "ストリークフリーズとは？",
+        freezeDesc: "<strong>ストリークフリーズ</strong>は、予定日に習慣を達成できなかった場合でも、連続記録（ストリーク）が途切れないよう自動的に守ってくれるアイテムです。",
+        freezeBullets: bal => `
+          <div>• <strong>獲得方法：</strong> 7日連続達成ごとに1つ獲得できます。</div>
+          <div>• <strong>所持上限：</strong> 最大 <strong>2個</strong> までストック可能です。</div>
+          <div>• <strong>現在の所持数：</strong> <strong>${bal}個</strong> 利用可能です。</div>
+        `,
+        guideTitle: "HabitPop クイックガイド",
+        guideItems: [
+          { t: "1. スワイプ＆タップで記録", b: "習慣カードを<strong>右にスワイプ</strong>で達成 (+1)、<strong>左にスワイプ</strong>で取り消し (−1)、<strong>左端までスワイプ</strong>で削除できます。カードや +/− ボタンのタップでも記録できます。" },
+          { t: "2. オーバーアチーバーボーナス", b: "目標達成後もタップし続けると（例：2/1 や 6/1）、オーバーアチーバーボーナスが付与され、特別な効果音が鳴ります。" },
+          { t: "3. 「習慣化」と「制限・我慢」モード", b: "<strong>「+ 新しい習慣を追加」</strong>から、毎日実行する<strong>「習慣化」</strong>と、「お菓子を食べない」などの<strong>「制限・我慢」</strong>を選べます。" },
+          { t: "4. 「昨日」の記録とフリーズ ❄️", b: "昨晩記録し忘れた時は画面上部の<strong>「昨日」</strong>タブから記録できます。また、7日連続達成ごとに<strong>ストリークフリーズ</strong>を獲得できます。" }
+        ],
+        times: { Morning: "朝", Afternoon: "昼", Evening: "夜", Anytime: "いつでも" },
+        dowsShort: ["日", "月", "火", "水", "木", "金", "土"],
+        dowsLetter: ["日", "月", "火", "水", "木", "金", "土"],
+        months: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
+        emojiCats: { "Fitness": "運動", "Health": "健康", "Study & Work": "学習・仕事", "Home & Food": "生活・食事", "Mind & Hobby": "趣味・心", "Symbols": "記号" },
+        reasons: ["毎日の規律を作る", "健康・フィットネス", "語学・勉強", "睡眠・生活習慣の改善", "タスク整理", "メンタルケア", "創作・趣味の継続"],
+        banners: { pink: "ピンクポップ", purple: "ロイヤルパープル", blue: "オーシャンブルー", green: "エメラルド", amber: "サンセットゴールド", slate: "ミッドナイト" },
+        defaultCats: { cat_health: "健康・運動", cat_hygiene: "身だしなみ・衛生", cat_study: "語学・勉強", cat_home: "家事・生活", cat_mind: "趣味・リラックス" }
+      }
+    };
+
+    function t(key) {
+      return I18N[currentLang][key] !== undefined ? I18N[currentLang][key] : I18N.en[key];
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === "en" ? "ja" : "en";
+      localStorage.setItem("habitpop_lang", currentLang);
+      document.documentElement.lang = currentLang;
+      applyLanguageStatic();
+      if (userData && currentUserKey) {
+        updateHeaderDate();
+        updateHeaderButtons();
+        renderToday();
+        renderCalendar();
+        renderTrophies();
+        renderProfileForm();
+      }
+      showToast(currentLang === "ja" ? "日本語に切り替えました" : "Switched to English");
+    }
+
+    function applyLanguageStatic() {
+      const isJa = currentLang === "ja";
+      document.getElementById("auth-lang-btn").textContent = isJa ? "English" : "日本語";
+      document.getElementById("lang-toggle-btn").textContent = isJa ? "EN" : "JP";
+
+      // Auth screen
+      document.getElementById("auth-tagline").textContent = t("authTagline");
+      document.getElementById("auth-intro-box").innerHTML = `<strong style="color:var(--text);">${t("whatIsTitle")}</strong><br />${t("whatIsBody")}`;
+      document.getElementById("auth-tab-login").textContent = t("signIn");
+      document.getElementById("auth-tab-signup").textContent = t("createAccount");
+      document.getElementById("auth-email-lbl").textContent = t("emailLbl");
+      document.getElementById("auth-email").placeholder = t("emailPh");
+      document.getElementById("auth-pass-lbl").textContent = t("passLbl");
+      document.getElementById("auth-pass").placeholder = t("passPh");
+      document.getElementById("auth-submit-btn").textContent = authMode === "login" ? t("signIn") : t("createLocalAccount");
+      document.getElementById("auth-guest-btn").textContent = t("guestBtn");
+      document.getElementById("auth-privacy-note").textContent = t("privacyNote");
+
+      // Today
+      document.getElementById("btn-day-today").textContent = t("today");
+      document.getElementById("btn-day-yesterday").textContent = t("yesterday");
+      document.getElementById("freeze-pill-lbl").textContent = t("streakFreeze");
+      document.getElementById("cta-add-lbl").textContent = t("addNewHabit");
+      document.getElementById("tip-strip-title").textContent = t("tipTitle");
+      document.getElementById("tip-strip-body").innerHTML = t("tipBody");
+      document.getElementById("tip-guide-btn").textContent = t("seeAllBasics");
+      document.getElementById("tip-skip-btn").textContent = t("skipAllTips");
+      document.getElementById("demo-banner-lbl").textContent = t("starterDemo");
+      document.getElementById("demo-guide-btn").textContent = t("quickGuide");
+      document.getElementById("demo-clear-btn").textContent = t("clearDemo");
+      document.getElementById("journal-saved-status").textContent = t("autoSaved");
+      document.getElementById("today-journal-input").placeholder = t("journalPh");
+
+      const chipsBox = document.getElementById("journal-prompt-chips");
+      chipsBox.innerHTML = t("prompts").map(p =>
+        `<button class="chip-btn" onclick="appendJournalPrompt('${p.text.replace(/'/g, "\\'")}')">${p.label}</button>`
+      ).join("");
+
+      // Calendar
+      document.getElementById("cal-page-title").textContent = t("streaksInsights");
+      document.getElementById("lbl-stat-30d").textContent = t("score30d");
+      document.getElementById("lbl-stat-best-dow").textContent = t("bestDay");
+      document.getElementById("lbl-stat-top-habit").textContent = t("topHabit");
+      document.getElementById("cal-journal-lbl").textContent = t("calJournalLbl");
+      document.getElementById("cal-journal-input").placeholder = t("calJournalPh");
+
+      // Trophies
+      document.getElementById("trophy-page-title").textContent = t("trophyCase");
+      document.getElementById("tfilter-all").textContent = t("filterAll");
+      document.getElementById("tfilter-unlocked").textContent = t("filterUnlocked");
+      document.getElementById("tfilter-secret").textContent = t("filterSecret");
+
+      // Me
+      document.getElementById("me-edit-title").textContent = t("editProfile");
+      document.getElementById("lbl-banner-color").textContent = t("bannerColor");
+      document.getElementById("lbl-avatar").textContent = t("avatarLbl");
+      document.getElementById("lbl-handle").textContent = t("handleLbl");
+      document.getElementById("lbl-display-name").textContent = t("displayName");
+      document.getElementById("prof-name").placeholder = t("displayNamePh");
+      document.getElementById("lbl-bio").textContent = t("bioLbl");
+      document.getElementById("prof-bio").placeholder = t("bioPh");
+      document.getElementById("lbl-bday").textContent = t("bdayLbl");
+      document.getElementById("lbl-location").textContent = t("locationLbl");
+      document.getElementById("prof-location").placeholder = t("locationPh");
+      document.getElementById("lbl-height").textContent = t("heightLbl");
+      document.getElementById("prof-height-cm").placeholder = t("heightCmPh");
+      document.getElementById("prof-height-ft").placeholder = t("heightFtPh");
+      document.getElementById("prof-height-in").placeholder = t("heightInPh");
+      document.getElementById("lbl-weight").textContent = t("weightLbl");
+      document.getElementById("prof-weight-val").placeholder = t("weightPh");
+      document.getElementById("lbl-quote").textContent = t("quoteLbl");
+      document.getElementById("prof-quote").placeholder = t("quotePh");
+      document.getElementById("lbl-reasons").textContent = t("reasonsLbl");
+      document.getElementById("lbl-reason-other").textContent = t("otherReasonLbl");
+      document.getElementById("prof-reason-other").placeholder = t("otherReasonPh");
+      document.getElementById("btn-save-profile").textContent = t("saveProfile");
+      document.getElementById("me-account-title").textContent = t("accountBackup");
+      document.getElementById("btn-me-guide").textContent = t("openQuickGuide");
+      document.getElementById("btn-me-tips").textContent = t("showTipsAgain");
+      document.getElementById("btn-me-export").textContent = t("exportBackup");
+      document.getElementById("btn-me-import").textContent = t("importBackup");
+      document.getElementById("btn-me-demo").textContent = t("restoreDemoBtn");
+      document.getElementById("btn-me-reset").textContent = t("resetAllBtn");
+      document.getElementById("btn-me-signout").textContent = t("signOut");
+
+      // Nav
+      document.getElementById("nav-lbl-today").textContent = t("navToday");
+      document.getElementById("nav-lbl-calendar").textContent = t("navCalendar");
+      document.getElementById("nav-lbl-trophies").textContent = t("navTrophies");
+      document.getElementById("nav-lbl-me").textContent = t("navMe");
+
+      // Modals
+      document.getElementById("guide-modal-title").textContent = t("guideTitle");
+      document.getElementById("guide-list-body").innerHTML = t("guideItems").map(item =>
+        `<div class="guide-item"><strong>${item.t}</strong><span>${item.b}</span></div>`
+      ).join("");
+      document.getElementById("guide-got-it-btn").textContent = t("gotIt");
+      document.getElementById("guide-skip-btn").textContent = t("skipAllTips");
+
+      document.getElementById("lbl-habit-mode").textContent = t("habitModeLbl");
+      document.getElementById("hmode-build").textContent = t("modeBuild");
+      document.getElementById("hmode-avoid").textContent = t("modeAvoid");
+      document.getElementById("lbl-habit-name").textContent = t("habitNameLbl");
+      document.getElementById("lbl-choose-icon").textContent = t("chooseIconLbl");
+      document.getElementById("custom-emoji-input").placeholder = t("customEmojiPh");
+      document.getElementById("lbl-habit-cat").textContent = t("catLbl");
+      document.getElementById("lbl-habit-target").textContent = t("targetLbl");
+      document.getElementById("lbl-habit-time").textContent = t("timeLbl");
+      document.getElementById("lbl-new-cat").textContent = t("newCatLbl");
+      document.getElementById("btn-open-cat").textContent = t("customBtn");
+      document.getElementById("lbl-sched-days").textContent = t("schedDaysLbl");
+      document.getElementById("preset-all").textContent = t("presetAll");
+      document.getElementById("preset-wk").textContent = t("presetWk");
+      document.getElementById("preset-4x").textContent = t("preset4x");
+      document.getElementById("lbl-accent-color").textContent = t("accentColorLbl");
+      document.getElementById("btn-move-up").textContent = t("moveUp");
+      document.getElementById("btn-move-down").textContent = t("moveDown");
+      document.getElementById("btn-save-habit").textContent = t("saveHabit");
+      document.getElementById("delete-habit-btn").textContent = t("deleteHabit");
+
+      const timeSel = document.getElementById("habit-time-select");
+      const curTime = timeSel.value || "Anytime";
+      timeSel.innerHTML = ["Morning", "Afternoon", "Evening", "Anytime"].map(k =>
+        `<option value="${k}">${t("times")[k]}</option>`
+      ).join("");
+      timeSel.value = curTime;
+
+      const dowPicker = document.getElementById("dow-picker");
+      const activeDows = dowPicker.children.length
+        ? Array.from(dowPicker.querySelectorAll(".dow-btn.active")).map(b => Number(b.dataset.dow))
+        : [0,1,2,3,4,5,6];
+      dowPicker.innerHTML = t("dowsLetter").map((ltr, idx) =>
+        `<button type="button" class="dow-btn ${activeDows.includes(idx) ? "active" : ""}" data-dow="${idx}" onclick="toggleDowBtn(this)">${ltr}</button>`
+      ).join("");
+
+      document.getElementById("freeze-modal-title").textContent = t("freezeTitle");
+      document.getElementById("freeze-modal-desc").innerHTML = t("freezeDesc");
+      document.getElementById("freeze-got-it-btn").textContent = t("gotIt");
+
+      document.getElementById("cat-modal-title").textContent = t("newCustomCatTitle");
+      document.getElementById("lbl-cat-name").textContent = t("catNameLbl");
+      document.getElementById("new-cat-name").placeholder = t("catNamePh");
+      document.getElementById("btn-create-cat").textContent = t("createCatBtn");
+      document.getElementById("confirm-cancel-btn").textContent = t("cancel");
+      document.getElementById("confirm-yes-btn").textContent = t("confirm");
+    }
+
+    // ========= EMOJI CATALOG =========
     const EMOJI_LIBRARY = {
       "Fitness": ["🏋️", "🏃", "🚶", "🚴", "🧘", "🤸", "🏊", "🥊", "⚽", "🏀", "🎾", "⚾", "🧗", "💪", "🔥", "⚡", "⏱️", "👟", "🥤", "🫀"],
       "Health": ["🪥", "💧", "🥗", "🍎", "🥦", "💊", "😴", "🛏️", "🧼", "🧴", "🧖", "🩺", "🧠", "🦷", "👁️", "🍵", "🥛", "🚭", "☀️", "🌿"],
@@ -1946,12 +2416,12 @@
     const HABIT_COLORS = ["#6c5ce7", "#ec4899", "#10b981", "#3b82f6", "#f59e0b", "#ef4444", "#14b8a6", "#8b5cf6"];
 
     const BANNER_THEMES = [
-      { id: "pink", label: "Pink Pop", swatch: "#ec4899", grad: "linear-gradient(135deg, #db2777 0%, #f43f5e 52%, #fb7185 100%)" },
-      { id: "purple", label: "Royal Purple", swatch: "#6c5ce7", grad: "linear-gradient(135deg, #5b21b6 0%, #6c5ce7 55%, #8b5cf6 100%)" },
-      { id: "blue", label: "Ocean Blue", swatch: "#3b82f6", grad: "linear-gradient(135deg, #1d4ed8 0%, #3b82f6 55%, #38bdf8 100%)" },
-      { id: "green", label: "Emerald", swatch: "#10b981", grad: "linear-gradient(135deg, #047857 0%, #10b981 55%, #34d399 100%)" },
-      { id: "amber", label: "Sunset Gold", swatch: "#f59e0b", grad: "linear-gradient(135deg, #d97706 0%, #f59e0b 55%, #fbbf24 100%)" },
-      { id: "slate", label: "Midnight", swatch: "#334155", grad: "linear-gradient(135deg, #0f172a 0%, #334155 55%, #475569 100%)" }
+      { id: "pink", swatch: "#ec4899", grad: "linear-gradient(135deg, #db2777 0%, #f43f5e 52%, #fb7185 100%)" },
+      { id: "purple", swatch: "#6c5ce7", grad: "linear-gradient(135deg, #5b21b6 0%, #6c5ce7 55%, #8b5cf6 100%)" },
+      { id: "blue", swatch: "#3b82f6", grad: "linear-gradient(135deg, #1d4ed8 0%, #3b82f6 55%, #38bdf8 100%)" },
+      { id: "green", swatch: "#10b981", grad: "linear-gradient(135deg, #047857 0%, #10b981 55%, #34d399 100%)" },
+      { id: "amber", swatch: "#f59e0b", grad: "linear-gradient(135deg, #d97706 0%, #f59e0b 55%, #fbbf24 100%)" },
+      { id: "slate", swatch: "#334155", grad: "linear-gradient(135deg, #0f172a 0%, #334155 55%, #475569 100%)" }
     ];
 
     const DEFAULT_CATEGORIES = [
@@ -1962,83 +2432,79 @@
       { id: "cat_mind", name: "Mind & Hobby", color: "#ec4899" }
     ];
 
-    const REASON_OPTIONS = [
-      "Build daily discipline",
-      "Health & fitness",
-      "Language & study",
-      "Better hygiene & sleep",
-      "Stay organized",
-      "Mental clarity",
-      "Creative consistency"
-    ];
+    function getCategoryDisplayName(cat) {
+      if (!cat) return currentLang === "ja" ? "一般" : "General";
+      if (currentLang === "ja" && t("defaultCats")[cat.id]) return t("defaultCats")[cat.id];
+      return cat.name;
+    }
 
-    // ========= 61 TROPHIES (38 VISIBLE + 23 SECRET ???) =========
+    // ========= 61 TROPHIES (BILINGUAL) =========
     const TROPHIES = [
-      { id: "st_1", name: "First Step", desc: "Reach a 1-day habit streak.", icon: "🌱", secret: false, check: s => s.bestStreak >= 1 },
-      { id: "st_3", name: "Spark", desc: "Reach a 3-day habit streak.", icon: "🔥", secret: false, check: s => s.bestStreak >= 3 },
-      { id: "st_5", name: "High Five", desc: "Reach a 5-day habit streak.", icon: "🖐️", secret: false, check: s => s.bestStreak >= 5 },
-      { id: "st_7", name: "One Week Strong", desc: "Reach a 7-day habit streak.", icon: "🏅", secret: false, check: s => s.bestStreak >= 7 },
-      { id: "st_10", name: "Double Digits", desc: "Reach a 10-day habit streak.", icon: "🔟", secret: false, check: s => s.bestStreak >= 10 },
-      { id: "st_14", name: "Fortnight Hero", desc: "Reach a 14-day habit streak.", icon: "⚔️", secret: false, check: s => s.bestStreak >= 14 },
-      { id: "st_21", name: "Habit Wired", desc: "Reach a 21-day habit streak.", icon: "🧠", secret: false, check: s => s.bestStreak >= 21 },
-      { id: "st_30", name: "30-Day Titan", desc: "Reach a 30-day habit streak.", icon: "🏆", secret: false, check: s => s.bestStreak >= 30 },
-      { id: "st_45", name: "Iron Will", desc: "Reach a 45-day habit streak.", icon: "🛡️", secret: false, check: s => s.bestStreak >= 45 },
-      { id: "st_60", name: "Two-Month Flow", desc: "Reach a 60-day habit streak.", icon: "🌊", secret: false, check: s => s.bestStreak >= 60 },
-      { id: "st_75", name: "Relentless", desc: "Reach a 75-day habit streak.", icon: "⚡", secret: false, check: s => s.bestStreak >= 75 },
-      { id: "st_90", name: "Quarter Master", desc: "Reach a 90-day habit streak.", icon: "👑", secret: false, check: s => s.bestStreak >= 90 },
-      { id: "st_100", name: "Centurion", desc: "Reach a 100-day habit streak.", icon: "💯", secret: false, check: s => s.bestStreak >= 100 },
-      { id: "st_150", name: "Unshakable", desc: "Reach a 150-day habit streak.", icon: "🏔️", secret: false, check: s => s.bestStreak >= 150 },
-      { id: "st_180", name: "Half-Year Legend", desc: "Reach a 180-day habit streak.", icon: "🌟", secret: false, check: s => s.bestStreak >= 180 },
-      { id: "st_250", name: "Mythic Pace", desc: "Reach a 250-day habit streak.", icon: "🐉", secret: false, check: s => s.bestStreak >= 250 },
-      { id: "st_365", name: "Year of Mastery", desc: "Reach a 365-day habit streak.", icon: "🪐", secret: false, check: s => s.bestStreak >= 365 },
+      { id: "st_1", name: "First Step", nameJa: "最初の一歩", desc: "Reach a 1-day habit streak.", descJa: "1日連続達成を記録する。", icon: "🌱", secret: false, check: s => s.bestStreak >= 1 },
+      { id: "st_3", name: "Spark", nameJa: "小さな火花", desc: "Reach a 3-day habit streak.", descJa: "3日連続達成を記録する。", icon: "🔥", secret: false, check: s => s.bestStreak >= 3 },
+      { id: "st_5", name: "High Five", nameJa: "ハイファイブ", desc: "Reach a 5-day habit streak.", descJa: "5日連続達成を記録する。", icon: "🖐️", secret: false, check: s => s.bestStreak >= 5 },
+      { id: "st_7", name: "One Week Strong", nameJa: "1週間達成", desc: "Reach a 7-day habit streak.", descJa: "7日連続達成を記録する。", icon: "🏅", secret: false, check: s => s.bestStreak >= 7 },
+      { id: "st_10", name: "Double Digits", nameJa: "2桁ストリーク", desc: "Reach a 10-day habit streak.", descJa: "10日連続達成を記録する。", icon: "🔟", secret: false, check: s => s.bestStreak >= 10 },
+      { id: "st_14", name: "Fortnight Hero", nameJa: "2週間の英雄", desc: "Reach a 14-day habit streak.", descJa: "14日連続達成を記録する。", icon: "⚔️", secret: false, check: s => s.bestStreak >= 14 },
+      { id: "st_21", name: "Habit Wired", nameJa: "習慣化の定着", desc: "Reach a 21-day habit streak.", descJa: "21日連続達成を記録する。", icon: "🧠", secret: false, check: s => s.bestStreak >= 21 },
+      { id: "st_30", name: "30-Day Titan", nameJa: "30日の巨人", desc: "Reach a 30-day habit streak.", descJa: "30日連続達成を記録する。", icon: "🏆", secret: false, check: s => s.bestStreak >= 30 },
+      { id: "st_45", name: "Iron Will", nameJa: "鉄の意志", desc: "Reach a 45-day habit streak.", descJa: "45日連続達成を記録する。", icon: "🛡️", secret: false, check: s => s.bestStreak >= 45 },
+      { id: "st_60", name: "Two-Month Flow", nameJa: "2ヶ月の流れ", desc: "Reach a 60-day habit streak.", descJa: "60日連続達成を記録する。", icon: "🌊", secret: false, check: s => s.bestStreak >= 60 },
+      { id: "st_75", name: "Relentless", nameJa: "不屈の精神", desc: "Reach a 75-day habit streak.", descJa: "75日連続達成を記録する。", icon: "⚡", secret: false, check: s => s.bestStreak >= 75 },
+      { id: "st_90", name: "Quarter Master", nameJa: "3ヶ月マスター", desc: "Reach a 90-day habit streak.", descJa: "90日連続達成を記録する。", icon: "👑", secret: false, check: s => s.bestStreak >= 90 },
+      { id: "st_100", name: "Centurion", nameJa: "100日達成", desc: "Reach a 100-day habit streak.", descJa: "100日連続達成を記録する。", icon: "💯", secret: false, check: s => s.bestStreak >= 100 },
+      { id: "st_150", name: "Unshakable", nameJa: "揺るぎない心", desc: "Reach a 150-day habit streak.", descJa: "150日連続達成を記録する。", icon: "🏔️", secret: false, check: s => s.bestStreak >= 150 },
+      { id: "st_180", name: "Half-Year Legend", nameJa: "半年の伝説", desc: "Reach a 180-day habit streak.", descJa: "180日連続達成を記録する。", icon: "🌟", secret: false, check: s => s.bestStreak >= 180 },
+      { id: "st_250", name: "Mythic Pace", nameJa: "神話のペース", desc: "Reach a 250-day habit streak.", descJa: "250日連続達成を記録する。", icon: "🐉", secret: false, check: s => s.bestStreak >= 250 },
+      { id: "st_365", name: "Year of Mastery", nameJa: "1年完全制覇", desc: "Reach a 365-day habit streak.", descJa: "365日連続達成を記録する。", icon: "🪐", secret: false, check: s => s.bestStreak >= 365 },
 
-      { id: "vol_1", name: "First Tap", desc: "Complete your very first check-in.", icon: "👆", secret: false, check: s => s.totalCheckins >= 1 },
-      { id: "vol_10", name: "Warming Up", desc: "Log 10 total habit check-ins.", icon: "🌤️", secret: false, check: s => s.totalCheckins >= 10 },
-      { id: "vol_25", name: "Quarter Century", desc: "Log 25 total habit check-ins.", icon: "🎯", secret: false, check: s => s.totalCheckins >= 25 },
-      { id: "vol_50", name: "Fifty Strong", desc: "Log 50 total habit check-ins.", icon: "💎", secret: false, check: s => s.totalCheckins >= 50 },
-      { id: "vol_100", name: "Century Club", desc: "Log 100 total habit check-ins.", icon: "🎉", secret: false, check: s => s.totalCheckins >= 100 },
-      { id: "vol_250", name: "Momentum Engine", desc: "Log 250 total habit check-ins.", icon: "🚀", secret: false, check: s => s.totalCheckins >= 250 },
-      { id: "vol_500", name: "500 Club", desc: "Log 500 total habit check-ins.", icon: "🏛️", secret: false, check: s => s.totalCheckins >= 500 },
-      { id: "vol_1000", name: "Grand Master", desc: "Log 1,000 total habit check-ins.", icon: "🌌", secret: false, check: s => s.totalCheckins >= 1000 },
-      { id: "vol_2500", name: "Titan of Routine", desc: "Log 2,500 total habit check-ins.", icon: "🗿", secret: false, check: s => s.totalCheckins >= 2500 },
-      { id: "vol_5000", name: "Immortal Builder", desc: "Log 5,000 total habit check-ins.", icon: "☀️", secret: false, check: s => s.totalCheckins >= 5000 },
+      { id: "vol_1", name: "First Tap", nameJa: "初タップ", desc: "Complete your very first check-in.", descJa: "最初のチェックインを記録する。", icon: "👆", secret: false, check: s => s.totalCheckins >= 1 },
+      { id: "vol_10", name: "Warming Up", nameJa: "ウォーミングアップ", desc: "Log 10 total habit check-ins.", descJa: "累計10回チェックインする。", icon: "🌤️", secret: false, check: s => s.totalCheckins >= 10 },
+      { id: "vol_25", name: "Quarter Century", nameJa: "25回達成", desc: "Log 25 total habit check-ins.", descJa: "累計25回チェックインする。", icon: "🎯", secret: false, check: s => s.totalCheckins >= 25 },
+      { id: "vol_50", name: "Fifty Strong", nameJa: "50回突破", desc: "Log 50 total habit check-ins.", descJa: "累計50回チェックインする。", icon: "💎", secret: false, check: s => s.totalCheckins >= 50 },
+      { id: "vol_100", name: "Century Club", nameJa: "100回クラブ", desc: "Log 100 total habit check-ins.", descJa: "累計100回チェックインする。", icon: "🎉", secret: false, check: s => s.totalCheckins >= 100 },
+      { id: "vol_250", name: "Momentum Engine", nameJa: "加速エンジン", desc: "Log 250 total habit check-ins.", descJa: "累計250回チェックインする。", icon: "🚀", secret: false, check: s => s.totalCheckins >= 250 },
+      { id: "vol_500", name: "500 Club", nameJa: "500回クラブ", desc: "Log 500 total habit check-ins.", descJa: "累計500回チェックインする。", icon: "🏛️", secret: false, check: s => s.totalCheckins >= 500 },
+      { id: "vol_1000", name: "Grand Master", nameJa: "グランドマスター", desc: "Log 1,000 total habit check-ins.", descJa: "累計1,000回チェックインする。", icon: "🌌", secret: false, check: s => s.totalCheckins >= 1000 },
+      { id: "vol_2500", name: "Titan of Routine", nameJa: "ルーティンの巨神", desc: "Log 2,500 total habit check-ins.", descJa: "累計2,500回チェックインする。", icon: "🗿", secret: false, check: s => s.totalCheckins >= 2500 },
+      { id: "vol_5000", name: "Immortal Builder", nameJa: "不滅の継続者", desc: "Log 5,000 total habit check-ins.", descJa: "累計5,000回チェックインする。", icon: "☀️", secret: false, check: s => s.totalCheckins >= 5000 },
 
-      { id: "perf_1", name: "Clean Sweep", desc: "Complete 100% of scheduled habits in a day.", icon: "✨", secret: false, check: s => s.perfectDays >= 1 },
-      { id: "perf_3", name: "Hat Trick", desc: "Achieve 3 perfect days.", icon: "🎩", secret: false, check: s => s.perfectDays >= 3 },
-      { id: "perf_7", name: "Flawless Week", desc: "Achieve 7 perfect days.", icon: "🌈", secret: false, check: s => s.perfectDays >= 7 },
-      { id: "perf_14", name: "Precision Pro", desc: "Achieve 14 perfect days.", icon: "🧭", secret: false, check: s => s.perfectDays >= 14 },
-      { id: "perf_30", name: "Perfectionist", desc: "Achieve 30 perfect days.", icon: "💠", secret: false, check: s => s.perfectDays >= 30 },
-      { id: "jr_1", name: "Reflective Mind", desc: "Write your first mini-journal entry.", icon: "📓", secret: false, check: s => s.journalCount >= 1 },
-      { id: "jr_7", name: "Weekly Chronicler", desc: "Write 7 mini-journal entries.", icon: "✍️", secret: false, check: s => s.journalCount >= 7 },
-      { id: "jr_30", name: "Memoir Keeper", desc: "Write 30 mini-journal entries.", icon: "📚", secret: false, check: s => s.journalCount >= 30 },
-      { id: "div_3", name: "Balanced Day", desc: "Complete habits across 3 categories in one day.", icon: "⚖️", secret: false, check: s => s.maxCatsInDay >= 3 },
-      { id: "div_5", name: "Renaissance Soul", desc: "Complete habits across 5 categories in one day.", icon: "🎨", secret: false, check: s => s.maxCatsInDay >= 5 },
-      { id: "prof_1", name: "Identity Set", desc: "Fill out your name & bio on the Me page.", icon: "🪪", secret: false, check: s => s.profileComplete },
+      { id: "perf_1", name: "Clean Sweep", nameJa: "パーフェクトデイ", desc: "Complete 100% of scheduled habits in a day.", descJa: "1日の予定習慣を100%達成する。", icon: "✨", secret: false, check: s => s.perfectDays >= 1 },
+      { id: "perf_3", name: "Hat Trick", nameJa: "ハットトリック", desc: "Achieve 3 perfect days.", descJa: "100%達成日を3日記録する。", icon: "🎩", secret: false, check: s => s.perfectDays >= 3 },
+      { id: "perf_7", name: "Flawless Week", nameJa: "完璧な1週間", desc: "Achieve 7 perfect days.", descJa: "100%達成日を7日記録する。", icon: "🌈", secret: false, check: s => s.perfectDays >= 7 },
+      { id: "perf_14", name: "Precision Pro", nameJa: "精密プロ", desc: "Achieve 14 perfect days.", descJa: "100%達成日を14日記録する。", icon: "🧭", secret: false, check: s => s.perfectDays >= 14 },
+      { id: "perf_30", name: "Perfectionist", nameJa: "パーフェクショニスト", desc: "Achieve 30 perfect days.", descJa: "100%達成日を30日記録する。", icon: "💠", secret: false, check: s => s.perfectDays >= 30 },
+      { id: "jr_1", name: "Reflective Mind", nameJa: "振り返りの心", desc: "Write your first mini-journal entry.", descJa: "最初のミニ日記を書く。", icon: "📓", secret: false, check: s => s.journalCount >= 1 },
+      { id: "jr_7", name: "Weekly Chronicler", nameJa: "週間記録者", desc: "Write 7 mini-journal entries.", descJa: "ミニ日記を7日分書く。", icon: "✍️", secret: false, check: s => s.journalCount >= 7 },
+      { id: "jr_30", name: "Memoir Keeper", nameJa: "回顧録の守り手", desc: "Write 30 mini-journal entries.", descJa: "ミニ日記を30日分書く。", icon: "📚", secret: false, check: s => s.journalCount >= 30 },
+      { id: "div_3", name: "Balanced Day", nameJa: "バランスの良い1日", desc: "Complete habits across 3 categories in one day.", descJa: "1日に3つのカテゴリーで習慣を達成する。", icon: "⚖️", secret: false, check: s => s.maxCatsInDay >= 3 },
+      { id: "div_5", name: "Renaissance Soul", nameJa: "万能の魂", desc: "Complete habits across 5 categories in one day.", descJa: "1日に5つのカテゴリーで習慣を達成する。", icon: "🎨", secret: false, check: s => s.maxCatsInDay >= 5 },
+      { id: "prof_1", name: "Identity Set", nameJa: "プロフィール完成", desc: "Fill out your name & bio on the Me page.", descJa: "マイページで名前と自己紹介を設定する。", icon: "🪪", secret: false, check: s => s.profileComplete },
 
       // 23 SECRET ACHIEVEMENTS
-      { id: "sec_early", name: "Early Bird", desc: "Log a habit before 7:00 AM.", hint: "Check in while the sun is rising...", icon: "🌅", secret: true, check: (s, u) => !!u.flags.earlyBird },
-      { id: "sec_night", name: "Night Owl", desc: "Log a habit after 11:00 PM.", hint: "Late-night dedication pays off...", icon: "🦉", secret: true, check: (s, u) => !!u.flags.nightOwl },
-      { id: "sec_wknd", name: "Weekend Warrior", desc: "Complete a perfect day on Saturday or Sunday.", hint: "Don't take the weekend off...", icon: "🏕️", secret: true, check: (s, u) => !!u.flags.weekendWarrior },
-      { id: "sec_mon", name: "Monday Momentum", desc: "Complete a perfect day on a Monday.", hint: "Conquer the start of the week...", icon: "🚀", secret: true, check: (s, u) => !!u.flags.mondayMomentum },
-      { id: "sec_over", name: "Overachiever", desc: "Push a habit past its 100% daily target.", hint: "Give 110% effort on a habit...", icon: "💥", secret: true, check: (s, u) => !!u.flags.overachiever },
-      { id: "sec_dark", name: "Night Shift", desc: "Complete a habit while in Dark Mode.", hint: "Switch to the dark side and log a win...", icon: "🌑", secret: true, check: (s, u) => !!u.flags.nightShift },
-      { id: "sec_think", name: "Deep Thinker", desc: "Write a journal entry longer than 120 characters.", hint: "Pour your thoughts into the journal...", icon: "💭", secret: true, check: s => s.longestJournal >= 120 },
-      { id: "sec_coll", name: "Habit Collector", desc: "Have 8 or more active habits at once.", hint: "Build a big roster of routines...", icon: "🧺", secret: true, check: (s, u) => u.habits.length >= 8 },
-      { id: "sec_cat", name: "Architect", desc: "Create your own custom category.", hint: "Design a category uniquely yours...", icon: "📐", secret: true, check: (s, u) => u.categories.length > DEFAULT_CATEGORIES.length },
-      { id: "sec_vault", name: "Vault Keeper", desc: "Export a JSON backup of your progress.", hint: "Protect your data like treasure...", icon: "🔐", secret: true, check: (s, u) => !!u.flags.vaultKeeper },
-      { id: "sec_yest", name: "Time Traveler", desc: "Log a habit using the Yesterday toggle.", hint: "Look back to keep your streak alive...", icon: "⏳", secret: true, check: (s, u) => !!u.flags.timeTraveler },
-      { id: "sec_bday", name: "Birthday Wish", desc: "Add your birthday on the Me profile page.", hint: "Tell HabitPop when to celebrate you...", icon: "🎂", secret: true, check: (s, u) => !!(u.profile && u.profile.birthday) },
-      { id: "sec_pop", name: "Pop Fanatic", desc: "Tap the HabitPop logo 7 times.", hint: "Give the logo some extra love...", icon: "💖", secret: true, check: (s, u) => !!u.flags.popFanatic },
-      { id: "sec_chest", name: "Treasure Hunter", desc: "Tap the Trophy Case title 5 times.", hint: "Knock on the trophy case...", icon: "🗝️", secret: true, check: (s, u) => !!u.flags.treasureHunter },
-      { id: "sec_supporter", name: "Supporter", desc: "Discover the creator credit easter egg.", hint: "Tap the signature at the bottom of Me...", icon: "🌟", secret: true, check: (s, u) => !!u.flags.supporter },
-      { id: "sec_lights", name: "Disco Lights", desc: "Flip the Dark/Light switch 5 times.", hint: "Flick the light switch on and off...", icon: "🪩", secret: true, check: (s, u) => !!u.flags.discoLights },
-      { id: "sec_freeze", name: "Brain Freeze", desc: "Tap the snowflake inside Streak Freeze 5 times.", hint: "Poke the giant snowflake...", icon: "🥶", secret: true, check: (s, u) => !!u.flags.brainFreeze },
-      { id: "sec_cheat", name: "Cheat Code", desc: "Enter a classic secret word in the journal.", hint: "Try writing 'konami' in your journal...", icon: "🕹️", secret: true, check: (s, u) => !!u.flags.cheatCode },
-      { id: "sec_chrono", name: "Chronomancer", desc: "Tap today's date in the header 5 times.", hint: "Test the flow of time at the top...", icon: "🕰️", secret: true, check: (s, u) => !!u.flags.chronomancer },
-      { id: "sec_echo", name: "Echo Chamber", desc: "Tap the sound toggle 6 times.", hint: "Check if this mic is on...", icon: "🎛️", secret: true, check: (s, u) => !!u.flags.echoChamber },
-      { id: "sec_mirror", name: "Mirror Self", desc: "Tap your profile avatar 5 times on the Me page.", hint: "Admire your reflection...", icon: "🪞", secret: true, check: (s, u) => !!u.flags.mirrorSelf },
-      { id: "sec_superfan", name: "Superfan", desc: "Mention HabitPop in your daily journal.", hint: "Write the app's name in your notes...", icon: "💌", secret: true, check: (s, u) => !!u.flags.superfan },
-      { id: "sec_comet", name: "Unstoppable Force", desc: "Push a single habit to +100 over target.", hint: "Go way beyond 100% on one habit...", icon: "☄️", secret: true, check: (s, u) => !!u.flags.unstoppableForce }
+      { id: "sec_early", name: "Early Bird", nameJa: "早起き鳥", desc: "Log a habit before 7:00 AM.", descJa: "朝7時前に習慣を記録する。", hint: "Check in while the sun is rising...", hintJa: "朝日が昇る時間帯に記録してみよう…", icon: "🌅", secret: true, check: (s, u) => !!u.flags.earlyBird },
+      { id: "sec_night", name: "Night Owl", nameJa: "夜フクロウ", desc: "Log a habit after 11:00 PM.", descJa: "夜23時以降に習慣を記録する。", hint: "Late-night dedication pays off...", hintJa: "深夜の努力も報われる…", icon: "🦉", secret: true, check: (s, u) => !!u.flags.nightOwl },
+      { id: "sec_wknd", name: "Weekend Warrior", nameJa: "週末の戦士", desc: "Complete a perfect day on Saturday or Sunday.", descJa: "土曜日または日曜日に100%達成する。", hint: "Don't take the weekend off...", hintJa: "週末も気を抜かずに…", icon: "🏕️", secret: true, check: (s, u) => !!u.flags.weekendWarrior },
+      { id: "sec_mon", name: "Monday Momentum", nameJa: "月曜のスタートダッシュ", desc: "Complete a perfect day on a Monday.", descJa: "月曜日に100%達成する。", hint: "Conquer the start of the week...", hintJa: "1週間の始まりを制覇しよう…", icon: "🚀", secret: true, check: (s, u) => !!u.flags.mondayMomentum },
+      { id: "sec_over", name: "Overachiever", nameJa: "オーバーアチーバー", desc: "Push a habit past its 100% daily target.", descJa: "1日の目標回数を超えて達成する。", hint: "Give 110% effort on a habit...", hintJa: "目標の110%以上を目指そう…", icon: "💥", secret: true, check: (s, u) => !!u.flags.overachiever },
+      { id: "sec_dark", name: "Night Shift", nameJa: "ナイトシフト", desc: "Complete a habit while in Dark Mode.", descJa: "ダークモード中に習慣を達成する。", hint: "Switch to the dark side and log a win...", hintJa: "ダークモードに切り替えて達成しよう…", icon: "🌑", secret: true, check: (s, u) => !!u.flags.nightShift },
+      { id: "sec_think", name: "Deep Thinker", nameJa: "思索家", desc: "Write a journal entry longer than 120 characters.", descJa: "120文字以上のミニ日記を書く。", hint: "Pour your thoughts into the journal...", hintJa: "日記にたっぷりと想いを綴ろう…", icon: "💭", secret: true, check: s => s.longestJournal >= 120 },
+      { id: "sec_coll", name: "Habit Collector", nameJa: "習慣コレクター", desc: "Have 8 or more active habits at once.", descJa: "同時に8個以上の習慣を登録する。", hint: "Build a big roster of routines...", hintJa: "たくさんの習慣リストを作ろう…", icon: "🧺", secret: true, check: (s, u) => u.habits.length >= 8 },
+      { id: "sec_cat", name: "Architect", nameJa: "設計士", desc: "Create your own custom category.", descJa: "オリジナルカテゴリーを作成する。", hint: "Design a category uniquely yours...", hintJa: "自分だけのカテゴリーを作ろう…", icon: "📐", secret: true, check: (s, u) => u.categories.length > DEFAULT_CATEGORIES.length },
+      { id: "sec_vault", name: "Vault Keeper", nameJa: "金庫番", desc: "Export a JSON backup of your progress.", descJa: "JSONバックアップを書き出す。", hint: "Protect your data like treasure...", hintJa: "大切なデータをバックアップしよう…", icon: "🔐", secret: true, check: (s, u) => !!u.flags.vaultKeeper },
+      { id: "sec_yest", name: "Time Traveler", nameJa: "タイムトラベラー", desc: "Log a habit using the Yesterday toggle.", descJa: "「昨日」タブを使って習慣を記録する。", hint: "Look back to keep your streak alive...", hintJa: "過去を振り返って記録をつなごう…", icon: "⏳", secret: true, check: (s, u) => !!u.flags.timeTraveler },
+      { id: "sec_bday", name: "Birthday Wish", nameJa: "バースデーウィッシュ", desc: "Add your birthday on the Me profile page.", descJa: "マイページで誕生日を登録する。", hint: "Tell HabitPop when to celebrate you...", hintJa: "あなたの誕生日を教えよう…", icon: "🎂", secret: true, check: (s, u) => !!(u.profile && u.profile.birthday) },
+      { id: "sec_pop", name: "Pop Fanatic", nameJa: "ポップマニア", desc: "Tap the HabitPop logo 7 times.", descJa: "HabitPopのロゴを7回タップする。", hint: "Give the logo some extra love...", hintJa: "ロゴに愛を込めて連打してみよう…", icon: "💖", secret: true, check: (s, u) => !!u.flags.popFanatic },
+      { id: "sec_chest", name: "Treasure Hunter", nameJa: "トレジャーハンター", desc: "Tap the Trophy Case title 5 times.", descJa: "トロフィーケースのタイトルを5回タップする。", hint: "Knock on the trophy case...", hintJa: "トロフィーケースをノックしてみよう…", icon: "🗝️", secret: true, check: (s, u) => !!u.flags.treasureHunter },
+      { id: "sec_supporter", name: "Supporter", nameJa: "サポーター", desc: "Discover the creator credit easter egg.", descJa: "マイページ下部の制作者クレジットをタップする。", hint: "Tap the signature at the bottom of Me...", hintJa: "マイページ一番下の署名をタップ…", icon: "🌟", secret: true, check: (s, u) => !!u.flags.supporter },
+      { id: "sec_lights", name: "Disco Lights", nameJa: "ディスコライト", desc: "Flip the Dark/Light switch 5 times.", descJa: "ライト/ダークモードを5回切り替える。", hint: "Flick the light switch on and off...", hintJa: "照明スイッチをパチパチしてみよう…", icon: "🪩", secret: true, check: (s, u) => !!u.flags.discoLights },
+      { id: "sec_freeze", name: "Brain Freeze", nameJa: "かき氷キーン", desc: "Tap the snowflake inside Streak Freeze 5 times.", descJa: "フリーズ説明画面の雪の結晶を5回タップする。", hint: "Poke the giant snowflake...", hintJa: "大きな雪の結晶をつついてみよう…", icon: "🥶", secret: true, check: (s, u) => !!u.flags.brainFreeze },
+      { id: "sec_cheat", name: "Cheat Code", nameJa: "隠しコマンド", desc: "Enter a classic secret word in the journal.", descJa: "日記に特定の隠しワードを入力する。", hint: "Try writing 'konami' in your journal...", hintJa: "日記に「konami」と書いてみよう…", icon: "🕹️", secret: true, check: (s, u) => !!u.flags.cheatCode },
+      { id: "sec_chrono", name: "Chronomancer", nameJa: "時の魔術師", desc: "Tap today's date in the header 5 times.", descJa: "ヘッダーの日付を5回タップする。", hint: "Test the flow of time at the top...", hintJa: "画面上部の時の流れを触ってみよう…", icon: "🕰️", secret: true, check: (s, u) => !!u.flags.chronomancer },
+      { id: "sec_echo", name: "Echo Chamber", nameJa: "エコーチェンバー", desc: "Tap the sound toggle 6 times.", descJa: "サウンドボタンを6回タップする。", hint: "Check if this mic is on...", hintJa: "マイクのテストをしてみよう…", icon: "🎛️", secret: true, check: (s, u) => !!u.flags.echoChamber },
+      { id: "sec_mirror", name: "Mirror Self", nameJa: "鏡の中の自分", desc: "Tap your profile avatar 5 times on the Me page.", descJa: "マイページのアバターを5回タップする。", hint: "Admire your reflection...", hintJa: "自分のアバターをじっくり見つめよう…", icon: "🪞", secret: true, check: (s, u) => !!u.flags.mirrorSelf },
+      { id: "sec_superfan", name: "Superfan", nameJa: "スーパーファン", desc: "Mention HabitPop in your daily journal.", descJa: "日記に「HabitPop」または「ハビットポップ」と書く。", hint: "Write the app's name in your notes...", hintJa: "日記にアプリの名前を書いてみよう…", icon: "💌", secret: true, check: (s, u) => !!u.flags.superfan },
+      { id: "sec_comet", name: "Unstoppable Force", nameJa: "止められない力", desc: "Push a single habit to +100 over target.", descJa: "1つの習慣で目標+100を達成する。", hint: "Go way beyond 100% on one habit...", hintJa: "1つの習慣で限界をはるかに超えよう…", icon: "☄️", secret: true, check: (s, u) => !!u.flags.unstoppableForce }
     ];
 
     // ========= STATE & STORAGE =========
@@ -2107,13 +2573,14 @@
 
     function createDefaultUserData(displayName = "HabitPop User", includeDemo = true) {
       const today = getDateStr(0);
+      const isJa = currentLang === "ja";
       return {
         categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
         habits: includeDemo ? [
-          { id: "h_1", isDemo: true, name: "Brush Teeth", mode: "build", emoji: "🪥", categoryId: "cat_hygiene", target: 2, timeOfDay: "Morning", days: [0,1,2,3,4,5,6], color: "#3b82f6" },
-          { id: "h_2", isDemo: true, name: "Drink 2L Water", mode: "build", emoji: "💧", categoryId: "cat_health", target: 4, timeOfDay: "Anytime", days: [0,1,2,3,4,5,6], color: "#10b981" },
-          { id: "h_3", isDemo: true, name: "Workout / Walk", mode: "build", emoji: "🏋️", categoryId: "cat_health", target: 1, timeOfDay: "Afternoon", days: [1,3,5,6], color: "#ec4899" },
-          { id: "h_4", isDemo: true, name: "No Junk Food", mode: "avoid", emoji: "🥗", categoryId: "cat_health", target: 1, timeOfDay: "Anytime", days: [0,1,2,3,4,5,6], color: "#14b8a6" }
+          { id: "h_1", isDemo: true, name: isJa ? "歯磨き" : "Brush Teeth", mode: "build", emoji: "🪥", categoryId: "cat_hygiene", target: 2, timeOfDay: "Morning", days: [0,1,2,3,4,5,6], color: "#3b82f6" },
+          { id: "h_2", isDemo: true, name: isJa ? "水を2L飲む" : "Drink 2L Water", mode: "build", emoji: "💧", categoryId: "cat_health", target: 4, timeOfDay: "Anytime", days: [0,1,2,3,4,5,6], color: "#10b981" },
+          { id: "h_3", isDemo: true, name: isJa ? "運動・ウォーキング" : "Workout / Walk", mode: "build", emoji: "🏋️", categoryId: "cat_health", target: 1, timeOfDay: "Afternoon", days: [1,3,5,6], color: "#ec4899" },
+          { id: "h_4", isDemo: true, name: isJa ? "ジャンクフードを控える" : "No Junk Food", mode: "avoid", emoji: "🥗", categoryId: "cat_health", target: 1, timeOfDay: "Anytime", days: [0,1,2,3,4,5,6], color: "#14b8a6" }
         ] : [],
         logs: includeDemo ? { [today]: { "h_1": 1 } } : {},
         journals: {},
@@ -2130,7 +2597,7 @@
           avatar: "😎",
           name: displayName,
           handle: "@" + (displayName.toLowerCase().replace(/[^a-z0-9]/g, "") || "habitpop"),
-          bio: "Building strong daily habits one tap at a time.",
+          bio: isJa ? "毎日少しずつ良い習慣を積み重ねています。" : "Building strong daily habits one tap at a time.",
           birthday: "",
           location: "",
           heightUnit: "cm",
@@ -2161,13 +2628,13 @@
       saveUserData();
       if (fromModal) closeModal("guide-modal");
       renderToday();
-      showToast("Tips hidden. Tap '?' anytime to view the guide.");
+      showToast(currentLang === "ja" ? "ヒントを非表示にしました。「?」からいつでも見られます。" : "Tips hidden. Tap '?' anytime to view the guide.");
     }
 
     function restoreQuickTips() {
       userData.tipsDismissed = false;
       saveUserData();
-      showToast("Quick tips restored on Today tab!");
+      showToast(currentLang === "ja" ? "「今日」タブにヒントを再表示しました！" : "Quick tips restored on Today tab!");
     }
 
     // ========= AUTH =========
@@ -2177,20 +2644,20 @@
       authMode = mode;
       document.getElementById("auth-tab-login").classList.toggle("active", mode === "login");
       document.getElementById("auth-tab-signup").classList.toggle("active", mode === "signup");
-      document.getElementById("auth-submit-btn").textContent = mode === "login" ? "Sign In" : "Create Local Account";
+      document.getElementById("auth-submit-btn").textContent = mode === "login" ? t("signIn") : t("createLocalAccount");
     }
 
     function handleAuthSubmit() {
       const rawUser = document.getElementById("auth-email").value.trim().toLowerCase();
       const pass = document.getElementById("auth-pass").value;
       if (!rawUser || !pass) {
-        showToast("Please enter a username/email and passcode.");
+        showToast(currentLang === "ja" ? "ユーザー名とパスコードを入力してください。" : "Please enter a username/email and passcode.");
         return;
       }
       const accounts = JSON.parse(localStorage.getItem("habitpop_accounts") || "{}");
       if (authMode === "signup") {
         if (accounts[rawUser]) {
-          showToast("That account already exists on this device.");
+          showToast(currentLang === "ja" ? "そのアカウントは既にこの端末に存在します。" : "That account already exists on this device.");
           return;
         }
         accounts[rawUser] = btoa(pass);
@@ -2200,11 +2667,11 @@
         userData = createDefaultUserData(prettyName.charAt(0).toUpperCase() + prettyName.slice(1), true);
         currentUserKey = rawUser;
         saveUserData();
-        showToast("Welcome to HabitPop!");
+        showToast(currentLang === "ja" ? "HabitPopへようこそ！" : "Welcome to HabitPop!");
         bootApp();
       } else {
         if (!accounts[rawUser] || accounts[rawUser] !== btoa(pass)) {
-          showToast("Invalid local username or passcode.");
+          showToast(currentLang === "ja" ? "ユーザー名またはパスコードが違います。" : "Invalid local username or passcode.");
           return;
         }
         localStorage.setItem("habitpop_session", rawUser);
@@ -2228,7 +2695,7 @@
         userData.unlockedTrophies = userData.unlockedTrophies || {};
         userData.profile = Object.assign(createDefaultUserData().profile, userData.profile || {});
       } else {
-        userData = createDefaultUserData(userKey === "guest_local" ? "Guest" : userKey.split("@")[0], true);
+        userData = createDefaultUserData(userKey === "guest_local" ? (currentLang === "ja" ? "ゲスト" : "Guest") : userKey.split("@")[0], true);
         saveUserData();
       }
       bootApp();
@@ -2239,7 +2706,7 @@
       currentUserKey = null;
       document.getElementById("app-shell").style.display = "none";
       document.getElementById("auth-screen").style.display = "flex";
-      showToast("Signed out.");
+      showToast(currentLang === "ja" ? "ログアウトしました。" : "Signed out.");
     }
 
     // ========= SOUND EFFECTS (WEB AUDIO API) =========
@@ -2291,14 +2758,16 @@
         saveUserData();
         updateHeaderButtons();
         playTone("secret");
-        showToast("🎛️ Secret Discovered: Echo Chamber!");
+        showToast(currentLang === "ja" ? "🎛️ シークレット発見：エコーチェンバー！" : "🎛️ Secret Discovered: Echo Chamber!");
         evaluateTrophies(true);
         return;
       }
       saveUserData();
       updateHeaderButtons();
       if (userData.soundEnabled) playTone("complete");
-      showToast(userData.soundEnabled ? "Sound effects ON 🔊" : "Sound effects muted 🔇");
+      showToast(userData.soundEnabled
+        ? (currentLang === "ja" ? "効果音 オン 🔊" : "Sound effects ON 🔊")
+        : (currentLang === "ja" ? "効果音 ミュート 🔇" : "Sound effects muted 🔇"));
     }
 
     function toggleTheme() {
@@ -2308,7 +2777,7 @@
         themeTapCount = 0;
         userData.flags.discoLights = true;
         playTone("secret");
-        showToast("🪩 Secret Discovered: Disco Lights!");
+        showToast(currentLang === "ja" ? "🪩 シークレット発見：ディスコライト！" : "🪩 Secret Discovered: Disco Lights!");
       }
       saveUserData();
       applyTheme();
@@ -2327,7 +2796,7 @@
       const badge = document.getElementById("storage-badge");
       const isCloud = userData.storageMode === "cloud";
       badge.classList.toggle("cloud", isCloud);
-      badge.textContent = isCloud ? "Cloud 💻" : "Local 🔒";
+      badge.textContent = isCloud ? t("cloudBadge") : t("localBadge");
     }
 
     // ========= EASTER EGGS =========
@@ -2338,7 +2807,7 @@
         userData.flags.popFanatic = true;
         saveUserData();
         playTone("secret");
-        showToast("💖 Secret Discovered: Pop Fanatic!");
+        showToast(currentLang === "ja" ? "💖 シークレット発見：ポップマニア！" : "💖 Secret Discovered: Pop Fanatic!");
         evaluateTrophies(true);
       }
     }
@@ -2350,7 +2819,7 @@
         userData.flags.treasureHunter = true;
         saveUserData();
         playTone("secret");
-        showToast("🗝️ Secret Discovered: Treasure Hunter!");
+        showToast(currentLang === "ja" ? "🗝️ シークレット発見：トレジャーハンター！" : "🗝️ Secret Discovered: Treasure Hunter!");
         evaluateTrophies(true);
         renderTrophies();
       }
@@ -2363,7 +2832,7 @@
         userData.flags.supporter = true;
         saveUserData();
         playTone("secret");
-        showToast("🌟 Thanks for using HabitPop! — AbsolutelyJohnD");
+        showToast(currentLang === "ja" ? "🌟 ご利用ありがとうございます！ — AbsolutelyJohnD" : "🌟 Thanks for using HabitPop! — AbsolutelyJohnD");
         evaluateTrophies(true);
       }
     }
@@ -2375,7 +2844,7 @@
         userData.flags.brainFreeze = true;
         saveUserData();
         playTone("secret");
-        showToast("🥶 Secret Discovered: Brain Freeze!");
+        showToast(currentLang === "ja" ? "🥶 シークレット発見：かき氷キーン！" : "🥶 Secret Discovered: Brain Freeze!");
         evaluateTrophies(true);
       }
     }
@@ -2387,7 +2856,7 @@
         userData.flags.chronomancer = true;
         saveUserData();
         playTone("secret");
-        showToast("🕰️ Secret Discovered: Chronomancer!");
+        showToast(currentLang === "ja" ? "🕰️ シークレット発見：時の魔術師！" : "🕰️ Secret Discovered: Chronomancer!");
         evaluateTrophies(true);
       }
     }
@@ -2399,7 +2868,7 @@
         userData.flags.mirrorSelf = true;
         saveUserData();
         playTone("secret");
-        showToast("🪞 Secret Discovered: Mirror Self!");
+        showToast(currentLang === "ja" ? "🪞 シークレット発見：鏡の中の自分！" : "🪞 Secret Discovered: Mirror Self!");
         evaluateTrophies(true);
       }
     }
@@ -2409,6 +2878,7 @@
       document.getElementById("auth-screen").style.display = "none";
       document.getElementById("app-shell").style.display = "block";
       document.getElementById("current-user-label").textContent = currentUserKey;
+      applyLanguageStatic();
       initBirthdayRollers();
       applyTheme();
       updateHeaderDate();
@@ -2420,8 +2890,11 @@
     function updateHeaderDate() {
       const d = new Date();
       d.setDate(d.getDate() + activeDayOffset);
-      const opts = { weekday: "long", month: "short", day: "numeric" };
-      document.getElementById("header-date-label").textContent = d.toLocaleDateString("en-US", opts);
+      const locale = currentLang === "ja" ? "ja-JP" : "en-US";
+      const opts = currentLang === "ja"
+        ? { month: "short", day: "numeric", weekday: "short" }
+        : { weekday: "long", month: "short", day: "numeric" };
+      document.getElementById("header-date-label").textContent = d.toLocaleDateString(locale, opts);
     }
 
     function switchTab(tabName) {
@@ -2458,14 +2931,12 @@
       const dayLog = userData.logs[dateStr] || {};
 
       document.getElementById("goal-card-title").textContent =
-        activeDayOffset === 0 ? "Today's Scheduled Goal" : "Yesterday's Scheduled Goal";
+        activeDayOffset === 0 ? t("todaysGoal") : t("yesterdaysGoal");
       document.getElementById("today-journal-heading").textContent =
-        activeDayOffset === 0 ? "Today's Mini-Journal" : "Yesterday's Mini-Journal";
+        activeDayOffset === 0 ? t("todaysJournal") : t("yesterdaysJournal");
 
-      // Show non-invasive tip card unless dismissed
       document.getElementById("quick-tip-card").style.display = userData.tipsDismissed ? "none" : "block";
 
-      // Show Clear Demo banner if demo habits exist
       const hasDemo = userData.habits.some(h => h.isDemo);
       document.getElementById("clear-demo-banner").style.display = hasDemo ? "flex" : "none";
 
@@ -2478,8 +2949,7 @@
       const pct = scheduledHabits.length === 0 ? 100 : Math.round((completedScheduled / scheduledHabits.length) * 100);
       document.getElementById("goal-pct-text").textContent = pct + "%";
       document.getElementById("goal-progress-bar").style.width = pct + "%";
-      document.getElementById("goal-sub-text").textContent =
-        `${completedScheduled} of ${scheduledHabits.length} scheduled habits completed`;
+      document.getElementById("goal-sub-text").textContent = t("goalSub")(completedScheduled, scheduledHabits.length);
       document.getElementById("freeze-count").textContent = userData.freezes || 0;
 
       const groups = ["Morning", "Afternoon", "Evening", "Anytime"];
@@ -2487,7 +2957,7 @@
       container.innerHTML = "";
 
       if (userData.habits.length === 0) {
-        container.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted); font-size:0.86rem;">No habits yet. Tap <strong>Add a New Habit</strong> above to get started.</div>`;
+        container.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted); font-size:0.86rem;">${t("noHabits")}</div>`;
       } else {
         groups.forEach(g => {
           const items = userData.habits.filter(h => (h.timeOfDay || "Anytime") === g);
@@ -2495,7 +2965,7 @@
 
           const gHead = document.createElement("div");
           gHead.className = "group-header";
-          gHead.innerHTML = `<span>${g}</span><span>${items.length}</span>`;
+          gHead.innerHTML = `<span>${t("times")[g]}</span><span>${items.length}</span>`;
           container.appendChild(gHead);
 
           items.forEach(h => {
@@ -2506,7 +2976,9 @@
             const bonusCount = !isAvoid ? Math.max(0, count - h.target) : 0;
             const isOver = bonusCount > 0;
             const isScheduled = (h.days || [0,1,2,3,4,5,6]).includes(dow);
-            const cat = userData.categories.find(c => c.id === h.categoryId) || { name: "General", color: "#6c5ce7" };
+            const cat = userData.categories.find(c => c.id === h.categoryId);
+            const catLabel = getCategoryDisplayName(cat);
+            const catColor = cat ? cat.color : "#6c5ce7";
             const streak = calculateHabitStreak(h.id);
 
             const wrap = document.createElement("div");
@@ -2514,21 +2986,21 @@
 
             const bg = document.createElement("div");
             bg.className = "swipe-bg";
-            bg.innerHTML = `<span class="swipe-left-lbl">✓ Done</span><span class="swipe-right-lbl">Undo / Delete</span>`;
+            bg.innerHTML = `<span class="swipe-left-lbl">${t("swipeDone")}</span><span class="swipe-right-lbl">${t("swipeUndo")}</span>`;
 
             const card = document.createElement("div");
             card.className = `habit-card ${isSlipped ? "slipped" : (isOver ? "overachieved" : (isDone ? "completed" : ""))} ${!isScheduled ? "rest-day" : ""}`;
 
             const controlsHtml = isAvoid
               ? `<div class="stepper-group ${isSlipped ? "slipped" : (isDone ? "done" : "")}">
-                   <button class="step-btn" onclick="toggleAvoidSlip('${h.id}')" title="Slipped">✕</button>
-                   <span class="step-val" onclick="toggleAvoidSuccess('${h.id}')">${isSlipped ? "Slipped" : (isDone ? "Avoided" : "Skip?")}</span>
-                   <button class="step-btn" onclick="toggleAvoidSuccess('${h.id}')" title="Avoided">✓</button>
+                   <button class="step-btn" onclick="toggleAvoidSlip('${h.id}')">✕</button>
+                   <span class="step-val" onclick="toggleAvoidSuccess('${h.id}')">${isSlipped ? t("slipped") : (isDone ? t("avoided") : t("skipQ"))}</span>
+                   <button class="step-btn" onclick="toggleAvoidSuccess('${h.id}')">✓</button>
                  </div>`
               : `<div class="stepper-group ${isOver ? "overachieved" : (isDone ? "done" : "")}">
-                   <button class="step-btn" onclick="adjustHabitCount('${h.id}', -1)" title="Decrease">−</button>
+                   <button class="step-btn" onclick="adjustHabitCount('${h.id}', -1)">−</button>
                    <span class="step-val" onclick="adjustHabitCount('${h.id}', 1)">${count}/${h.target}</span>
-                   <button class="step-btn" onclick="adjustHabitCount('${h.id}', 1)" title="Increase">+</button>
+                   <button class="step-btn" onclick="adjustHabitCount('${h.id}', 1)">+</button>
                  </div>`;
 
             card.innerHTML = `
@@ -2537,17 +3009,17 @@
                 <div class="habit-info">
                   <div class="habit-name">${escapeHtml(h.name)}</div>
                   <div class="habit-meta">
-                    <span class="cat-tag" style="background:${cat.color}20; color:${cat.color};">${escapeHtml(cat.name)}</span>
-                    ${isAvoid ? `<span class="avoid-tag">Limit / Avoid</span>` : ""}
-                    <span>${streak}d streak</span>
-                    ${isOver ? `<span class="bonus-pill">+${bonusCount} Bonus</span>` : ""}
-                    ${!isScheduled ? `<span>• Rest Day</span>` : ""}
+                    <span class="cat-tag" style="background:${catColor}20; color:${catColor};">${escapeHtml(catLabel)}</span>
+                    ${isAvoid ? `<span class="avoid-tag">${t("limitAvoidBadge")}</span>` : ""}
+                    <span>${streak}${t("streakSuffix")}</span>
+                    ${isOver ? `<span class="bonus-pill">+${bonusCount} ${t("bonusSuffix")}</span>` : ""}
+                    ${!isScheduled ? `<span>${t("restDay")}</span>` : ""}
                   </div>
                 </div>
               </div>
               <div class="habit-right">
                 ${controlsHtml}
-                <button class="edit-mini-btn" onclick="openHabitModal('${h.id}')" title="Edit">Edit</button>
+                <button class="edit-mini-btn" onclick="openHabitModal('${h.id}')">${t("edit")}</button>
               </div>
             `;
 
@@ -2564,13 +3036,13 @@
 
     function confirmClearDemo() {
       openConfirmModal(
-        "Clear Demo Habits?",
-        "This will remove the starter demo habits so you can start fresh with your own.",
+        currentLang === "ja" ? "デモ習慣を削除しますか？" : "Clear Demo Habits?",
+        currentLang === "ja" ? "サンプルのデモ習慣を削除して、自分の習慣を追加できる状態にします。" : "This will remove the starter demo habits so you can start fresh with your own.",
         () => {
           userData.habits = userData.habits.filter(h => !h.isDemo);
           saveUserData();
           renderToday();
-          showToast("Demo habits cleared!");
+          showToast(currentLang === "ja" ? "デモ習慣を削除しました！" : "Demo habits cleared!");
         }
       );
     }
@@ -2604,18 +3076,18 @@
         if (currentX > 15) {
           bg.style.opacity = "1";
           bg.style.background = "#10b981";
-          bg.querySelector(".swipe-left-lbl").textContent = "✓ Complete +1";
+          bg.querySelector(".swipe-left-lbl").textContent = t("swipeDone");
           bg.querySelector(".swipe-right-lbl").textContent = "";
         } else if (currentX < -145) {
           bg.style.opacity = "1";
           bg.style.background = "#ef4444";
           bg.querySelector(".swipe-left-lbl").textContent = "";
-          bg.querySelector(".swipe-right-lbl").textContent = "Release to Delete";
+          bg.querySelector(".swipe-right-lbl").textContent = t("swipeDel");
         } else if (currentX < -15) {
           bg.style.opacity = "1";
           bg.style.background = "#f59e0b";
           bg.querySelector(".swipe-left-lbl").textContent = "";
-          bg.querySelector(".swipe-right-lbl").textContent = "Undo −1";
+          bg.querySelector(".swipe-right-lbl").textContent = t("swipeUndo");
         } else {
           bg.style.opacity = "0";
         }
@@ -2655,7 +3127,7 @@
       if (next === 1) {
         recordSecretFlags(true);
         playTone("complete");
-        showToast(`Avoided: ${habit.name}!`);
+        showToast(currentLang === "ja" ? `我慢成功：${habit.name}！` : `Avoided: ${habit.name}!`);
       } else {
         playTone("tap");
       }
@@ -2717,24 +3189,18 @@
 
         if (next === habit.target) {
           playTone("complete");
-          showToast(`${habit.name} completed!`);
+          showToast(currentLang === "ja" ? `${habit.name} を達成！` : `${habit.name} completed!`);
         } else if (specialMilestones.includes(overAmount)) {
           userData.flags.overachiever = true;
           playTone(overAmount >= 50 ? "overachiever_mega" : "overachiever");
-          const labels = {
-            1: "Overachiever +1",
-            5: "Ultra +5",
-            10: "Legendary +10",
-            50: "Mythic +50",
-            100: "Titan +100",
-            500: "Godlike +500",
-            1000: "Ascended +1,000"
-          };
-          showToast(`${labels[overAmount]} on ${habit.name}!`);
+          const labels = currentLang === "ja"
+            ? { 1: "オーバーアチーバー +1", 5: "ウルトラ +5", 10: "レジェンド +10", 50: "神話級 +50", 100: "タイタン +100", 500: "ゴッド +500", 1000: "超越 +1,000" }
+            : { 1: "Overachiever +1", 5: "Ultra +5", 10: "Legendary +10", 50: "Mythic +50", 100: "Titan +100", 500: "Godlike +500", 1000: "Ascended +1,000" };
+          showToast(`${labels[overAmount]} (${habit.name})!`);
         } else if (overAmount > 1) {
           userData.flags.overachiever = true;
           playTone("tap");
-          showToast(`Overachiever +${overAmount} on ${habit.name}!`);
+          showToast(currentLang === "ja" ? `ボーナス +${overAmount} (${habit.name})!` : `Overachiever +${overAmount} on ${habit.name}!`);
         } else {
           playTone("tap");
         }
@@ -2762,12 +3228,12 @@
         if ((lower.includes("konami") || lower.includes("iddqd")) && !userData.flags.cheatCode) {
           userData.flags.cheatCode = true;
           playTone("secret");
-          showToast("🕹️ Secret Discovered: Cheat Code!");
+          showToast(currentLang === "ja" ? "🕹️ シークレット発見：隠しコマンド！" : "🕹️ Secret Discovered: Cheat Code!");
         }
-        if (lower.includes("habitpop") && !userData.flags.superfan) {
+        if ((lower.includes("habitpop") || text.includes("ハビットポップ")) && !userData.flags.superfan) {
           userData.flags.superfan = true;
           playTone("secret");
-          showToast("💌 Secret Discovered: Superfan!");
+          showToast(currentLang === "ja" ? "💌 シークレット発見：スーパーファン！" : "💌 Secret Discovered: Superfan!");
         }
       } else {
         delete userData.journals[dateStr];
@@ -2778,7 +3244,8 @@
 
     // ========= STREAK CALCULATION & FREEZE MODAL =========
     function openFreezeModal() {
-      document.getElementById("modal-freeze-bal").textContent = userData.freezes || 0;
+      const bal = userData.freezes || 0;
+      document.getElementById("freeze-modal-bullets").innerHTML = t("freezeBullets")(bal);
       document.getElementById("freeze-modal").classList.add("open");
     }
 
@@ -2817,22 +3284,23 @@
       document.getElementById("stat-30d").textContent = stats.consistency30d + "%";
       document.getElementById("stat-best-dow").textContent = stats.bestDow;
       document.getElementById("stat-top-habit").textContent = stats.topHabit;
-      document.getElementById("cal-streak-pill").textContent = `${stats.bestStreak}d Best Streak`;
+      document.getElementById("cal-streak-pill").textContent = t("bestStreakPill")(stats.bestStreak);
 
       const filterRow = document.getElementById("cal-habit-filter");
-      filterRow.innerHTML = `<button class="filter-pill ${calFilterHabitId === "ALL" ? "active" : ""}" onclick="setCalFilter('ALL')">All Habits</button>`;
+      filterRow.innerHTML = `<button class="filter-pill ${calFilterHabitId === "ALL" ? "active" : ""}" onclick="setCalFilter('ALL')">${t("allHabits")}</button>`;
       userData.habits.forEach(h => {
         filterRow.innerHTML += `<button class="filter-pill ${calFilterHabitId === h.id ? "active" : ""}" onclick="setCalFilter('${h.id}')">${escapeHtml(h.name)}</button>`;
       });
 
       const firstDay = new Date(calYear, calMonth, 1);
       const lastDay = new Date(calYear, calMonth + 1, 0);
+      const locale = currentLang === "ja" ? "ja-JP" : "en-US";
       document.getElementById("cal-month-label").textContent =
-        firstDay.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+        firstDay.toLocaleDateString(locale, { month: "long", year: "numeric" });
 
       const grid = document.getElementById("cal-grid");
       grid.innerHTML = "";
-      ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].forEach(d => {
+      t("dowsShort").forEach(d => {
         grid.innerHTML += `<div class="cal-dow">${d}</div>`;
       });
 
@@ -2903,16 +3371,17 @@
 
     function renderCalSelectedDetail() {
       const d = parseLocalDate(calSelectedDateStr);
+      const locale = currentLang === "ja" ? "ja-JP" : "en-US";
       document.getElementById("cal-selected-date-title").textContent =
-        d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+        d.toLocaleDateString(locale, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
 
       const log = userData.logs[calSelectedDateStr] || {};
       const completed = userData.habits.filter(h => isHabitCompletedForLog(h, log[h.id] || 0));
-      document.getElementById("cal-selected-score").textContent = `${completed.length} Completed`;
+      document.getElementById("cal-selected-score").textContent = t("completedCount")(completed.length);
 
       const listEl = document.getElementById("cal-selected-habits");
       if (completed.length === 0) {
-        listEl.textContent = "No habits completed on this date.";
+        listEl.textContent = t("noCompletedDate");
       } else {
         listEl.innerHTML = completed.map(h => {
           const val = log[h.id] || 0;
@@ -2988,7 +3457,7 @@
       }
       const consistency30d = Math.round((daysWithHit / 30) * 100);
 
-      const dowNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const dowNames = t("dowsShort");
       const maxDowVal = Math.max(...dowTotals);
       const bestDow = maxDowVal > 0 ? dowNames[dowTotals.indexOf(maxDowVal)] : "—";
 
@@ -3025,10 +3494,10 @@
       const stats = computeGlobalStats();
       let newlyUnlocked = [];
 
-      TROPHIES.forEach(t => {
-        if (!userData.unlockedTrophies[t.id] && t.check(stats, userData)) {
-          userData.unlockedTrophies[t.id] = getDateStr(0);
-          newlyUnlocked.push(t);
+      TROPHIES.forEach(tr => {
+        if (!userData.unlockedTrophies[tr.id] && tr.check(stats, userData)) {
+          userData.unlockedTrophies[tr.id] = getDateStr(0);
+          newlyUnlocked.push(tr);
         }
       });
 
@@ -3036,7 +3505,8 @@
         saveUserData();
         if (notify) {
           playTone("trophy");
-          showToast(`Trophy Unlocked: ${newlyUnlocked[0].name}!`);
+          const trName = currentLang === "ja" ? newlyUnlocked[0].nameJa : newlyUnlocked[0].name;
+          showToast(currentLang === "ja" ? `トロフィー解除：${trName}！` : `Trophy Unlocked: ${trName}!`);
         }
       }
     }
@@ -3052,65 +3522,71 @@
     function renderTrophies() {
       evaluateTrophies(false);
       const unlockedCount = Object.keys(userData.unlockedTrophies).length;
-      document.getElementById("trophy-count-label").textContent = `${unlockedCount} / ${TROPHIES.length} Unlocked`;
+      document.getElementById("trophy-count-label").textContent = t("unlockedCount")(unlockedCount, TROPHIES.length);
 
       const grid = document.getElementById("trophy-grid");
       grid.innerHTML = "";
 
-      const list = TROPHIES.filter(t => {
-        const isUnlocked = !!userData.unlockedTrophies[t.id];
+      const list = TROPHIES.filter(tr => {
+        const isUnlocked = !!userData.unlockedTrophies[tr.id];
         if (trophyFilter === "unlocked") return isUnlocked;
-        if (trophyFilter === "secret") return t.secret;
+        if (trophyFilter === "secret") return tr.secret;
         return true;
       });
 
-      list.forEach(t => {
-        const isUnlocked = !!userData.unlockedTrophies[t.id];
-        const hideDetails = t.secret && !isUnlocked;
+      list.forEach(tr => {
+        const isUnlocked = !!userData.unlockedTrophies[tr.id];
+        const hideDetails = tr.secret && !isUnlocked;
+        const trName = currentLang === "ja" ? tr.nameJa : tr.name;
+        const trDesc = currentLang === "ja" ? tr.descJa : tr.desc;
+        const trHint = currentLang === "ja" ? tr.hintJa : tr.hint;
 
         grid.innerHTML += `
           <div class="trophy-card ${isUnlocked ? "unlocked" : "locked"}">
             <div class="trophy-top">
-              <span class="trophy-emoji">${hideDetails ? "?" : t.icon}</span>
-              <span class="trophy-badge">${isUnlocked ? "UNLOCKED" : (t.secret ? "SECRET" : "LOCKED")}</span>
+              <span class="trophy-emoji">${hideDetails ? "?" : tr.icon}</span>
+              <span class="trophy-badge">${isUnlocked ? t("badgeUnlocked") : (tr.secret ? t("badgeSecret") : t("badgeLocked"))}</span>
             </div>
-            <div class="trophy-name">${hideDetails ? "???" : t.name}</div>
-            <div class="trophy-desc">${hideDetails ? t.hint : t.desc}</div>
+            <div class="trophy-name">${hideDetails ? "???" : trName}</div>
+            <div class="trophy-desc">${hideDetails ? trHint : trDesc}</div>
           </div>
         `;
       });
     }
 
     // ========= BIRTHDAY 3-ROLLER HELPER =========
-    const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
     function initBirthdayRollers() {
       const ySel = document.getElementById("prof-bday-year");
       const mSel = document.getElementById("prof-bday-month");
-      if (ySel.options.length > 0) return;
+      const curY = ySel.value;
+      const curM = mSel.value;
 
-      ySel.innerHTML = `<option value="">Year</option>`;
+      ySel.innerHTML = `<option value="">${t("yearOpt")}</option>`;
       const currentYear = new Date().getFullYear();
       for (let y = currentYear; y >= 1920; y--) {
-        ySel.innerHTML += `<option value="${y}">${y}</option>`;
+        ySel.innerHTML += `<option value="${y}">${currentLang === "ja" ? y + "年" : y}</option>`;
       }
+      ySel.value = curY;
 
-      mSel.innerHTML = `<option value="">Month</option>`;
-      MONTH_NAMES.forEach((name, idx) => {
+      mSel.innerHTML = `<option value="">${t("monthOpt")}</option>`;
+      t("months").forEach((name, idx) => {
         const val = String(idx + 1).padStart(2, "0");
         mSel.innerHTML += `<option value="${val}">${name}</option>`;
       });
+      mSel.value = curM;
 
-      populateDayRoller(2000, 1, "");
+      const curD = document.getElementById("prof-bday-day").value;
+      populateDayRoller(curY || 2000, curM || 1, curD);
     }
 
     function populateDayRoller(year, month, selectedDay) {
       const dSel = document.getElementById("prof-bday-day");
       const daysInMonth = (year && month) ? new Date(Number(year), Number(month), 0).getDate() : 31;
-      dSel.innerHTML = `<option value="">Day</option>`;
+      dSel.innerHTML = `<option value="">${t("dayOpt")}</option>`;
       for (let d = 1; d <= daysInMonth; d++) {
         const val = String(d).padStart(2, "0");
-        dSel.innerHTML += `<option value="${val}" ${val === selectedDay ? "selected" : ""}>${d}</option>`;
+        const label = currentLang === "ja" ? d + "日" : d;
+        dSel.innerHTML += `<option value="${val}" ${val === selectedDay ? "selected" : ""}>${label}</option>`;
       }
     }
 
@@ -3149,28 +3625,29 @@
       if (!dateStr) return "";
       const [, m, d] = dateStr.split("-").map(Number);
       const signs = [
-        ["Capricorn", 1, 19], ["Aquarius", 2, 18], ["Pisces", 3, 20],
-        ["Aries", 4, 19], ["Taurus", 5, 20], ["Gemini", 6, 20],
-        ["Cancer", 7, 22], ["Leo", 8, 22], ["Virgo", 9, 22],
-        ["Libra", 10, 22], ["Scorpio", 11, 21], ["Sagittarius", 12, 21],
-        ["Capricorn", 12, 31]
+        ["Capricorn", "山羊座", 1, 19], ["Aquarius", "水瓶座", 2, 18], ["Pisces", "魚座", 3, 20],
+        ["Aries", "牡羊座", 4, 19], ["Taurus", "牡牛座", 5, 20], ["Gemini", "双子座", 6, 20],
+        ["Cancer", "蟹座", 7, 22], ["Leo", "獅子座", 8, 22], ["Virgo", "乙女座", 9, 22],
+        ["Libra", "天秤座", 10, 22], ["Scorpio", "蠍座", 11, 21], ["Sagittarius", "射手座", 12, 21],
+        ["Capricorn", "山羊座", 12, 31]
       ];
-      for (const [label, sm, sd] of signs) {
-        if (m < sm || (m === sm && d <= sd)) return label;
+      for (const [en, ja, sm, sd] of signs) {
+        if (m < sm || (m === sm && d <= sd)) return currentLang === "ja" ? ja : en;
       }
       return "";
     }
 
     function selectBannerTheme(themeId) {
       userData.profile.bannerTheme = themeId;
-      const found = applyBannerTheme(themeId);
+      applyBannerTheme(themeId);
       renderBannerSwatches();
       saveUserData();
-      showToast(`Banner changed to ${found.label}`);
+      const label = t("banners")[themeId] || themeId;
+      showToast(currentLang === "ja" ? `バナーを「${label}」に変更しました` : `Banner changed to ${label}`);
     }
 
     function applyBannerTheme(themeId) {
-      const found = BANNER_THEMES.find(t => t.id === themeId) || BANNER_THEMES[0];
+      const found = BANNER_THEMES.find(th => th.id === themeId) || BANNER_THEMES[0];
       document.getElementById("profile-banner-card").style.background = found.grad;
       return found;
     }
@@ -3178,8 +3655,8 @@
     function renderBannerSwatches() {
       const current = userData.profile.bannerTheme || "pink";
       const row = document.getElementById("banner-color-row");
-      row.innerHTML = BANNER_THEMES.map(t =>
-        `<div class="color-dot ${t.id === current ? "selected" : ""}" style="background:${t.swatch};" title="${t.label}" onclick="selectBannerTheme('${t.id}')"></div>`
+      row.innerHTML = BANNER_THEMES.map(th =>
+        `<div class="color-dot ${th.id === current ? "selected" : ""}" style="background:${th.swatch};" title="${t("banners")[th.id]}" onclick="selectBannerTheme('${th.id}')"></div>`
       ).join("");
     }
 
@@ -3222,29 +3699,31 @@
 
       const chipsBox = document.getElementById("reason-chips-container");
       chipsBox.innerHTML = "";
-      REASON_OPTIONS.forEach(r => {
-        const active = (p.reasons || []).includes(r);
-        chipsBox.innerHTML += `<button type="button" class="reason-chip ${active ? "selected" : ""}" onclick="toggleProfileReason('${r}')">${r}</button>`;
+      const enReasons = I18N.en.reasons;
+      const dispReasons = t("reasons");
+      enReasons.forEach((rKey, i) => {
+        const active = (p.reasons || []).includes(rKey);
+        chipsBox.innerHTML += `<button type="button" class="reason-chip ${active ? "selected" : ""}" onclick="toggleProfileReason('${rKey}')">${dispReasons[i]}</button>`;
       });
 
       updateProfilePreview();
     }
 
-    function toggleProfileReason(reason) {
+    function toggleProfileReason(reasonKey) {
       const list = userData.profile.reasons || [];
-      const idx = list.indexOf(reason);
+      const idx = list.indexOf(reasonKey);
       if (idx >= 0) list.splice(idx, 1);
-      else list.push(reason);
+      else list.push(reasonKey);
       userData.profile.reasons = list;
       renderProfileForm();
     }
 
     function updateProfilePreview() {
       const avatar = getFirstGrapheme(document.getElementById("prof-avatar").value) || "😎";
-      const name = document.getElementById("prof-name").value.trim() || "HabitPop Explorer";
+      const name = document.getElementById("prof-name").value.trim() || (currentLang === "ja" ? "HabitPop ユーザー" : "HabitPop Explorer");
       let handle = document.getElementById("prof-handle").value.trim() || "@habitbuilder";
       if (!handle.startsWith("@")) handle = "@" + handle;
-      const bio = document.getElementById("prof-bio").value.trim() || "Building better routines one day at a time.";
+      const bio = document.getElementById("prof-bio").value.trim() || (currentLang === "ja" ? "毎日少しずつ良い習慣を積み重ねています。" : "Building better routines one day at a time.");
       const bday = getBirthdayFromRollers();
       const loc = document.getElementById("prof-location").value.trim();
       const quote = document.getElementById("prof-quote").value.trim();
@@ -3271,7 +3750,12 @@
       const wVal = document.getElementById("prof-weight-val").value;
       if (wVal) pills.push(`${wVal} ${userData.profile.weightUnit}`);
 
-      const allReasons = [...(userData.profile.reasons || [])];
+      const enReasons = I18N.en.reasons;
+      const dispReasons = t("reasons");
+      const allReasons = (userData.profile.reasons || []).map(rKey => {
+        const idx = enReasons.indexOf(rKey);
+        return idx >= 0 ? dispReasons[idx] : rKey;
+      });
       const otherR = document.getElementById("prof-reason-other").value.trim();
       if (otherR) allReasons.push(otherR);
       allReasons.slice(0, 3).forEach(r => pills.push(r));
@@ -3298,7 +3782,7 @@
       saveUserData();
       updateProfilePreview();
       evaluateTrophies(true);
-      showToast("Profile saved!");
+      showToast(currentLang === "ja" ? "プロフィールを保存しました！" : "Profile saved!");
     }
 
     // ========= HABIT MODAL & EMOJI BROWSER =========
@@ -3308,19 +3792,16 @@
       document.getElementById("hmode-avoid").classList.toggle("active", mode === "avoid");
       document.getElementById("target-input-wrap").style.opacity = mode === "avoid" ? "0.45" : "1";
       document.getElementById("habit-target-input").disabled = mode === "avoid";
-      document.getElementById("hmode-helper").textContent = mode === "avoid"
-        ? "For things you want to skip or avoid (e.g. 'Didn't eat chocolate' or 'No soda')."
-        : "Complete your daily target to build your streak.";
-      document.getElementById("habit-name-input").placeholder = mode === "avoid"
-        ? "e.g. Didn't eat chocolate, No soda"
-        : "e.g. Brush Teeth, Lift Weights";
+      document.getElementById("hmode-helper").textContent = mode === "avoid" ? t("helperAvoid") : t("helperBuild");
+      document.getElementById("habit-name-input").placeholder = mode === "avoid" ? t("phAvoid") : t("phBuild");
     }
 
     function renderEmojiPicker() {
       const tabsEl = document.getElementById("emoji-cat-tabs");
       tabsEl.innerHTML = "";
       Object.keys(EMOJI_LIBRARY).forEach(cat => {
-        tabsEl.innerHTML += `<button type="button" class="emoji-cat-btn ${cat === selectedEmojiCat ? "active" : ""}" onclick="setEmojiCat('${cat}')">${cat}</button>`;
+        const label = t("emojiCats")[cat] || cat;
+        tabsEl.innerHTML += `<button type="button" class="emoji-cat-btn ${cat === selectedEmojiCat ? "active" : ""}" onclick="setEmojiCat('${cat}')">${label}</button>`;
       });
 
       const gridEl = document.getElementById("emoji-grid");
@@ -3344,7 +3825,7 @@
 
     function openHabitModal(habitId = null) {
       const catSel = document.getElementById("habit-cat-select");
-      catSel.innerHTML = userData.categories.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join("");
+      catSel.innerHTML = userData.categories.map(c => `<option value="${c.id}">${escapeHtml(getCategoryDisplayName(c))}</option>`).join("");
 
       const colorRow = document.getElementById("habit-color-row");
       colorRow.innerHTML = HABIT_COLORS.map(c => `<div class="color-dot" data-color="${c}" style="background:${c};" onclick="pickHabitColor('${c}')"></div>`).join("");
@@ -3354,7 +3835,7 @@
       if (habitId) {
         const h = userData.habits.find(x => x.id === habitId);
         if (!h) return;
-        document.getElementById("habit-modal-title").textContent = "Edit Habit";
+        document.getElementById("habit-modal-title").textContent = t("editHabitTitle");
         document.getElementById("edit-habit-id").value = h.id;
         setHabitMode(h.mode || "build");
         document.getElementById("habit-name-input").value = h.name;
@@ -3367,7 +3848,7 @@
         document.getElementById("delete-habit-btn").style.display = "block";
         document.getElementById("edit-order-controls").style.display = "grid";
       } else {
-        document.getElementById("habit-modal-title").textContent = "New Habit";
+        document.getElementById("habit-modal-title").textContent = t("newHabitTitle");
         document.getElementById("edit-habit-id").value = "";
         setHabitMode("build");
         document.getElementById("habit-name-input").value = "";
@@ -3404,7 +3885,7 @@
     function saveHabit() {
       const name = document.getElementById("habit-name-input").value.trim();
       if (!name) {
-        showToast("Please enter a habit name.");
+        showToast(currentLang === "ja" ? "習慣名を入力してください。" : "Please enter a habit name.");
         return;
       }
       const id = document.getElementById("edit-habit-id").value;
@@ -3415,7 +3896,7 @@
       const cleanEmoji = getFirstGrapheme(selectedEmoji) || "✨";
 
       if (days.length === 0) {
-        showToast("Select at least one day of the week.");
+        showToast(currentLang === "ja" ? "少なくとも1つの曜日を選択してください。" : "Select at least one day of the week.");
         return;
       }
 
@@ -3424,7 +3905,7 @@
         if (idx >= 0) {
           userData.habits[idx] = { ...userData.habits[idx], isDemo: false, name, mode: selectedHabitMode, emoji: cleanEmoji, categoryId, target, timeOfDay, days, color: selectedColor };
         }
-        showToast("Habit updated!");
+        showToast(currentLang === "ja" ? "習慣を更新しました！" : "Habit updated!");
       } else {
         userData.habits.push({
           id: "h_" + Date.now(),
@@ -3438,7 +3919,7 @@
           days,
           color: selectedColor
         });
-        showToast("New habit added!");
+        showToast(currentLang === "ja" ? "新しい習慣を追加しました！" : "New habit added!");
       }
 
       saveUserData();
@@ -3456,19 +3937,23 @@
       userData.habits.splice(newIdx, 0, item);
       saveUserData();
       renderToday();
-      showToast(dir < 0 ? "Moved up" : "Moved down");
+      showToast(dir < 0 ? (currentLang === "ja" ? "上に移動しました" : "Moved up") : (currentLang === "ja" ? "下に移動しました" : "Moved down"));
     }
 
     function promptDeleteHabitById(habitId) {
       const h = userData.habits.find(x => x.id === habitId);
-      const label = h ? `"${h.name}"` : "this habit";
-      openConfirmModal("Delete Habit?", `Remove ${label} from your habits?`, () => {
-        userData.habits = userData.habits.filter(x => x.id !== habitId);
-        saveUserData();
-        closeModal("habit-modal");
-        renderToday();
-        showToast("Habit deleted.");
-      });
+      const label = h ? `「${h.name}」` : (currentLang === "ja" ? "この習慣" : "this habit");
+      openConfirmModal(
+        currentLang === "ja" ? "習慣を削除しますか？" : "Delete Habit?",
+        currentLang === "ja" ? `${label} をリストから削除しますか？` : `Remove ${label} from your habits?`,
+        () => {
+          userData.habits = userData.habits.filter(x => x.id !== habitId);
+          saveUserData();
+          closeModal("habit-modal");
+          renderToday();
+          showToast(currentLang === "ja" ? "習慣を削除しました。" : "Habit deleted.");
+        }
+      );
     }
 
     function confirmDeleteHabit() {
@@ -3484,7 +3969,7 @@
     function saveCustomCategory() {
       const name = document.getElementById("new-cat-name").value.trim();
       if (!name) {
-        showToast("Enter a category name.");
+        showToast(currentLang === "ja" ? "カテゴリー名を入力してください。" : "Enter a category name.");
         return;
       }
       const newCat = { id: "cat_" + Date.now(), name, color: "#6c5ce7" };
@@ -3494,7 +3979,7 @@
       const catSel = document.getElementById("habit-cat-select");
       catSel.innerHTML += `<option value="${newCat.id}" selected>${escapeHtml(newCat.name)}</option>`;
       evaluateTrophies(true);
-      showToast(`Category "${name}" created!`);
+      showToast(currentLang === "ja" ? `カテゴリー「${name}」を作成しました！` : `Category "${name}" created!`);
     }
 
     // ========= BACKUP / RESTORE / RESET ALL DATA =========
@@ -3509,7 +3994,7 @@
       a.download = `habitpop-backup-${getDateStr(0)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast("Backup downloaded!");
+      showToast(currentLang === "ja" ? "バックアップをダウンロードしました！" : "Backup downloaded!");
     }
 
     function triggerImportJSON() {
@@ -3527,12 +4012,20 @@
           userData = parsed;
           saveUserData();
           bootApp();
-          showToast("Backup restored successfully!");
+          showToast(currentLang === "ja" ? "バックアップを復元しました！" : "Backup restored successfully!");
         } catch (err) {
-          showToast("Invalid HabitPop backup file.");
+          showToast(currentLang === "ja" ? "無効なバックアップファイルです。" : "Invalid HabitPop backup file.");
         }
       };
       reader.readAsText(file);
+    }
+
+    function confirmRestoreDemo() {
+      openConfirmModal(
+        currentLang === "ja" ? "デモ習慣を復元しますか？" : "Restore Demo Habits?",
+        currentLang === "ja" ? "現在の習慣リストがサンプルのデモ習慣に置き換わります。" : "This will replace your current habits with starter sample habits.",
+        resetToDemo
+      );
     }
 
     function resetToDemo() {
@@ -3547,13 +4040,15 @@
       userData.tipsDismissed = keepTips;
       saveUserData();
       renderToday();
-      showToast("Demo habits restored.");
+      showToast(currentLang === "ja" ? "デモ習慣を復元しました。" : "Demo habits restored.");
     }
 
     function confirmResetAllData() {
       openConfirmModal(
-        "Reset All Data?",
-        "Warning: This will permanently erase ALL your habits, check-in history, journal notes, streak freezes, and unlocked trophies. This cannot be undone.",
+        currentLang === "ja" ? "すべてのデータをリセットしますか？" : "Reset All Data?",
+        currentLang === "ja"
+          ? "警告：すべての習慣、達成履歴、ミニ日記、フリーズ、解除済みトロフィーが完全に消去されます。この操作は取り消せません。"
+          : "Warning: This will permanently erase ALL your habits, check-in history, journal notes, streak freezes, and unlocked trophies. This cannot be undone.",
         () => {
           const keepProfile = userData.profile;
           const keepDark = userData.darkMode;
@@ -3565,7 +4060,7 @@
           saveUserData();
           renderToday();
           renderTrophies();
-          showToast("All habits, logs, and trophies have been reset.");
+          showToast(currentLang === "ja" ? "すべてのデータをリセットしました。" : "All habits, logs, and trophies have been reset.");
         }
       );
     }
@@ -3612,6 +4107,8 @@
 
     // ========= INIT =========
     window.addEventListener("DOMContentLoaded", () => {
+      document.documentElement.lang = currentLang;
+      applyLanguageStatic();
       const session = localStorage.getItem("habitpop_session");
       if (session) {
         loadUserSession(session);

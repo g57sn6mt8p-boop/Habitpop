@@ -69,13 +69,13 @@
       background: var(--bg);
     }
 
-    /* Header */
+    /* Spacious Header with 2x2 Utility Grid */
     header {
-      padding: calc(26px + env(safe-area-inset-top)) 16px 14px;
+      padding: calc(26px + env(safe-area-inset-top)) 18px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 10px;
       position: sticky;
       top: 0;
       z-index: 50;
@@ -86,10 +86,11 @@
       display: flex;
       flex-direction: column;
       min-width: 0;
+      flex: 1;
     }
 
     .brand-title {
-      font-size: 1.58rem;
+      font-size: 1.75rem;
       font-weight: 900;
       letter-spacing: -0.03em;
       background: var(--brand-grad);
@@ -102,35 +103,32 @@
       user-select: none;
     }
 
-    .brand-sub {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-top: 3px;
-      cursor: pointer;
-      user-select: none;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .header-actions {
+    .brand-sub-row {
       display: flex;
       align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 5px;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
     }
 
     .mode-badge {
       display: inline-flex;
       align-items: center;
       gap: 3px;
-      padding: 5px 8px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: rgba(16, 185, 129, 0.14);
       border: 1px solid rgba(16, 185, 129, 0.35);
       color: var(--accent-green);
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 800;
       white-space: nowrap;
     }
@@ -141,14 +139,48 @@
       color: var(--accent-blue);
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .header-grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 30px);
+      grid-template-rows: repeat(2, 30px);
+      gap: 5px;
+    }
+
+    .grid-util-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.74rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .grid-util-btn:active {
+      transform: scale(0.92);
+    }
+
     .icon-btn {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
@@ -162,13 +194,13 @@
     }
 
     .add-top-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
+      width: 40px;
+      height: 65px;
+      border-radius: 14px;
       border: none;
       background: var(--primary);
       color: #fff;
-      font-size: 1.25rem;
+      font-size: 1.45rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -179,7 +211,7 @@
     }
 
     .add-top-btn:active {
-      transform: scale(0.92);
+      transform: scale(0.94);
     }
 
     /* Main Content */
@@ -1481,14 +1513,18 @@
     <header>
       <div class="brand-wrap">
         <div class="brand-title" id="brand-logo-btn" onclick="handleLogoEasterEgg()">HabitPop</div>
-        <div class="brand-sub" id="header-date-label" onclick="handleDateEgg()">Wednesday, Dec 16</div>
+        <div class="brand-sub-row">
+          <span class="brand-sub" id="header-date-label" onclick="handleDateEgg()">Wednesday, Dec 16</span>
+          <span class="mode-badge" id="storage-badge">Local 🔒</span>
+        </div>
       </div>
       <div class="header-actions">
-        <span class="mode-badge" id="storage-badge">Local 🔒</span>
-        <button class="icon-btn" id="lang-toggle-btn" onclick="toggleLanguage()" title="Language" style="width:auto; padding:0 7px; font-size:0.72rem;">JP</button>
-        <button class="icon-btn" onclick="openQuickGuideModal()" title="Quick Guide">?</button>
-        <button class="icon-btn" id="sound-toggle-btn" onclick="toggleSound()" title="Sound">🔊</button>
-        <button class="icon-btn" id="theme-toggle-btn" onclick="toggleTheme()" title="Theme">🌙</button>
+        <div class="header-grid-2x2">
+          <button class="grid-util-btn" id="lang-toggle-btn" onclick="toggleLanguage()" title="Language">JP</button>
+          <button class="grid-util-btn" onclick="openQuickGuideModal()" title="Quick Guide">?</button>
+          <button class="grid-util-btn" id="sound-toggle-btn" onclick="toggleSound()" title="Sound">🔊</button>
+          <button class="grid-util-btn" id="theme-toggle-btn" onclick="toggleTheme()" title="Theme">🌙</button>
+        </div>
         <button class="add-top-btn" onclick="openHabitModal()" title="Add">+</button>
       </div>
     </header>
